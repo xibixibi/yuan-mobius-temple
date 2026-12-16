@@ -1,0 +1,16 @@
+* text=auto
+*.bat text eol=crlf
+*.txt text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
+*.cs  text eol=lf
+*.json text eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.mat  text eol=lf
+*.meta text eol=lf
+
+*.blend binary
+*.fbx   binary
+*.png   binary
+*.jpg   binary

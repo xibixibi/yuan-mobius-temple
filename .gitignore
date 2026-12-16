@@ -1,0 +1,31 @@
+# 能重新打包出来的，放在发布页
+/1_双击试走_Windows/
+/2_Unity工程包/
+*.zip
+
+# Blender 自动备份、Python 缓存
+*.blend[0-9]*
+__pycache__/
+*.pyc
+
+# Unity 缓存和个人设置
+/_制作工程/Unity/Library/
+/_制作工程/Unity/Temp/
+/_制作工程/Unity/Logs/
+/_制作工程/Unity/Obj/
+/_制作工程/Unity/obj/
+/_制作工程/Unity/Build/
+/_制作工程/Unity/Builds/
+/_制作工程/Unity/UserSettings/
+/_制作工程/Unity/MemoryCaptures/
+*.csproj
+*.sln
+*.slnx
+.vs/
+.vscode/
+.idea/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+~$*
