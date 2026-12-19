@@ -13,6 +13,9 @@
 *.fbx   binary
 *.png   binary
 *.jpg   binary
+*.bytes binary
+*.ttf   binary
+*.ps1   text eol=crlf
 新地编预览_v0.2/模型/FBX/整座神殿.fbx filter=lfs diff=lfs merge=lfs -text
 新地编预览_v0.2/模型/新地编_v0.2.blend filter=lfs diff=lfs merge=lfs -text
 新地编预览_v0.2/试走_Windows/新地编_试走_Data/data.unity3d filter=lfs diff=lfs merge=lfs -text

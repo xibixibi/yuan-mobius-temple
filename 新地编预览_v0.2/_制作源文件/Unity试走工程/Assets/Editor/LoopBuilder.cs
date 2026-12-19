@@ -26,8 +26,21 @@ public static class LoopBuilder
         else { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", c); bool me = Metal.Contains(n); m.SetFloat("_Metallic", me ? .45f : 0); m.SetFloat("_Smoothness", me ? .5f : .1f); if (me) m.SetColor("_BaseColor", c * .62f); if (glow) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", e); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; } }
         m.name = n; AssetDatabase.CreateAsset(m, D + "材质/" + n + ".mat"); mats[n] = m; return m;
     }
-    public static void Build()
+    const string S = "Assets/Scenes/圆与莫比乌斯环.unity";
+
+    [MenuItem("圆/重建可玩原型场景")]
+    public static void MakeScene()
     {
+        mats.Clear();
+        cols.Clear();
+        foreach (var model in new[] { "整座神殿.fbx", "位置点与路线.fbx" })
+        {
+            if (File.Exists(D + model)) continue;
+            string source = Path.GetFullPath(Path.Combine("..", "..", "模型", "FBX", model));
+            if (!File.Exists(source) || new FileInfo(source).Length < 1024)
+                throw new FileNotFoundException("请先获取项目内的 FBX 资源。", source);
+            File.Copy(source, D + model);
+        }
         Directory.CreateDirectory(D + "材质"); AssetDatabase.Refresh(); foreach (Match k in Regex.Matches(File.ReadAllText(D + "colors.json"), "\"([^\"]+)\": \\[([^\\]]+)\\]")) { var v = k.Groups[2].Value.Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); cols[k.Groups[1].Value] = new Color(v[0], v[1], v[2]).gamma; }
         var rd = AssetDatabase.LoadAssetAtPath<Object>("Assets/Settings/PC_Renderer.asset"); Debug.Log("LOOP renderer " + rd);
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single); var pf = AssetDatabase.LoadAssetAtPath<GameObject>(D + "整座神殿.fbx"); var go = (GameObject)PrefabUtility.InstantiatePrefab(pf); go.name = "整座神殿"; int nc = 0, nr = 0; long tri = 0;
@@ -51,8 +64,16 @@ public static class LoopBuilder
         var tl = new GameObject("手电").AddComponent<Light>(); tl.transform.SetParent(cg.transform, false); tl.type = LightType.Spot; tl.spotAngle = 70; tl.range = 26; tl.intensity = 60; tl.enabled = false;
         var pr = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(pr, D + "后期.asset"); var bl = pr.Add<Bloom>(true); bl.intensity.value = .75f; bl.threshold.value = 1.0f; bl.scatter.value = .72f; var tm = pr.Add<Tonemapping>(true); tm.mode.value = TonemappingMode.ACES; var ca = pr.Add<ColorAdjustments>(true); ca.postExposure.value = .60f; ca.contrast.value = 6; ca.saturation.value = 4; var vg = pr.Add<Vignette>(true); vg.intensity.value = .26f; foreach (var c in pr.components) AssetDatabase.AddObjectToAsset(c, pr); var vo = new GameObject("后期").AddComponent<Volume>(); vo.isGlobal = true; vo.sharedProfile = pr;
         var w = pl.AddComponent<LoopWalker>(); w.cam = cg.transform; w.torch = tl; w.T = sys; w.routes = mk.GetComponentsInChildren<Transform>(true).First(t => t.name == "路线").gameObject;
-        Directory.CreateDirectory("Assets/Scenes"); const string S = "Assets/Scenes/新地编_试走.unity"; EditorSceneManager.SaveScene(scene, S); AssetDatabase.SaveAssets(); EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(S, true) }; log.Append($"LOOP 物件 {nr} 碰撞 {nc} 三角 {tri}\n"); Debug.Log(log.ToString()); File.WriteAllText("build_log.txt", log.ToString());
-        PlayerSettings.productName = "新地编_试走"; PlayerSettings.companyName = "Yuan"; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080; PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.stripUnusedMeshComponents = true; PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x); PlayerSettings.runInBackground = true; PlayerSettings.bakeCollisionMeshes = true;
-        string o = Path.GetFullPath("Build/新地编_试走.exe"); var rp = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { S }, locationPathName = o, target = BuildTarget.StandaloneWindows64, options = BuildOptions.CompressWithLz4HC }); Debug.Log($"LOOP 打包 {rp.summary.result} 错误 {rp.summary.totalErrors}"); File.AppendAllText("build_log.txt", $"打包 {rp.summary.result} 错误 {rp.summary.totalErrors}\n"); if (rp.summary.totalErrors > 0) EditorApplication.Exit(3);
+        Directory.CreateDirectory("Assets/Scenes"); if (!EditorSceneManager.SaveScene(scene, S)) throw new IOException("场景写入失败"); AssetDatabase.SaveAssets(); EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(S, true) }; log.Append($"LOOP 物件 {nr} 碰撞 {nc} 三角 {tri}\n"); Debug.Log(log.ToString()); File.WriteAllText("build_log.txt", log.ToString());
+        PlayerSettings.productName = "圆与莫比乌斯环"; PlayerSettings.bundleVersion = "0.3.0"; PlayerSettings.companyName = "Yuan"; PlayerSettings.defaultScreenWidth = 1920; PlayerSettings.defaultScreenHeight = 1080; PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow; PlayerSettings.stripUnusedMeshComponents = true; PlayerSettings.SetScriptingBackend(UnityEditor.Build.NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x); PlayerSettings.runInBackground = true; PlayerSettings.bakeCollisionMeshes = true;
+    }
+
+    [MenuItem("圆/打包 Windows 可玩原型")]
+    public static void Build()
+    {
+        MakeScene();
+        var options = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-templeFast") >= 0
+            ? BuildOptions.CompressWithLz4 : BuildOptions.CompressWithLz4HC;
+        string o = Path.GetFullPath("Build/EditorWindows/圆与莫比乌斯环.exe"); var rp = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { S }, locationPathName = o, target = BuildTarget.StandaloneWindows64, options = options }); Debug.Log($"LOOP 打包 {rp.summary.result} 错误 {rp.summary.totalErrors}"); File.AppendAllText("build_log.txt", $"打包 {rp.summary.result} 错误 {rp.summary.totalErrors}\n"); if (rp.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new System.Exception("Windows 打包失败");
     }
 }

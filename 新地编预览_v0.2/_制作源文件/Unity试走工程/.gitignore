@@ -1,0 +1,18 @@
+# 本地缓存和导出目录
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+/obj/
+/Build/
+/Builds/
+/Recordings/
+/build_log.txt
+/*.log
+/Assets/csc.rsp*
+/Assets/新地编/*.fbx*
+/Assets/新地编/材质*
+/Assets/新地编/后期.asset*
+/Assets/Scenes*
+/Assets/StreamingAssets/qa*

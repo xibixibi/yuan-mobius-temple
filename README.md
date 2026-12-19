@@ -1,3 +1,37 @@
+# 圆 · 莫比乌斯环　｜　逃出神殿
+
+**第三章　·　第一人称潜行解谜　·　Windows 64 位　·　v0.3 预发行试玩**
+
+[下载完整试玩包（ZIP）](https://github.com/xibixibi/yuan-mobius-temple/releases/download/level-playable-v0.3.0-preview.1/Yuan-Mobius-Temple-v0.3.0-preview.1-Win64.zip)　·　[发布说明与校验值](https://github.com/xibixibi/yuan-mobius-temple/releases/tag/level-playable-v0.3.0-preview.1)　·　[按键和存档](试玩_v0.3/开始前请读.txt)
+
+![神殿中，玫瑰窗的光穿过拱廊。Windows 实机标题画面](试玩_v0.3/标题.jpg)
+
+一双童鞋被送上了奉献盘。神子的双脚从来不许触地。今晚，你要自己走出去。
+
+1. 将下载的 ZIP **全部解压**。打开里面的文件夹，双击 `圆与莫比乌斯环.exe`。不需要安装 Unity。转发给朋友时请分享完整 ZIP。
+2. 选择「开始旅程」。用 WASD 移动、鼠标观察、E 互动、C 蹲行、空格躲藏。留意进门后变换的戒文。
+3. 迷路时按 Q，短暂显示下一个转弯的方向。F1 查看操作，Esc 暂停。亮度、视野、持续寻路、减少晃动与闪光都可以调整。
+
+| 读懂每间房的仪轨 | 找到愿意帮你的人 |
+| --- | --- |
+| ![正面圣堂](试玩_v0.3/圣堂.jpg) | ![厨房与老厨娘](试玩_v0.3/厨房.jpg) |
+| 避开巡灯，藏好行迹 | 从证物里找回记忆 |
+| ![正面遭遇守卫](试玩_v0.3/守卫.jpg) | ![奉献盘上的童鞋](试玩_v0.3/回忆.jpg) |
+
+神殿有 15 间房。被擒或在一间房里三次失仪后，会从另一面的灯龛醒来。走到月光井时，可以选择结算或继续下一圈。门闩、行囊与已读证物会保留。这里有 6 条捷径、45 件物品和 3 种结局。
+
+这一版开放第三章的神殿逃亡段，支持单槽自动存档。人物、材质和部分演出仍在制作。含追逐与短暂白光。
+
+## 给开发和测试同伴
+
+- [本版验收记录](试玩_v0.3/验收报告.md)　·　[首次试玩观察表](试玩_v0.3/首次试玩观察表.md)
+- [Unity 工程](新地编预览_v0.2/_制作源文件/Unity试走工程)　·　[本地构建与复测](新地编预览_v0.2/_制作源文件/Unity试走工程/开发说明.md)　·　[验收标准](新地编预览_v0.2/_制作源文件/Unity试走工程/验收标准.md)
+- 当前开发分支为 `level-playable-v0.3`，基于 [v0.2 通过审核的布局](https://github.com/xibixibi/yuan-mobius-temple/tree/level-preview-v0.2)。旧版白模保留在 [main](https://github.com/xibixibi/yuan-mobius-temple/tree/main)。
+- 本版试玩使用上方的专用下载链接。仓库中的 `新地编预览_v0.2/试走_Windows` 保留了当时用于确认空间的程序。
+
+<details>
+<summary>历史资料 · 原神殿结构白模 v1.0.0 的说明与截图</summary>
+
 # 《圆 · 莫比乌斯环》神殿结构白模
 
 一座哥特神殿的关卡白模：室内、外观、周围地形，还有圣堂完好和残破两种状态。整座殿用 Blender 几何节点参数化搭成，在 Unity 里第一人称走。
@@ -14,7 +48,7 @@
 
 ## 只想走一遍
 
-1. 到 [发布页](../../releases/latest) 下载 zip，整个解压。
+1. 到 [白模 v1.0.0 发布页](https://github.com/xibixibi/yuan-mobius-temple/releases/tag/v1.0.0) 下载 zip，整个解压。
 2. 双击 `1_双击试走_Windows` 里的 `神殿_试走.exe`。只能在 Windows 上跑，不用装 Unity 或 Blender。
 3. WASD 走，鼠标看。Tab 选空间，R 切换圣堂完好和残破，E 开关门，P 显示或隐藏占位，F1 到 F6 自动走动线。
 
@@ -57,3 +91,5 @@
 ## 版权
 
 没有附开源许可证，版权保留：可以看，未经同意请不要拿去用。`_制作工程/PolyHaven原件/` 里的模型来自 [Poly Haven](https://polyhaven.com)，是 CC0，不受这一条限制。
+
+</details>
