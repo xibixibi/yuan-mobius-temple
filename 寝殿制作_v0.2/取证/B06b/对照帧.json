@@ -1,0 +1,581 @@
+{
+  "units": "original JPEG L difference, not a shader-only mask",
+  "pairs": [
+    {
+      "label": "首次记录",
+      "a": "../B06a/entry/screen_000001.jpg",
+      "b": "entry/screen_000001.jpg",
+      "extra": "清晨 A · 便携入口 · 无界面",
+      "abs_mean": 0.0396,
+      "upper_lower": [
+        0.0009,
+        0.0783
+      ],
+      "over8": 970,
+      "sha": [
+        "8a7d201edd4b33daf1262fe87d9d4f581e1b0eca45dfc2c18655fd5fae6c983b",
+        "80340023ee8a323a8f885a325241c30e8230c8bf74c13226ff0ed29daedcbaa2"
+      ]
+    },
+    {
+      "label": "入场站稳",
+      "a": "../B06a/entry/screen_000044.jpg",
+      "b": "entry/screen_000044.jpg",
+      "extra": "清晨 A · 便携入口 · 无界面",
+      "abs_mean": 0.1289,
+      "upper_lower": [
+        0.0494,
+        0.2083
+      ],
+      "over8": 1430,
+      "sha": [
+        "30c770d745a8c0b55b29cc16e3eec93d40f4e40888c5df4fc88d323c44e853e5",
+        "a13d2ea1cdf76d9672b32c0f79a5772f3edff1913673ec3c47b703f405d79a9a"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 6",
+      "a": "../B06a/visit/Dawn0A_cord_01_0006.jpg",
+      "b": "visit/Dawn0A_cord_01_0006.jpg",
+      "extra": "步 6 · X 1.60 m · S 6.74 m · 眼高 1.476 m",
+      "abs_mean": 1.0212,
+      "upper_lower": [
+        0.5114,
+        1.5309
+      ],
+      "over8": 63365,
+      "sha": [
+        "dc6f51e3f0f54fe30008e58483d6af5f018a4d5ebb95d2f08a689423dd1d393a",
+        "ea8421976a914a216e86ebd34c65a2fa71a5e2fc192b83463b4efc5c5436870b"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 36",
+      "a": "../B06a/visit/Dawn0A_cord_01_0036.jpg",
+      "b": "visit/Dawn0A_cord_01_0036.jpg",
+      "extra": "步 36 · X 1.60 m · S 5.45 m · 眼高 1.500 m",
+      "abs_mean": 1.182,
+      "upper_lower": [
+        0.8232,
+        1.5408
+      ],
+      "over8": 97831,
+      "sha": [
+        "4d08e509b1036165685027942951ac3511e9137eb3a0997d57f776a1cede2d76",
+        "e4c47c48d44099f79caf732e2e8f4f373ea60b3e87daf260e64e00c1a2998357"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 66",
+      "a": "../B06a/visit/Dawn0A_cord_02_0066.jpg",
+      "b": "visit/Dawn0A_cord_02_0066.jpg",
+      "extra": "步 66 · X 1.60 m · S 4.67 m · 眼高 1.500 m",
+      "abs_mean": 0.7208,
+      "upper_lower": [
+        0.6151,
+        0.8265
+      ],
+      "over8": 1555,
+      "sha": [
+        "052c8da94b078de72f68b0795068ead1b498416651a4319c703d25bd0ac9f963",
+        "d4d7981525f5f77c41389130e4b12209241ed8c2721fb717e84b4d98baa7b260"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 96",
+      "a": "../B06a/visit/Dawn0A_cord_03_0096.jpg",
+      "b": "visit/Dawn0A_cord_03_0096.jpg",
+      "extra": "步 96 · X 1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.7739,
+      "upper_lower": [
+        0.6271,
+        0.9208
+      ],
+      "over8": 1282,
+      "sha": [
+        "ad92572402cb1317d8aace8a0438d58a4f297b855d5e9fff74a10b4603b78cdf",
+        "38f247364b3643bda27d0976e5e27f95232e6b30f6384617aa8bd8ecaa7d931d"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 126",
+      "a": "../B06a/visit/Dawn0A_cord_03_0126.jpg",
+      "b": "visit/Dawn0A_cord_03_0126.jpg",
+      "extra": "步 126 · X 1.53 m · S 3.29 m · 眼高 1.500 m",
+      "abs_mean": 0.743,
+      "upper_lower": [
+        0.5652,
+        0.9207
+      ],
+      "over8": 1059,
+      "sha": [
+        "b2dba918aa08d6d85ac6e3d576ea7f8dcd70909fa6244d0a177e9f1157fdfd9f",
+        "ff234cb2b86e760d806c70218b978387ff0f12eb6ace59f198c01479c3dcd01c"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 床阶 156",
+      "a": "../B06a/visit/Dawn0A_cord_04_0156.jpg",
+      "b": "visit/Dawn0A_cord_04_0156.jpg",
+      "extra": "步 156 · X 1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.772,
+      "upper_lower": [
+        0.6258,
+        0.9182
+      ],
+      "over8": 1459,
+      "sha": [
+        "deca7f26cf35c31fb5d350f22f2eb9a1c79092f6e55abc305591887bc84dfa39",
+        "2fdbc05c2406c49a8235744c2aebb88376de60e5d49817d52355239cf7a2af8a"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 盥洗 36",
+      "a": "../B06a/visit/Dawn0A_care_01_0036.jpg",
+      "b": "visit/Dawn0A_care_01_0036.jpg",
+      "extra": "步 36 · X -3.56 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.7256,
+      "upper_lower": [
+        0.6879,
+        0.7633
+      ],
+      "over8": 2588,
+      "sha": [
+        "7c56f2faec3cbd44a409d80a9c353ee23ee1889043996836830c9646a5ebd5dc",
+        "9a7ca2d6a22138c2698555674e91525482a3b6424e5c7683c4edaffa9881346b"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 盥洗 66",
+      "a": "../B06a/visit/Dawn0A_care_02_0066.jpg",
+      "b": "visit/Dawn0A_care_02_0066.jpg",
+      "extra": "步 66 · X -4.31 m · S 9.11 m · 眼高 1.500 m",
+      "abs_mean": 0.4985,
+      "upper_lower": [
+        0.5656,
+        0.4314
+      ],
+      "over8": 581,
+      "sha": [
+        "38affb0ad66fdb4afa88f1f7acfe708ce98ef881ae2374aadaf33e1a0e3d2eb3",
+        "30d30aa40e45c3bc89a7a898fefe3f51023073edb0c98bed44a5a3ab5463262c"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 盥洗 96",
+      "a": "../B06a/visit/Dawn0A_care_03_0096.jpg",
+      "b": "visit/Dawn0A_care_03_0096.jpg",
+      "extra": "步 96 · X -4.40 m · S 8.96 m · 眼高 1.500 m",
+      "abs_mean": 0.4728,
+      "upper_lower": [
+        0.5119,
+        0.4338
+      ],
+      "over8": 528,
+      "sha": [
+        "c1e76126668d8e3d4cca171b07c6aea2be73488809d039e9c2a15f4e895eccb5",
+        "aae5da2217117d45d33a8ffc14c3f46703caee4faeaefb7b24f0615b9ab8efc0"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 盥洗 126",
+      "a": "../B06a/visit/Dawn0A_care_04_0126.jpg",
+      "b": "visit/Dawn0A_care_04_0126.jpg",
+      "extra": "步 126 · X -4.14 m · S 9.11 m · 眼高 1.500 m",
+      "abs_mean": 0.5208,
+      "upper_lower": [
+        0.577,
+        0.4646
+      ],
+      "over8": 642,
+      "sha": [
+        "c8addad5ed094b26a3017242d61751656dcaf56f372f34e10a1299815a15735e",
+        "a6bb6c9d077bfb2340998f481c469c5f364cd661cd8df8119491a6bf73b81215"
+      ]
+    },
+    {
+      "label": "晨 D0 A · 盥洗 153",
+      "a": "../B06a/visit/Dawn0A_care_04_0153.jpg",
+      "b": "visit/Dawn0A_care_04_0153.jpg",
+      "extra": "步 153 · X -3.57 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.7418,
+      "upper_lower": [
+        0.6883,
+        0.7952
+      ],
+      "over8": 2602,
+      "sha": [
+        "061f45c6e69a2730afdbc3ac7d0d00a53e7be34e1215229090b0e7df34e7fa7f",
+        "24070526d277307d136abce9639681588911f62f82a335cfa3bdac56da3ee1db"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 6",
+      "a": "../B06a/visit/Dawn0B_cord_01_0006.jpg",
+      "b": "visit/Dawn0B_cord_01_0006.jpg",
+      "extra": "步 6 · X -1.60 m · S 6.74 m · 眼高 1.476 m",
+      "abs_mean": 1.006,
+      "upper_lower": [
+        0.495,
+        1.5171
+      ],
+      "over8": 64785,
+      "sha": [
+        "ab0e95f203a65385073513614bbcd436e63e8f08848246842ec5baf24838dc58",
+        "c3309ac59ff77638323d7fa31981052e5912dfbca387e0315af828cf572e7d53"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 36",
+      "a": "../B06a/visit/Dawn0B_cord_01_0036.jpg",
+      "b": "visit/Dawn0B_cord_01_0036.jpg",
+      "extra": "步 36 · X -1.60 m · S 5.45 m · 眼高 1.500 m",
+      "abs_mean": 1.1863,
+      "upper_lower": [
+        0.8225,
+        1.55
+      ],
+      "over8": 100451,
+      "sha": [
+        "cc1d32bf5fd39648be0066d0c18c2c1f25b881c4197ad750dc762acf2d9b4355",
+        "48d098330bc606486178ed003f975c1d5a0c87fe648b12edc42c816d15d1d406"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 66",
+      "a": "../B06a/visit/Dawn0B_cord_02_0066.jpg",
+      "b": "visit/Dawn0B_cord_02_0066.jpg",
+      "extra": "步 66 · X -1.60 m · S 4.67 m · 眼高 1.500 m",
+      "abs_mean": 0.7155,
+      "upper_lower": [
+        0.6027,
+        0.8283
+      ],
+      "over8": 2377,
+      "sha": [
+        "1b68610e1e81a7ba3c07c92c96a12705c8566875d2417109bc211bac9d25d8c6",
+        "4acdcb8b17f2b6704ef62a456ce5e9c932f49523148fa1c495d51cc97ca8ef68"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 96",
+      "a": "../B06a/visit/Dawn0B_cord_03_0096.jpg",
+      "b": "visit/Dawn0B_cord_03_0096.jpg",
+      "extra": "步 96 · X -1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.7848,
+      "upper_lower": [
+        0.6178,
+        0.9518
+      ],
+      "over8": 1989,
+      "sha": [
+        "79f7e4f99cdcc4a8155f8529124227c52948c7b33dcb8ff170d798b5ab4bb5e1",
+        "c371f6c2d9abe8dfcae438edd0ea18e0b0c040ab62ec7bd483518c1b7ae40c0f"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 126",
+      "a": "../B06a/visit/Dawn0B_cord_03_0126.jpg",
+      "b": "visit/Dawn0B_cord_03_0126.jpg",
+      "extra": "步 126 · X -1.53 m · S 3.29 m · 眼高 1.500 m",
+      "abs_mean": 0.7495,
+      "upper_lower": [
+        0.5589,
+        0.94
+      ],
+      "over8": 1578,
+      "sha": [
+        "cb498f7eb04fbcb3c1c30ef595dc316c7688ef096c94321cb6d22be62c5adc5d",
+        "643624909efe479480acc4938879cb872f63edddf371307e28d2a88d4d33d0af"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 床阶 156",
+      "a": "../B06a/visit/Dawn0B_cord_04_0156.jpg",
+      "b": "visit/Dawn0B_cord_04_0156.jpg",
+      "extra": "步 156 · X -1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.7865,
+      "upper_lower": [
+        0.6189,
+        0.9541
+      ],
+      "over8": 2071,
+      "sha": [
+        "4063c57aa1bfe151f5ec9d43b02050b2cfcb1eb4c407a03dbb78925d5b6cb4b0",
+        "516710ce41a35ae12faf46e6e70a3bf4c0dfba6686ec2d11cecd2075e181b0ae"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 盥洗 36",
+      "a": "../B06a/visit/Dawn0B_care_01_0036.jpg",
+      "b": "visit/Dawn0B_care_01_0036.jpg",
+      "extra": "步 36 · X 3.56 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.6458,
+      "upper_lower": [
+        0.6497,
+        0.6418
+      ],
+      "over8": 2141,
+      "sha": [
+        "11045dec15798245b1860c03c18719e524ef7b4bbf3866edc7189715f83a241d",
+        "bde45ce0141345a696ca4e0683673d0f35cc28aeb9bf596c0fb22808cff0cc2b"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 盥洗 66",
+      "a": "../B06a/visit/Dawn0B_care_02_0066.jpg",
+      "b": "visit/Dawn0B_care_02_0066.jpg",
+      "extra": "步 66 · X 4.31 m · S 9.11 m · 眼高 1.500 m",
+      "abs_mean": 0.4592,
+      "upper_lower": [
+        0.5253,
+        0.3931
+      ],
+      "over8": 486,
+      "sha": [
+        "89468f77b17eca45a1de58259fa8bddb35b76df803502ef4fab4534c53a9b016",
+        "3ad28501b831f0b34959810fc1df1421cbc75b1cb753f81afb8527f8d149794a"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 盥洗 96",
+      "a": "../B06a/visit/Dawn0B_care_03_0096.jpg",
+      "b": "visit/Dawn0B_care_03_0096.jpg",
+      "extra": "步 96 · X 4.40 m · S 8.96 m · 眼高 1.500 m",
+      "abs_mean": 0.4139,
+      "upper_lower": [
+        0.4593,
+        0.3686
+      ],
+      "over8": 496,
+      "sha": [
+        "be1d36e3bf74d5dfebe1bb5c12f9be78d5b61b9ff0c5f5e40ade5cb981c1dc39",
+        "f3bc076bd0dfc60e7ef70f13e4dbae4c9f5561f2c5726dd547338e8c67b5e86f"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 盥洗 126",
+      "a": "../B06a/visit/Dawn0B_care_04_0126.jpg",
+      "b": "visit/Dawn0B_care_04_0126.jpg",
+      "extra": "步 126 · X 4.14 m · S 9.11 m · 眼高 1.500 m",
+      "abs_mean": 0.471,
+      "upper_lower": [
+        0.5335,
+        0.4085
+      ],
+      "over8": 504,
+      "sha": [
+        "dfe145b6bdffc64a76e251d03a10004d40454c417bb78ac71c95a4bb41b66504",
+        "4b07ec55901fc260f93f02e2f51c9262dd7425700b6117c287c1e738c8ee4f79"
+      ]
+    },
+    {
+      "label": "晨 D0 B · 盥洗 153",
+      "a": "../B06a/visit/Dawn0B_care_04_0153.jpg",
+      "b": "visit/Dawn0B_care_04_0153.jpg",
+      "extra": "步 153 · X 3.57 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.6485,
+      "upper_lower": [
+        0.6484,
+        0.6487
+      ],
+      "over8": 2159,
+      "sha": [
+        "2ba21219901a63a4ed3f2dbdeed83ee1b453d385a845281e462893f77e449112",
+        "fa18b8ef1d8e8237f9463e5e1b9431b0dab6a2287ae16c457a61c52269422848"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 床阶 6",
+      "a": "../B06a/visit/Night4A_cord_01_0006.jpg",
+      "b": "visit/Night4A_cord_01_0006.jpg",
+      "extra": "步 6 · X 1.60 m · S 6.74 m · 眼高 1.476 m",
+      "abs_mean": 0.834,
+      "upper_lower": [
+        0.426,
+        1.2421
+      ],
+      "over8": 19633,
+      "sha": [
+        "5e68e4b5300cee4ec2bc4d4fdd09e009ba4831a33eb2af3fe89fa6df37d4b074",
+        "c0aa2cf4110cb0b101a7fd27b8c3e0817f42df51a0f06ce81f5b73b320fae6a6"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 床阶 36",
+      "a": "../B06a/visit/Night4A_cord_01_0036.jpg",
+      "b": "visit/Night4A_cord_01_0036.jpg",
+      "extra": "步 36 · X 1.60 m · S 5.45 m · 眼高 1.500 m",
+      "abs_mean": 1.1112,
+      "upper_lower": [
+        0.8364,
+        1.3859
+      ],
+      "over8": 49503,
+      "sha": [
+        "f82c0d180a25186e6f7caa5c2be4ad633bb5ec4cf217b2547640c10109bb72fb",
+        "650238466439ec6b589b6e53a91c451b8537c1eab63f334ff7c3bbb79cde7efa"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 床阶 96",
+      "a": "../B06a/visit/Night4A_cord_03_0096.jpg",
+      "b": "visit/Night4A_cord_03_0096.jpg",
+      "extra": "步 96 · X 1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.7408,
+      "upper_lower": [
+        0.5753,
+        0.9064
+      ],
+      "over8": 1424,
+      "sha": [
+        "8f56d8e425ced98f9e2b404c020ba94cafd9d25df4690b4309d4f00a42bf5304",
+        "2e62e7fb4a0e157782643184245ecd7722f24b7e7268461950c0621900cc52d9"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 盥洗 36",
+      "a": "../B06a/visit/Night4A_care_01_0036.jpg",
+      "b": "visit/Night4A_care_01_0036.jpg",
+      "extra": "步 36 · X -3.56 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.5138,
+      "upper_lower": [
+        0.5061,
+        0.5215
+      ],
+      "over8": 1081,
+      "sha": [
+        "ea399847202210f7c15a7721d0990cc5372e643caf4a8b3a125f55467fd4f091",
+        "011ea994817089ff27ae18a6e066fe8bbea0ac47b86cac02e74823c7fbb2d5d8"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 盥洗 96",
+      "a": "../B06a/visit/Night4A_care_03_0096.jpg",
+      "b": "visit/Night4A_care_03_0096.jpg",
+      "extra": "步 96 · X -4.40 m · S 8.96 m · 眼高 1.500 m",
+      "abs_mean": 0.3373,
+      "upper_lower": [
+        0.3802,
+        0.2944
+      ],
+      "over8": 169,
+      "sha": [
+        "17d15d182524c842e7ff3ecb516e3fdb2f50f5e04fde9a52d27361390caf2de5",
+        "d25c12d41b49b4392587ccf1c698b0f508691efc7ccde4dce6e056fbda7eaa57"
+      ]
+    },
+    {
+      "label": "夜 D4 A · 盥洗 153",
+      "a": "../B06a/visit/Night4A_care_04_0153.jpg",
+      "b": "visit/Night4A_care_04_0153.jpg",
+      "extra": "步 153 · X -3.57 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.5486,
+      "upper_lower": [
+        0.512,
+        0.5852
+      ],
+      "over8": 1124,
+      "sha": [
+        "0e84e6df5d6fc37054b64f1de05341664218af248d48f54cc74cfdfe94f59b3f",
+        "4c82f14f63c05d055fa09b8282b93e362aa2a1b18f5fae1b46ceca1be8a2d3f7"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 床阶 6",
+      "a": "../B06a/visit/Night4B_cord_01_0006.jpg",
+      "b": "visit/Night4B_cord_01_0006.jpg",
+      "extra": "步 6 · X -1.60 m · S 6.74 m · 眼高 1.476 m",
+      "abs_mean": 0.8348,
+      "upper_lower": [
+        0.4306,
+        1.239
+      ],
+      "over8": 19560,
+      "sha": [
+        "e630f0844cd65a85c80df9de60ecfdf0f4f89ca90123348e39fcac48b337ff99",
+        "96dc3473120e3ce674ce104e2542da277c08b4e8893d526134fd2dcfbabcbb80"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 床阶 36",
+      "a": "../B06a/visit/Night4B_cord_01_0036.jpg",
+      "b": "visit/Night4B_cord_01_0036.jpg",
+      "extra": "步 36 · X -1.60 m · S 5.45 m · 眼高 1.500 m",
+      "abs_mean": 1.0445,
+      "upper_lower": [
+        0.7789,
+        1.3101
+      ],
+      "over8": 44645,
+      "sha": [
+        "5c7d0c53e0ecc441291c32c4f2304f9b1adf43bcffe8b1b3e4ce326564052dfc",
+        "e823a579cce9adbbe862392c99b22b73aa2a5f5949731b11f7f9addeaa3a25e1"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 床阶 96",
+      "a": "../B06a/visit/Night4B_cord_03_0096.jpg",
+      "b": "visit/Night4B_cord_03_0096.jpg",
+      "extra": "步 96 · X -1.58 m · S 3.89 m · 眼高 1.500 m",
+      "abs_mean": 0.7348,
+      "upper_lower": [
+        0.5727,
+        0.8968
+      ],
+      "over8": 1580,
+      "sha": [
+        "8fbd72fa4536da54334a417328c1fec113225819e4c269ca89079f004f62d026",
+        "4cdeb09632286163a040aa21fa6b1596c405b9c0f70041cc8d0b4afb046952f5"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 盥洗 36",
+      "a": "../B06a/visit/Night4B_care_01_0036.jpg",
+      "b": "visit/Night4B_care_01_0036.jpg",
+      "extra": "步 36 · X 3.56 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.5754,
+      "upper_lower": [
+        0.5399,
+        0.6109
+      ],
+      "over8": 1365,
+      "sha": [
+        "9eb7181205df060c09082d9a7bdf7cb910894e66f5502fdcdf90d06f8da7c40b",
+        "4feb903ceb6c31f99d79770badac393ee60d049d222054f9a0798eb02dcc04f0"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 盥洗 96",
+      "a": "../B06a/visit/Night4B_care_03_0096.jpg",
+      "b": "visit/Night4B_care_03_0096.jpg",
+      "extra": "步 96 · X 4.40 m · S 8.96 m · 眼高 1.500 m",
+      "abs_mean": 0.3964,
+      "upper_lower": [
+        0.4307,
+        0.362
+      ],
+      "over8": 218,
+      "sha": [
+        "8673308ac83b697030ac90be38511bfafa8572f72af21706a1a993575e5159f0",
+        "844579c3201e03b86a578ea9b4dd7b00d85906e7de42c577a3a5640c94665ef2"
+      ]
+    },
+    {
+      "label": "夜 D4 B · 盥洗 153",
+      "a": "../B06a/visit/Night4B_care_04_0153.jpg",
+      "b": "visit/Night4B_care_04_0153.jpg",
+      "extra": "步 153 · X 3.57 m · S 9.43 m · 眼高 1.500 m",
+      "abs_mean": 0.5808,
+      "upper_lower": [
+        0.5428,
+        0.6188
+      ],
+      "over8": 1354,
+      "sha": [
+        "6a2189c20e28722f92318217a7e69deeaaae7d95bf49d0a0639b7e11539c2a60",
+        "cc6c9272179981eff4416a0bf6f98cd4544fb4c8bb2b371f7d92d71f4bcd00c3"
+      ]
+    }
+  ]
+}

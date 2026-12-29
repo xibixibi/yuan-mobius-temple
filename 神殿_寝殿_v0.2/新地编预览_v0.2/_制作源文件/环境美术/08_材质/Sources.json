@@ -1,0 +1,188 @@
+[
+  {
+    "key": "Plaster",
+    "asset": "plastered_wall_03",
+    "resolution": "2k",
+    "metres": [
+      4.0,
+      4.0
+    ],
+    "page": "https://polyhaven.com/a/plastered_wall_03",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/plastered_wall_03",
+    "filesApi": "https://api.polyhaven.com/files/plastered_wall_03",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_03/plastered_wall_03_diff_2k.jpg",
+        "sha256": "a5eb39f681f98bcf691d8611ea5388307cef67de074877dd04c738c90fb9e5a9"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/plastered_wall_03/plastered_wall_03_nor_gl_2k.png",
+        "sha256": "f1c65a0105be503b28bff2fca4f346b590f90512bf01fdac22e1e901f286ec71"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/plastered_wall_03/plastered_wall_03_rough_2k.png",
+        "sha256": "09eefc6442a041c7c6e5a5351117e9e1db6bf5f3ce61a4bf98bb7f7f4f5488cc"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/plastered_wall_03/plastered_wall_03_ao_2k.png",
+        "sha256": "60e1e32a013b749afefeb00240fe059997570cf255736d10d449bd4cd80cfe47"
+      }
+    }
+  },
+  {
+    "key": "Limestone",
+    "asset": "worn_rock_natural_01",
+    "resolution": "2k",
+    "metres": [
+      2.0,
+      2.0
+    ],
+    "page": "https://polyhaven.com/a/worn_rock_natural_01",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/worn_rock_natural_01",
+    "filesApi": "https://api.polyhaven.com/files/worn_rock_natural_01",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_diff_2k.jpg",
+        "sha256": "084e528a8b63684cf6cd9c9c1d44cef32a8f4c9e8404394a4a1a40c70cbf000d"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_rock_natural_01/worn_rock_natural_01_nor_gl_2k.png",
+        "sha256": "bf54d704c51f258403f82f499570005af1be936ecca5fc5289148a1bf09a13ac"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_rock_natural_01/worn_rock_natural_01_rough_2k.png",
+        "sha256": "8055f48ebec96ac95a96bbf04a51b71d026f3b0aa1467d9df55f660c574e2aae"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/worn_rock_natural_01/worn_rock_natural_01_ao_2k.png",
+        "sha256": "b08ad1e1194aa30e3f4c77bff9821ba14906ce2a5cbf1935a11faf10649bfd45"
+      }
+    }
+  },
+  {
+    "key": "Slate",
+    "asset": "stone_tiles_02",
+    "resolution": "2k",
+    "metres": [
+      2.0,
+      2.0
+    ],
+    "page": "https://polyhaven.com/a/stone_tiles_02",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/stone_tiles_02",
+    "filesApi": "https://api.polyhaven.com/files/stone_tiles_02",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_tiles_02/stone_tiles_02_diff_2k.jpg",
+        "sha256": "02e056f5f5fbcbd90212bd4c7b8c1e979a10685a3291b6b25b19eeeb84f7d410"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/stone_tiles_02/stone_tiles_02_nor_gl_2k.png",
+        "sha256": "8cf8847b22ca1a25770bf92e9aa32fbcf26eb3c8e4a73203bdf95fc5767b5786"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/stone_tiles_02/stone_tiles_02_rough_2k.png",
+        "sha256": "a96c974dd5c13de054571320fe0d776d69cf95d1bdf3e83c6b51c533ad82ef80"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/stone_tiles_02/stone_tiles_02_ao_2k.png",
+        "sha256": "b03e9f1cf1c38bfbb651f61a61b90d3008672c668c6cd6106c5187d46c1910df"
+      }
+    }
+  },
+  {
+    "key": "Oak",
+    "asset": "black_oak_veneer",
+    "resolution": "2k",
+    "metres": [
+      1.0,
+      1.0
+    ],
+    "page": "https://polyhaven.com/a/black_oak_veneer",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/black_oak_veneer",
+    "filesApi": "https://api.polyhaven.com/files/black_oak_veneer",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_oak_veneer/black_oak_veneer_diff_2k.jpg",
+        "sha256": "d2653c9cf8e05171ba2256c92315cf39fe230482b433a6a9c02cf26ef566624c"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/black_oak_veneer/black_oak_veneer_nor_gl_2k.png",
+        "sha256": "a230995c8a159f04dd7adf25d52868502bc5411e4f6ca3071d00ce8bda5c7fea"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/black_oak_veneer/black_oak_veneer_rough_2k.png",
+        "sha256": "99e93419b4232fdb558d0d3d14495fbf23bbcb11c547945ee57c5441db8a6d2b"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/black_oak_veneer/black_oak_veneer_ao_2k.png",
+        "sha256": "2e93cfadd8cff023d7bd40d41c71e898c52be5b167f4c4a16ba649527dd2ea5e"
+      }
+    }
+  },
+  {
+    "key": "Linen",
+    "asset": "rough_linen",
+    "resolution": "1k",
+    "metres": [
+      0.2707081,
+      0.2713
+    ],
+    "page": "https://polyhaven.com/a/rough_linen",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/rough_linen",
+    "filesApi": "https://api.polyhaven.com/files/rough_linen",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+        "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_nor_gl_1k.png",
+        "sha256": "ebafddfe30e304f9479e1005c800c4b0b2280fd8de9eeb1a96f92f57b999ea72"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_rough_1k.png",
+        "sha256": "040eeef8041e3c619e5a17a76bb5f376416ce17f1ac42a04003a67952cc206a3"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rough_linen/rough_linen_ao_1k.png",
+        "sha256": "3f9958470d582e5a5a8395acc68733984b8c045413755ef34a2e42da81e5a5b7"
+      }
+    }
+  },
+  {
+    "key": "Velvet",
+    "asset": "velour_velvet",
+    "resolution": "1k",
+    "metres": [
+      0.2842282,
+      0.2735
+    ],
+    "page": "https://polyhaven.com/a/velour_velvet",
+    "license": "https://polyhaven.com/license",
+    "assetApi": "https://api.polyhaven.com/info/velour_velvet",
+    "filesApi": "https://api.polyhaven.com/files/velour_velvet",
+    "maps": {
+      "Diffuse": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+        "sha256": "e6e92d808b3456deb892ff17905f3b44717fcfbcbce9fcf03ad7abcabda799df"
+      },
+      "nor_gl": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/velour_velvet/velour_velvet_nor_gl_1k.png",
+        "sha256": "0bfa4622e13072494f36ce32d6af5e95b1037eb05e6dac10e39e90aac4154ed1"
+      },
+      "Rough": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/velour_velvet/velour_velvet_rough_1k.png",
+        "sha256": "abbf0df83e6b19e8924f3e32eb853d5f0a78d6a64f96e2aff16803ca2bae99d8"
+      },
+      "AO": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/velour_velvet/velour_velvet_ao_1k.png",
+        "sha256": "c4cec61d7866b6afce29432ef13201d447039c40809d4efd30fda63665597d06"
+      }
+    }
+  }
+]

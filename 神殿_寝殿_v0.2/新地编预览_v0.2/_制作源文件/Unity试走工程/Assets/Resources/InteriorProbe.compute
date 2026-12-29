@@ -1,0 +1,58 @@
+// Local HDR specular prefilter for the chapel's moving scene states.
+// Roughness follows the inverse of URP's perceptual roughness to mip mapping.
+// Source and destination never alias. Dispatch a single mip and its six faces.
+#pragma kernel ProjectGGX
+TextureCube<float4> _VaultSource;
+SamplerState sampler_VaultSource;
+RWTexture2DArray<float4> _Faces;
+int _Edge, _Level, _Samples, _BaseEdge;
+
+float3 Direction(uint face, float2 p)
+{
+    if (face == 0) return float3( 1, -p.y, -p.x);
+    if (face == 1) return float3(-1, -p.y,  p.x);
+    if (face == 2) return float3( p.x,  1,  p.y);
+    if (face == 3) return float3( p.x, -1, -p.y);
+    if (face == 4) return float3( p.x, -p.y, 1);
+    return float3(-p.x, -p.y, -1);
+}
+
+[numthreads(8,8,1)]
+void ProjectGGX(uint3 tid:SV_DispatchThreadID)
+{
+    if (tid.x >= (uint)_Edge || tid.y >= (uint)_Edge || tid.z >= 6u) return;
+    const float pi=3.14159265359;
+    float3 N=normalize(Direction(tid.z, 2*(tid.xy+.5)/(float)_Edge - 1));
+    float3 axis=abs(N.y)<.999 ? float3(0,1,0) : float3(1,0,0);
+    float3 tangent=normalize(cross(axis,N));
+    float3 bitangent=cross(N,tangent);
+    float rough=(1.7-sqrt(max(.09,2.89-2.8*saturate((float)_Level/6))))/1.4;
+    float a2=max(1e-5,rough*rough*rough*rough);
+    float omegaTexel=(4*pi)/(6.0*_BaseEdge*_BaseEdge);
+    float3 sum=0;
+    float weight=0;
+    for(uint i=0;i<(uint)_Samples;i++)
+    {
+        // Low-discrepancy pairs sample the GGX normal distribution.
+        float phi=2*pi*(i+.5)/_Samples;
+        float y=reversebits(i)*2.32830643654e-10;
+        float cosTheta=sqrt((1-y)/(1+(a2-1)*y));
+        float sinTheta=sqrt(saturate(1-cosTheta*cosTheta));
+        float2 xy;
+        sincos(phi,xy.y,xy.x);
+        float3 H=N*cosTheta+sinTheta*(tangent*xy.x+bitangent*xy.y);
+        float3 L=2*cosTheta*H-N;
+        float nL=saturate(dot(N,L));
+        if(nL>0)
+        {
+            float b=1+(a2-1)*cosTheta*cosTheta;
+            float pdf=a2/(4*pi*b*b);
+            float omegaSample=1/max(1e-5,_Samples*pdf);
+            float lod=clamp(.5*log2(omegaSample/omegaTexel),0,8);
+            float3 light=_VaultSource.SampleLevel(sampler_VaultSource,L,lod).rgb;
+            sum+=light*nL;
+            weight+=nL;
+        }
+    }
+    _Faces[tid]=float4(max(0,sum/max(.001,weight)),1);
+}

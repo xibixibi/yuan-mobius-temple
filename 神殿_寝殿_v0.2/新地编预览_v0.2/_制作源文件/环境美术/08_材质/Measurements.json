@@ -1,0 +1,206 @@
+[
+  {
+    "key": "Plaster",
+    "metres": [
+      4.0,
+      4.0
+    ],
+    "pixels": [
+      2048,
+      2048
+    ],
+    "pairBytes": 8998904,
+    "meanSRGB255": [
+      136.3248,
+      124.8138,
+      113.5649
+    ],
+    "meanNRA255": [
+      127.5174,
+      127.4693,
+      232.3167,
+      254.9241
+    ],
+    "seamRatioRGB": [
+      1.036,
+      1.002
+    ],
+    "seamRatioNRA": [
+      1.05,
+      1.022
+    ],
+    "brightestCellDelta": 13.222,
+    "albedoSha256": "a5eb39f681f98bcf691d8611ea5388307cef67de074877dd04c738c90fb9e5a9",
+    "nraSha256": "514a9c3ed54fa0117485cad256f2b0cdc07594a0696bc06611ca47b1e355d8af"
+  },
+  {
+    "key": "Limestone",
+    "metres": [
+      2.0,
+      2.0
+    ],
+    "pixels": [
+      2048,
+      2048
+    ],
+    "pairBytes": 12418300,
+    "meanSRGB255": [
+      168.235,
+      142.5844,
+      105.3707
+    ],
+    "meanNRA255": [
+      125.7302,
+      125.6112,
+      216.2606,
+      245.7478
+    ],
+    "seamRatioRGB": [
+      1.096,
+      1.006
+    ],
+    "seamRatioNRA": [
+      1.061,
+      1.168
+    ],
+    "brightestCellDelta": 7.136,
+    "albedoSha256": "084e528a8b63684cf6cd9c9c1d44cef32a8f4c9e8404394a4a1a40c70cbf000d",
+    "nraSha256": "9caf6ad5657567dafc26d7243a585715f77be0e76f79ec1fccdaa088647504ea"
+  },
+  {
+    "key": "Slate",
+    "metres": [
+      2.0,
+      2.0
+    ],
+    "pixels": [
+      2048,
+      2048
+    ],
+    "pairBytes": 13130817,
+    "meanSRGB255": [
+      122.3997,
+      121.902,
+      114.3674
+    ],
+    "meanNRA255": [
+      127.1832,
+      127.7779,
+      170.0078,
+      236.7249
+    ],
+    "seamRatioRGB": [
+      1.007,
+      0.971
+    ],
+    "seamRatioNRA": [
+      1.096,
+      1.054
+    ],
+    "brightestCellDelta": 6.055,
+    "albedoSha256": "02e056f5f5fbcbd90212bd4c7b8c1e979a10685a3291b6b25b19eeeb84f7d410",
+    "nraSha256": "2283f2b941ccd5f736f285ac45e54492c1c27946b5aae7fce845089b1bac4314"
+  },
+  {
+    "key": "Oak",
+    "metres": [
+      1.0,
+      1.0
+    ],
+    "pixels": [
+      2048,
+      2048
+    ],
+    "pairBytes": 9966518,
+    "meanSRGB255": [
+      106.7567,
+      97.2951,
+      87.4056
+    ],
+    "meanNRA255": [
+      126.4719,
+      126.3934,
+      168.7948,
+      244.963
+    ],
+    "seamRatioRGB": [
+      0.933,
+      0.953
+    ],
+    "seamRatioNRA": [
+      0.959,
+      1.271
+    ],
+    "brightestCellDelta": 1.154,
+    "albedoSha256": "d2653c9cf8e05171ba2256c92315cf39fe230482b433a6a9c02cf26ef566624c",
+    "nraSha256": "568e07867f3b1c068c760a81261549d55011aa8930c53b5bb501220d61732815"
+  },
+  {
+    "key": "Linen",
+    "metres": [
+      0.2707081,
+      0.2713
+    ],
+    "pixels": [
+      1024,
+      1026
+    ],
+    "pairBytes": 4214373,
+    "meanSRGB255": [
+      145.3076,
+      171.0546,
+      205.3848
+    ],
+    "meanNRA255": [
+      127.4683,
+      127.541,
+      183.1719,
+      197.0029
+    ],
+    "seamRatioRGB": [
+      0.937,
+      1.013
+    ],
+    "seamRatioNRA": [
+      1.068,
+      1.049
+    ],
+    "brightestCellDelta": 0.385,
+    "albedoSha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57",
+    "nraSha256": "6e95216a0df1e2556124a6b41937a15dde29f5acd349612051aa17bad5eac70b"
+  },
+  {
+    "key": "Velvet",
+    "metres": [
+      0.2842282,
+      0.2735
+    ],
+    "pixels": [
+      1024,
+      985
+    ],
+    "pairBytes": 3378434,
+    "meanSRGB255": [
+      173.6179,
+      45.11,
+      71.1348
+    ],
+    "meanNRA255": [
+      127.5005,
+      127.5209,
+      185.1739,
+      227.2914
+    ],
+    "seamRatioRGB": [
+      1.079,
+      1.105
+    ],
+    "seamRatioNRA": [
+      1.057,
+      1.035
+    ],
+    "brightestCellDelta": 1.118,
+    "albedoSha256": "e6e92d808b3456deb892ff17905f3b44717fcfbcbce9fcf03ad7abcabda799df",
+    "nraSha256": "1198e5c2b817e2c071ae013e7f2b30ae295795001ab8d6fd9c2f83341a62543b"
+  }
+]

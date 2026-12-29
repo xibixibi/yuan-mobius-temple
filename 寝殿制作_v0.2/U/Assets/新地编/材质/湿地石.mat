@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: "\u6E7F\u5730\u77F3"
+  m_Shader: {fileID: 4800000, guid: da30b7e6a6928674aa6e10ea0b1ab706, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Fresco:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _R01BoardLUT:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ScanAlbedo:
+        m_Texture: {fileID: 2800000, guid: e7af8679d71c1c149b16032c7576f9f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ScanNRA:
+        m_Texture: {fileID: 2800000, guid: 939e83eeeea7f1d4c9c53498b708ca04, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Block: 1.02
+    - _Conservation: 0
+    - _Course: 0.46
+    - _Cull: 2
+    - _Emit: 0
+    - _FrescoRatio: 0
+    - _Joint: 0.013
+    - _Metal: 0
+    - _Mode: 7
+    - _PanelRatio: 0.72
+    - _PigmentLift: 0
+    - _R01Board: 0
+    - _R01Thread: 0
+    - _SafeText: 0
+    - _Smooth: 0.59
+    - _Tint: 1
+    - _WeatherSeal: 0
+    m_Colors:
+    - _A: {r: 0.4104358, g: 0.39761075, b: 0.4035924, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ScanMean: {r: 0.19995119, g: 0.1980115, b: 0.17273098, a: 1}
+    - _ScanParams: {r: 2.35, g: 0.71, b: 0.74, a: 0.52}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

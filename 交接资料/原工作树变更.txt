@@ -1,0 +1,88 @@
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/EnvAssembler.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/EnvPalette.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/LoopBuilder.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/YuanBaker.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env02.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env02.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env03.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env03.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env04.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env04.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env09.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env09.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env10.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env10.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env11.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env11.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env22.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env22.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env40.fbx
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env40.json
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/EnvironmentProof.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/HolyAir.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/LightDesk.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/LightingStudio.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/RoomLights.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/RoomMirrors.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/StudioProof.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/LoopWalker.cs
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Shaders/ChapelIrradiance.hlsl
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Shaders/EnvironmentSurface.hlsl
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Shaders/HolyAir.shader
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Shaders/Stone.shader
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/开发版入口/启动说明.txt
+ M 新地编预览_v0.2/_制作源文件/Unity试走工程/美术/光位表.md
+ M 新地编预览_v0.2/_制作源文件/环境美术/02_建筑细化与窗套/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/02_建筑细化与窗套/replace.json
+ M 新地编预览_v0.2/_制作源文件/环境美术/02_建筑细化与窗套/说明.md
+ M 新地编预览_v0.2/_制作源文件/环境美术/03_肋穹与星象天窗/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/03_肋穹与星象天窗/交接.md
+ M 新地编预览_v0.2/_制作源文件/环境美术/04_寝床与织物硬表面/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/09_寝殿日用与环境叙事/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/10_正反面礼仪变体/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/10_正反面礼仪变体/说明.md
+ M 新地编预览_v0.2/_制作源文件/环境美术/11_污染与活体材质/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/22_提灯底盘与吊耳/build.py
+ M 新地编预览_v0.2/_制作源文件/环境美术/40_落地烛台/build.py
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/BedroomLightBake.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/BedroomLightBake.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/BedroomWickImport.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Editor/BedroomWickImport.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env42.fbx
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env42.fbx.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env42.json
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env42.json.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env43.fbx
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env43.fbx.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env43.json
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Environment/Models/Env43.json.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomAccess.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomAccess.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomCycle.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomCycle.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomFilm.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomFilm.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomFooting.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomFooting.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomIsolate.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomIsolate.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomNative.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomNative.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomProof.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomProof.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomRetreat.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomRetreat.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomReview.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomReview.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomTransit.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomTransit.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomVisible.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomVisible.cs.meta
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomVisit.cs
+?? 新地编预览_v0.2/_制作源文件/Unity试走工程/Assets/Scripts/Lighting/BedroomVisit.cs.meta
+?? 新地编预览_v0.2/_制作源文件/环境美术/04_寝床与织物硬表面/说明.md
+?? 新地编预览_v0.2/_制作源文件/环境美术/09_寝殿日用与环境叙事/M4_日用陈设说明.md
+?? 新地编预览_v0.2/_制作源文件/环境美术/11_污染与活体材质/R01_说明.md
+?? 新地编预览_v0.2/_制作源文件/环境美术/40_落地烛台/说明.md
+?? 新地编预览_v0.2/_制作源文件/环境美术/42_寝殿圣毯/
+?? 新地编预览_v0.2/_制作源文件/环境美术/43_寝殿背屏/

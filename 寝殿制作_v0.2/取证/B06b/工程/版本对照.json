@@ -1,0 +1,54 @@
+{
+  "工程/hashes.csv": {
+    "before": 130,
+    "after": 130,
+    "changes": {
+      "Assets\\Shaders\\EnvironmentSurface.hlsl": [
+        "7c29c5229e13f066e97f0dbd2c0d6498dae9be72042e14f5c5ae01ec2e4ef03f",
+        "7652890f0d06a9fdbe4ad34e5eeac3a14f3f7b3e3f48ed53b56cb4b2310fb3ae"
+      ]
+    }
+  },
+  "工程/player.csv": {
+    "before": 175,
+    "after": 175,
+    "changes": {
+      "圆与莫比乌斯环_环境重制_Data\\boot.config": [
+        "2970bf61acc9a39abf1520cfdab4bd9f359dc685afbdfd5a8a8fb88c10b7a600",
+        "0372cd300b49209f9635a807fcd242e971ede27298d7843efc7471c7e13f2108"
+      ],
+      "圆与莫比乌斯环_环境重制_Data\\data.unity3d": [
+        "6efcb7c9fc9136d29f407a31dbf8852f60aebeaef9fee1ae39e975ab25d1f5c0",
+        "bab0958f7d6c94e18ce367ef1e723717060b23daae637a20c151d8d2fef8097a"
+      ]
+    }
+  },
+  "source.csv": {
+    "before": 30,
+    "after": 30,
+    "changes": {
+      "Unity试走工程/Assets/Shaders/EnvironmentSurface.hlsl": [
+        "7c29c5229e13f066e97f0dbd2c0d6498dae9be72042e14f5c5ae01ec2e4ef03f",
+        "7652890f0d06a9fdbe4ad34e5eeac3a14f3f7b3e3f48ed53b56cb4b2310fb3ae"
+      ]
+    }
+  },
+  "matching_tables": {
+    "EnvironmentObjects.csv": true,
+    "EnvironmentTopology.csv": true,
+    "data.sha256": true,
+    "R01Display.dll": true,
+    "R01Display.cpp": true
+  },
+  "assembly_same": true,
+  "assembly": "6101F3C2F804ED9F2BDD6E2759A78E36F1837499E08ECB57011F815FC685932D",
+  "visit": {
+    "ticks": 4976,
+    "pictures": 912,
+    "differences": {
+      "frame": 4976
+    },
+    "old_sha256": "52478337af195954c37a7f652e17b928db3931fcc0a3d3ebcbab655954d65fad",
+    "new_sha256": "0bd469fc28d7278482f4993d43f3a7e4858630f4c051fbe80f1208d33d94f4e7"
+  }
+}

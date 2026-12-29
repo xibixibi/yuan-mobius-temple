@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>神殿图录　·　圆与莫比乌斯环</title>
+<style>
+:root{--bg:#101116;--panel:#17191e;--sep:#383638;--ink:#ece6da;--muted:#aea99f;--gold:#d3ae77;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,select,a,input{font:inherit;color:inherit;accent-color:var(--gold)}button,select{background:none;border:none;cursor:pointer;border-radius:4px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button{padding:.53rem .85rem}button:hover,a:hover{color:#ffe3b5}
+button[aria-pressed=true],button[aria-selected=true]{background:#342e28;color:#ffdfa6}a{color:var(--gold);text-decoration:none}option{background:var(--panel)}[hidden]{display:none!important}
+header{height:76px;border-bottom:1px solid var(--sep);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3.8vw,80px);gap:24px}
+header .brand{display:flex;align-items:center;gap:16px}header strong{font:600 clamp(17px,1.45vw,24px)/1.2 var(--serif);letter-spacing:.14em}
+header small,.code{color:var(--gold);font:12px/1.6 Georgia,serif;letter-spacing:.16em}
+nav{display:flex;gap:clamp(8px,2.15vw,38px);align-items:center;white-space:nowrap}nav a{color:var(--muted)}
+.rose{position:relative;width:41px;height:41px;color:var(--gold)}
+main{max-width:2110px;margin:auto;display:grid;grid-template-columns:clamp(180px,15.8vw,265px) minmax(0,1fr);gap:clamp(16px,2.8vw,58px);padding:clamp(20px,2vw,42px) clamp(20px,3.8vw,80px) 24px}
+aside{min-width:0}.smallhead{display:flex;justify-content:space-between;align-items:center;padding:0 4px 14px;border-bottom:1px solid var(--sep);color:var(--muted);font-size:12px;letter-spacing:.15em}
+.list{display:flex;flex-direction:column;gap:3px;padding:10px 6px 5px 0;overflow:auto;max-height:calc(100dvh - 187px);scrollbar-width:thin;scrollbar-color:#625447 transparent}
+.list button{display:flex;align-items:center;text-align:left;gap:12px;padding:9px 8px;font-size:13px;min-height:50px;border-left:2px solid transparent;color:#d4cfc5}
+.list .n{display:flex;align-items:center;justify-content:center;width:44px;height:33px;flex-shrink:0;background:linear-gradient(#080b1080,#080b10a8),var(--pic) center 48%/cover;
+ color:#f9e5bf;font:15px Georgia,serif;font-variant-numeric:tabular-nums;border:1px solid #9d8e7530;border-radius:2px}
+.list button:hover{background:#242329}.list button[aria-selected=true]{border-color:var(--gold);background:#332c25;color:#ffe1af}
+.article{min-width:0}.headline,.tools,.controls,.caption{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.headline{min-height:46px;margin:0 0 16px}h1{margin:0;font:600 clamp(24px,2vw,38px)/1.15 var(--serif);letter-spacing:.09em}
+h1 span{font:normal 15px Georgia,serif;color:var(--gold);margin-right:12px;vertical-align:middle}
+.tools{gap:8px}.rack{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--sep);border-radius:6px;background:#121318;color:#c4bfb6}
+.rack button{font-size:13px;min-height:32px;line-height:1;padding:0 13px}
+.stage{position:relative;width:100%;background:#07080a;min-height:170px;display:grid;place-items:center;overflow:hidden;border-radius:4px;isolation:isolate}
+.scene{position:relative;aspect-ratio:1.6;width:100%;max-width:calc(max(310px,100dvh - 331px)*1.6);overflow:hidden;background-color:#0b0c10}
+.scene.wide{max-width:calc(max(310px,100dvh - 331px)*1.7778);aspect-ratio:16/9}
+.scene img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+#previous{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rail{position:absolute;inset-block:0;left:var(--split);width:1px;background:#ffebc3;pointer-events:none;box-shadow:0 0 6px #0008}
+#rail::before{content:"‹　›";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;font:19px Georgia;background:#151310b8;border-radius:50%;border:1px solid var(--gold);white-space:nowrap}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
+#slider:focus-visible+#rail{width:3px;background:#fff}
+.tag{position:absolute;bottom:15px;left:15px;background:#0f0d10b0;color:#f8f1e3;padding:4px 12px;border:1px solid #ffffff26;border-radius:3px;font-size:12px}
+.tag.right{right:15px;left:auto}#error{position:absolute;top:42%;background:#461818;padding:15px 30px;z-index:6}
+#expand{position:absolute;right:14px;top:14px;background:#1814189e;color:white;z-index:4;border:1px solid #ffffff35;border-radius:3px;font-size:12px;padding:4px 11px}
+.stage:fullscreen{background:#07080a}.stage:fullscreen .scene{width:min(100vw,160vh);max-width:none}.stage:fullscreen .scene.wide{width:min(100vw,177.77vh)}
+.caption{padding:11px 0 16px;color:var(--muted);font-size:13px}.caption>div{display:flex;gap:16px}
+.controls{border-top:1px solid var(--sep);padding-top:16px;justify-content:flex-start;gap:18px}
+.controls>div{display:flex;align-items:center;gap:7px}.controls label{color:var(--muted);font-size:13px}
+.controls .next{margin-left:auto;white-space:nowrap}.next button{border:1px solid var(--sep);min-width:41px;font:20px Georgia,serif}
+select{border:1px solid var(--sep);padding:7px 13px;max-width:100%}p{margin:14px 0 0;color:var(--muted);line-height:1.9}
+#notice{color:#dbc19c}footer{margin:0 clamp(20px,3.8vw,80px);padding:16px 0 32px;border-top:1px solid var(--sep);font-size:12px;color:#999387;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:1100px){.controls{gap:10px}.rack button{padding:0 10px}header small{display:none}.list button{gap:8px;padding-left:5px}.list .n{width:34px}.next button{min-width:31px}}
+@media(max-width:900px){header{height:auto;min-height:66px;flex-wrap:wrap;padding-block:13px;gap:10px}.smallhead{display:none}main{display:block;padding-top:8px}.list{flex-direction:row;margin-bottom:12px;max-height:none}.list button{white-space:nowrap;min-height:39px;padding-block:5px}.scene,.scene.wide{max-width:none}.rack{flex-wrap:wrap}.caption{gap:5px}.controls>div{flex-wrap:wrap}.controls .next{margin-left:0}nav{font-size:12px;gap:13px}.headline{gap:10px}.tag{font-size:11px;bottom:7px;left:8px;padding:2px 7px}.tag.right{right:8px}#expand{top:7px;right:8px}.rose{width:32px;height:32px}}
+button:disabled{opacity:.38;cursor:default}#close,#preset{max-width:calc(100vw - 97px)}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg class="rose" viewBox="-26 -26 52 52" fill="none" stroke="currentColor" aria-hidden="true">
+<circle r="24" stroke-width=".65"/><circle r="20.3" stroke-width="1.4"/>
+<path d="M-24 0h5M19 0h5M0 -24v5M0 19v5M-17-17l3 3M14 14l3 3M-17 17l3-3M14-14l3-3"/>
+<path d="M0 0C-4-6-7-8-10-8a8 8 0 0 0 0 16c7 0 12-16 20-16a8 8 0 0 1 0 16c-3 0-6-2-10-8Z" stroke-width="1.8"/>
+<path d="M0-16l1.2 3.8L4-11l-2.8 1L0-6l-1.2-4L-4-11l2.8-1.2ZM0 7l1 3 3 1-3 1-1 4-1-4-3-1 3-1Z" fill="currentColor" stroke="none"/>
+</svg>
+<strong>圆与莫比乌斯环</strong><small>V 0.2　／　神殿图录</small>
+</div>
+<nav><a href="神殿巡礼.mp4">实机漫游 ↗</a><a href="验收报告.html">验收报告 ↗</a><a href="使用说明.txt">试玩与操作 ↗</a></nav>
+</header>
+<main>
+<aside>
+  <div class="smallhead">房间目录 <span class="code">01 — 15</span></div>
+  <div class="list" id="rooms" role="listbox" aria-label="房间"></div>
+</aside>
+<div class="article">
+<div class="headline"><h1 id="title"></h1>
+<div class="tools"><div class="rack" id="views" aria-label="查看方式">
+<button value="scene">重制实机</button><button value="split">前后对比</button><button value="close">细部</button><button value="clay">灰模</button><button value="detail">专项</button></div></div>
+</div>
+<div class="stage" id="stage">
+<div class="scene" id="scene" style="--split:41%">
+  <img id="after" alt="环境重制版实机">
+  <img id="previous" hidden alt="重制前灯光版同机位实机">
+  <input id="slider" type="range" min="0" max="100" value="41" hidden aria-label="左右拖动，左侧为灯光版，右侧为重制版">
+  <div id="rail" hidden></div>
+  <span class="tag" id="tagOld" hidden>灯光版</span><span class="tag right" id="tagNew">环境重制</span>
+</div>
+  <button id="expand" title="全屏预览">⛶　全屏</button>
+  <div hidden id="error">未能载入画面。请确认图录和实机文件夹在一起。</div>
+</div>
+<div class="caption"><span id="caption"></span><div><a id="leftFile" hidden target="_blank" rel="noopener">查看原版 ↗</a><a id="source" target="_blank" rel="noopener">查看原图 ↗</a></div></div>
+<div class="controls">
+  <div id="closeBox" hidden><label for="close">镜头</label><select id="close"></select></div>
+  <div id="presetBox" hidden><label for="preset">状态</label><select id="preset"></select></div>
+  <div class="simple"><label>时段</label><div class="rack" id="hour"><button value="Dawn">清晨</button><button value="Night">深夜</button></div></div>
+  <div class="simple"><label>空间</label><div class="rack" id="face"><button value="A">正面</button><button value="B">反面</button></div></div>
+  <div class="simple"><label>污染</label><div class="rack" id="level"><button value="0">D0</button><button value="1">D1</button><button value="2">D2</button><button value="3">D3</button><button value="4">D4</button></div></div>
+  <div class="next"><button id="prevRoom" title="上一间" aria-label="上一间">←</button><span class="code" id="position"></span><button id="nextRoom" title="下一间" aria-label="下一间">→</button></div>
+</div>
+<p><span id="note"></span><span id="notice"></span></p>
+</div>
+</main>
+<footer>
+<span>Unity Windows 实机　/　15 间房　·　300 种基础状态　·　原生极高画质</span>
+<span>← → 换房　　 空格 对比　　 F 全屏　　 Esc 退出全屏</span>
+</footer>
+<script src="图录数据.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const rooms=['寝殿','净足所','长楼梯间','餐厅','授课厅','神位与赐福厅','大楼梯间','中枢大厅','厨房','石阶间','杂役院','奉献库','水闸室','排水暗渠','历代墓窖'];
+const story=[
+'先抬头看八幅穹画。走到床前，观察枕头压痕，再回望井栅上方的天窗。',
+'留意池沿水线、手巾和铜盆，试着沿水中和两侧干路分别走一遍。',
+'走过两跑阶梯，对照新旧轿辇帘角、抬杠和经常被手触碰的位置。',
+'长桌上有许多席位。找一找哪处刚有人用过餐。',
+'黑板前后，留意讲桌和课桌分别留下了怎样的书写痕迹。',
+'从北门沿红毯向前，再站上祭阶回看会众席。座椅的朝向和两侧唱诗席可在细部页对照。',
+'循着扭带灯的悬链向上看，再比较翻面后阶梯的旋向。',
+'围绕仪轨钟看一圈。观察铜件的支撑、刻度与外圈门洞。',
+'灶台和案板之间，能找到餐厅里那份汤的来处。',
+'从值房转入梯井，观察扶手在转折处的固定方式。',
+'院子真正向天空敞开。试着隔着布单看桥屋，再到井架下回望。',
+'十六双童鞋的形制相近。有一双的针脚和颜色与其余不同。',
+'从桥面沿轴承和导杆回看闸轮，再从下方看水帘背后的开口。',
+'走到圆岛，避开结算灯，沿光井仰看寝殿脚下的铜栅。',
+'石棺沿外圈排列。沿着编号走，留意序列在哪里中断。'
+];
+const labels={RunnerFront:'桌旗与绣边',EscutcheonWest:'柜门刻线与铜环 · 西',EscutcheonEast:'柜门刻线与铜环 · 东',RunnerHem:'桌旗近端与垂边',RunnerFar:'桌旗远端流苏',ShriftMirror:'告解亭 · 对侧',Dipper:'铜杓与弯月水线',Newel:'墓窖旋梯与柱脚',MarksWest:'西侧成长刻线',MarksEast:'东侧成长刻线',Shrift:'忏悔亭与折座',HideTable:'桌下承重与藏身处',WatchEast:'东侧值房',WellEast:'东侧井架',Offering:'供台与鞋列',BridgeWest:'栈桥西侧',Pier:'出水拱肩与柱础',Bail:'结算灯提梁',Alcove:'暗渠藏龛',Slab:'第十六任 · 移盖与断封',UnderTomb:'石棺后与支承',
+Studio:'主视角',HoursEast:'东侧日纹挂幔',HoursWest:'西侧月纹挂幔',PrayerBooks:'东排祈祷书',Cantor:'西排祈祷书',Entry:'从门口望向寝床',Dome:'封闭肋穹',Oculus:'星象天窗',Vault:'穹画与拱肋',Lancet:'尖拱窗',Bed:'帷幔与寝床',Pillows:'床枕',Curtain:'帷幔系绳',DeskEast:'东侧书案',Writing:'书案近景',CabinetWest:'西侧衣柜',CabinetDetail:'柜门细部',WritingWest:'西侧细部',Grille:'脚下圆栅',PoolEdge:'池沿',Basins:'盥洗器具',Landing:'长梯平台',Sedan:'轿辇',Tableware:'餐席',Hearth:'壁炉',Lectern:'讲台',Desks:'课桌',NorthDoor:'北门入厅',Ceremonial:'礼仪椅',PewBack:'会众席后背',PewEnd:'长椅端板',PewFront:'长椅正面',CrossAisle:'横过中廊',Choir:'相向唱诗席',ChoirDetail:'唱诗席细节',Altar:'神位全景',Mensa:'祭台',Throne:'神座',Statues:'石像',Arcade:'侧廊',Capital:'柱头',Clerestory:'高窗',Rose:'玫瑰窗',Return:'由祭阶回望',Spiral:'旋梯',Ring:'悬灯',Dial:'仪轨钟',OuterRing:'外廊',Stove:'炉灶',Prep:'案板',Stairwell:'梯井',Watch:'值房',Well:'井架',Bridge:'桥',Shoes:'童鞋',Stores:'供物',Wheel:'闸轮',Spillway:'泄水口',Lantern:'结算灯',Sarcophagus:'石棺',Niche:'灯龛',
+EastLancet:'侵蚀 · 东窗',MoonCradle:'翻面 · 悬饰',ChoirPier:'侵蚀 · 柱边',VesperWings:'翻面 · 垂翼',WellDown:'井栅垂视',SlotDown:'纵井深处',Fresco01to02:'穹顶壁画 01–02',Fresco03to04:'穹顶壁画 03–04',Fresco05to06:'穹顶壁画 05–06',Fresco07to08:'穹顶壁画 07–08',ClearSill:'窗槛透光',PillowEast:'东侧枕面',PillowWest:'西侧枕面',QuiltEast:'东侧被褥',QuiltWest:'西侧被褥',PullWest:'西侧柜扣',PullEast:'东侧柜扣',PrimerEast:'东侧书页',PrimerWest:'西侧书页',RowsTwoThree:'第二、三排',KneeClearance:'膝部空间',ThirdSeat:'第三席',ChairsAndDoor:'座椅与门',FlagStone:'铺地拼缝',BannerEdge:'垂幡边缘',UpperChain:'上部链条与高窗',ChainDrop:'悬链',SeatFromAisle:'由过道看座椅',SeatAxis:'座席朝向',SeatProfile:'侧面比例',StoneHands:'石像双手',AltarEdge:'祭台边缘',RoseAndLancets:'玫瑰窗与尖窗',CarpetEdge:'地毯收边',WellMouth:'井底仰望',GrilleBelow:'由井底回看圆栅',Witness:'翻面 · 细节',Tissue:'侵蚀 · 组织'
+};
+const pad=n=>String(n).padStart(2,'0');
+const flavors={scene:'重制实机',split:'前后对比',close:'细部',clay:'灰模',detail:'专项'};
+let index=0,hour='Dawn',face='A',dirt=0,mode='split',view='',preset='',loadNo=0;
+function frame(n,h,f,d){return 'R'+pad(n)+'_'+h+'_'+f+'_D'+d+'_Q3.jpg'}
+function captionFor(n){return album.titles['R'+pad(index+1)+n]||labels[n]||n}
+const menu=$('rooms'),roomButtons=rooms.map((name,i)=>{
+  const b=document.createElement('button'),n=document.createElement('span');
+  b.setAttribute('role','option');n.className='n';n.textContent=pad(i+1);
+  n.style.setProperty('--pic','url("缩略/'+pad(i+1)+'.jpg")');b.append(n,name);
+  b.addEventListener('click',()=>move(i));menu.appendChild(b);return b;
+});
+function move(i){
+  index=(i+rooms.length)%rooms.length;view='';preset='';draw();
+  roomButtons[index].scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function setMode(m){
+ if(!Object.hasOwn(flavors,m))return;
+ if((mode==='clay' && m==='close')||(mode==='close' && m==='clay')){preset=''}
+ else{view='';preset=''}
+ mode=m; draw();
+}
+const detailed=()=>mode!=='scene'&&mode!=='split';
+const fmt=(h,f,d)=>(h==='Dawn'?'清晨':'深夜')+' · '+(f==='A'?'正面':'反面')+' · D'+d;
+function opt(el,v,name){let l=new Option(name,v);el.add(l)}
+function press(group,value){for(let b of $(group).children)b.setAttribute('aria-pressed',String(b.value===String(value)))}
+function choose(el,val){el.value=val}
+function error(msg){$('error').textContent=msg;$('error').hidden=false}
+function readHash(){
+ const raw=new URLSearchParams(location.hash.slice(1)),id=raw.get('r');
+ if(id && +id>=1&&+id<=15)index=(+id|0)-1;
+ if(Object.hasOwn(flavors,raw.get('m')))mode=raw.get('m');
+ if(raw.has('h'))hour=raw.get('h')==='Night'?'Night':'Dawn';
+ if(raw.has('f'))face=raw.get('f')==='B'?'B':'A';
+ if(/^[0-4]$/.test(raw.get('d')))dirt=+raw.get('d');
+ view=raw.get('v')||'';preset=raw.get('p')||'';
+}
+function draw(){
+ const code='R'+pad(index+1),list={},seq=++loadNo;
+ for(let k of ['close','clay','detail']){
+  list[k]=(album[k]||[]).filter(x=>x.room===code);
+  const b=$('views').querySelector('[value="'+k+'"]');
+  b.disabled=list[k].length===0;b.title=b.disabled?'该房间没有此类镜头':'';
+ }
+ if(detailed()&&!list[mode]?.length)mode='scene';
+ const multi=detailed(),split=mode==='split',filename=frame(index+1,hour,face,dirt);
+ let src='高清实机/'+filename,old='重制前/'+filename,meta=fmt(hour,face,dirt),w=2560,h=1600;
+ $('title').replaceChildren();const roomNum=document.createElement('span');roomNum.textContent=code;
+ $('title').append(roomNum,rooms[index]);$('position').textContent=pad(index+1)+' / 15';
+ document.title=rooms[index]+' · 神殿图录';
+ roomButtons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1});
+ for(const [id,v] of Object.entries({views:mode,hour,face,level:dirt}))press(id,v);
+ $('scene').classList.toggle('wide',multi);
+ document.querySelectorAll('.simple').forEach(e=>e.hidden=multi);
+ for(let id of ['closeBox','presetBox'])$(id).hidden=!multi;
+ for(let id of ['previous','slider','rail','tagOld','leftFile'])$(id).hidden=!split;
+ $('note').textContent=story[index];
+ $('notice').textContent=multi?'　仅列出当前镜头已拍摄的状态。':split?'　拖动分界线查看同一机位的改动。':'';
+ if(multi){
+  const views=[...new Set(list[mode].map(x=>x.view))];
+  $('close').replaceChildren();
+  views.forEach((n,i)=>opt($('close'),n,pad(i+1)+'　'+captionFor(n)));
+  if(!views.includes(view))view=views[0];choose($('close'),view);
+  const states=list[mode].filter(o=>o.view===view);
+  $('preset').replaceChildren();
+  let key=o=>[o.hour,o.face,o.dirt,o.t??''].join('-');
+  const label=o=>fmt(o.hour,o.face,o.dirt)+(o.t!=null?' · '+o.t+' 秒':'');
+  states.forEach(o=>opt($('preset'),key(o),label(o)));
+  const first=states.find(o=>key(o)===preset)||
+    states.find(o=>o.hour===hour&&o.face===face&&+o.dirt===dirt)||
+    states.find(o=>o.face===face&&+o.dirt===dirt)||states[0];
+  preset=key(first);choose($('preset'),preset);src=first.file;w=first.w;h=first.h;
+  meta=captionFor(view)+'　'+label(first);
+ }
+ $('tagNew').textContent=multi?flavors[mode]:'环境重制';$('caption').textContent=meta+'　／　'+w+' × '+h;
+ $('leftFile').href=old;$('source').href=src;$('stage').setAttribute('aria-busy','true');$('error').hidden=true;
+ const load=(el,src)=>{el.src=src;return el.decode()};
+ const requests=[load($('after'),src)];if(split)requests.push(load($('previous'),old));
+ Promise.all(requests).catch(()=>{if(seq===loadNo)error('未能读取照片，请确认图录与实机文件夹在一起。')}).finally(()=>{
+  if(seq===loadNo)$('stage').setAttribute('aria-busy','false')
+ });
+ const s=new URLSearchParams({r:index+1,m:mode,h:hour,f:face,d:dirt});
+ if(multi){s.set('v',view);s.set('p',preset)}
+ try{history.replaceState(null,'','#'+s)}catch(e){}
+}
+for(const [key,fn] of Object.entries({views:setMode,hour:t=>{hour=t;draw()},face:v=>{face=v;draw()},level:d=>{dirt=+d;draw()}})){
+ $(key).addEventListener('click',e=>{let b=e.target.closest('button');if(b&&!b.disabled)fn(b.value)});
+}
+$('close').onchange=e=>{view=e.target.value;draw()};$('preset').onchange=e=>{preset=e.target.value;draw()};
+$('slider').oninput=e=>$('scene').style.setProperty('--split',e.target.value+'%');
+$('prevRoom').onclick=()=>move(index-1);$('nextRoom').onclick=()=>move(index+1);
+async function full(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen()}
+ catch{window.open($('source').href,'_blank','noopener')}
+}
+$('expand').onclick=full;
+document.addEventListener('fullscreenchange',()=>{$('expand').textContent=document.fullscreenElement?'⛶　退出全屏':'⛶　全屏'});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowUp'){
+  if(e.target.id==='slider')return;
+  e.preventDefault();let inside=menu.contains(e.target);move(index+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1));if(inside)roomButtons[index].focus();
+ }else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setMode(mode==='split'?'scene':'split')}
+ else if(e.key.toLowerCase()==='f')full();
+});
+window.addEventListener('hashchange',()=>{readHash();draw()});
+if(typeof album==='undefined')error('没有找到图录数据.js，请将完整图录解压至同一目录。');
+else{readHash();draw()}
+</script></body></html>

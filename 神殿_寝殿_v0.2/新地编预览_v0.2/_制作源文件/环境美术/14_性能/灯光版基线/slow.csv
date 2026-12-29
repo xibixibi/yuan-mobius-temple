@@ -1,0 +1,38 @@
+﻿run,line,room,phase,case,location,interval_ms,over90,over60,gc0,cpu_latest_ms,gpu_latest_ms,gpu_over90,gpu_over60
+native,2,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=1 end_s=0.6316565000566893,256.47339999999997,True,True,2,,,,
+native,4,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=3 end_s=0.6584348000566892,19.0264,True,True,0,,,,
+native,6,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=5 end_s=0.6837755000566893,21.705000000000084,True,True,0,7.7893,3.648256,False,False
+native,5503,R02,transition,R02_Dawn_A_D0,segment=21 unity_frame=5502 end_s=29.318276600056688,15.372800000001519,True,False,0,4.7222,4.948224,False,False
+repeat,2,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=1 end_s=0.5925973023809524,238.95849999999984,True,True,2,,,,
+repeat,4,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=3 end_s=0.6174469023809525,17.00400000000002,True,True,0,,,,
+repeat,6,R01,cold,R01_Dawn_A_D0,segment=1 unity_frame=5 end_s=0.6407291023809526,19.482200000000116,True,True,0,7.8797,3.403008,False,False
+repeat,5503,R02,transition,R02_Dawn_A_D0,segment=21 unity_frame=5502 end_s=27.95637480238095,13.53409999999755,True,False,0,5.5077,4.882432,False,False
+repeat,16505,R04,transition,R04_Dawn_A_D0,segment=61 unity_frame=16504 end_s=100.14686860238096,12.20920000000092,True,False,0,6.1623,5.750016,False,False
+repeat,72340,R14,transition,R14_Dawn_A_D3,segment=264 unity_frame=72339 end_s=441.14720380238094,16.695499999968888,True,True,0,5.5817,5.299712,False,False
+moveA,3,R01,priming,route=1,node=1 visit_frame=1 x=1.5 y=13.05 z=-6.9 yaw=140.9,260.304,True,True,1,,,,
+moveA,5,R01,priming,route=1,node=1 visit_frame=3 x=1.5 y=13.025 z=-6.9 yaw=140.9,19.2451,True,True,0,,,,
+moveA,7,R01,priming,route=1,node=1 visit_frame=5 x=1.5 y=13.025 z=-6.9 yaw=140.9,21.7208,True,True,0,,,,
+moveA,15,R01,priming,route=1,node=1 visit_frame=13 x=1.5 y=13.025 z=-6.9 yaw=140.9,12.4446,True,False,0,,,,
+moveA,2139,R04,entry,route=1,node=17 visit_frame=14 x=0.034 y=8.031 z=-45.897 yaw=147.5,12.0066,True,False,0,,,,
+moveA,12996,R09,entry,route=3,node=5 visit_frame=14 x=7.023 y=7.131 z=-48.658 yaw=179.3,11.1605,True,False,0,,,,
+moveB,3,R01,priming,route=1,node=1 visit_frame=1 x=-1.5 y=13.049 z=-6.9 yaw=219.1,266.6058,True,True,1,,,,
+moveB,5,R01,priming,route=1,node=1 visit_frame=3 x=-1.5 y=13.033 z=-6.9 yaw=219.1,19.7536,True,True,0,,,,
+moveB,7,R01,priming,route=1,node=1 visit_frame=5 x=-1.5 y=13.033 z=-6.9 yaw=219.1,23.1731,True,True,0,,,,
+moveB,2073,R04,entry,route=1,node=17 visit_frame=2 x=-0.062 y=8.032 z=-45.559 yaw=197.6,12.1706,True,False,0,,,,
+moveB,2075,R04,entry,route=1,node=17 visit_frame=4 x=-0.056 y=8.032 z=-45.635 yaw=200.9,13.3307,True,False,0,,,,
+sunA,3,R01,priming,route=1,node=1 visit_frame=1 x=1.5 y=13.05 z=-6.9 yaw=140.9,258.6835,True,True,1,,,,
+sunA,5,R01,priming,route=1,node=1 visit_frame=3 x=1.5 y=13.025 z=-6.9 yaw=140.9,20.9261,True,True,0,,,,
+sunA,7,R01,priming,route=1,node=1 visit_frame=5 x=1.5 y=13.025 z=-6.9 yaw=140.9,22.9599,True,True,0,,,,
+sunA,3337,R04,entry,route=1,node=17 visit_frame=2 x=0.07 y=8.029 z=-45.53 yaw=162.2,13.1337,True,False,0,,,,
+sunA,3339,R04,entry,route=1,node=17 visit_frame=4 x=0.065 y=8.031 z=-45.583 yaw=160.1,13.5491,True,False,0,,,,
+sunA,3349,R04,entry,route=1,node=17 visit_frame=14 x=0.049 y=8.031 z=-45.757 yaw=149.4,12.2285,True,False,0,,,,
+sunA,5711,R06,entry,route=1,node=24 visit_frame=4 x=0.003 y=8.032 z=-78.592 yaw=180.2,11.2916,True,False,0,,,,
+sunB,3,R01,priming,route=1,node=1 visit_frame=1 x=-1.5 y=13.049 z=-6.9 yaw=219.1,264.2972,True,True,1,,,,
+sunB,5,R01,priming,route=1,node=1 visit_frame=3 x=-1.5 y=13.033 z=-6.9 yaw=219.1,18.4558,True,True,0,,,,
+sunB,7,R01,priming,route=1,node=1 visit_frame=5 x=-1.5 y=13.033 z=-6.9 yaw=219.1,20.9756,True,True,0,,,,
+sunB,2039,R04,entry,route=1,node=17 visit_frame=2 x=-0.061 y=8.032 z=-45.563 yaw=197.8,11.5481,True,False,0,,,,
+sunB,2041,R04,entry,route=1,node=17 visit_frame=4 x=-0.055 y=8.032 z=-45.636 yaw=201.1,13.633,True,False,0,,,,
+switch,3,R01,initial,pass=1 R01,frame=1 ready=0 since_start=0.2707,258.9805,True,True,,,,,
+switch,5,R01,initial,pass=1 R01,frame=3 ready=0 since_start=0.2987,19.5147,True,True,,,,,
+switch,7,R01,initial,pass=1 R01,frame=5 ready=0 since_start=0.3259,23.2394,True,True,,,,,
+switch,51,R02,jump,pass=1 R02,frame=1 ready=0 since_start=0.016,11.5037,True,False,,,,,

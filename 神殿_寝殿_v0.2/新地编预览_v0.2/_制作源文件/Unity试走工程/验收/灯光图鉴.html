@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>圆与莫比乌斯环 · 神殿灯光图鉴</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#0e1014;--plate:#14171d;--ink:#f3eee5;--muted:#b4b4bb;--low:#979ba6;
+ --gold:#e6bf81;--edge:#32353d;--p:clamp(14px,1.8vw,44px);
+ --kai:"STSong","Songti SC","SimSun","Noto Serif CJK SC",serif;
+ --sans:"Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+ color:var(--ink);background:var(--bg);font:14px/1.5 var(--sans);font-synthesis:none
+}
+body{margin:0;background:radial-gradient(ellipse at 16% 4%,#1a1a20,transparent 60%);height:100dvh;min-height:620px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+a,button{color:inherit;text-decoration:none}
+button{background:transparent;border:none;font:inherit;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+h1,h2,p,figure{margin:0}
+svg{width:1.3em;height:1.3em;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center}
+header{height:clamp(61px,7.4vh,87px);padding:0 var(--p);gap:1.1rem;border-bottom:1px solid #ffffff14}
+.rose{height:clamp(34px,4.6vh,54px);width:auto;color:var(--gold);stroke-width:1.3}
+h1,.chapter h2{font:normal clamp(19px,1.55vw,29px)/1.12 var(--kai);letter-spacing:.085em}
+.edition{letter-spacing:.13em;font-size:12px;color:var(--low);padding-left:1.15rem;border-left:1px solid #48454a}
+nav{gap:clamp(15px,2vw,36px);margin-left:auto}
+nav a,nav button,.tools button,.tools a{gap:.58em;color:#d2d0d1;font-size:13px;white-space:nowrap}
+nav a:hover,nav button:hover,.tools button:hover,.tools a:hover{color:var(--gold)}
+nav svg{color:#ddba84}
+nav .film{border:1px solid #9c8059;border-radius:3px;color:var(--gold);height:35px;padding:0 1.1rem}
+nav .film:hover{border-color:var(--gold);background:#edc3890e}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,21.8vw,425px);gap:var(--p);min-height:0;padding:clamp(10px,2.05vh,28px) var(--p) 0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;display:grid;place-items:center;background:#07090e;border:1px solid #2c2e36;isolation:isolate}
+.frame{position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;--cut:50%;background:#07090e;user-select:none;-webkit-user-select:none}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#leftImg{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.frame.single #leftImg{clip-path:none}
+.frame.single .dual{display:none}
+#split{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#rail{pointer-events:none;position:absolute;left:var(--cut);top:0;height:100%;width:1.5px;background:#fff5e4;box-shadow:0 0 6px #000b}
+#rail i{background:#141518d9;border:1px solid #f8e6c5;border-radius:50%;width:42px;height:42px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#ffedcd;box-shadow:0 3px 15px #0006}
+#split:focus-visible+#rail i{outline:3px solid var(--gold);outline-offset:3px}
+.compareTag,.tools{position:absolute;top:16px;display:flex;align-items:center;gap:17px}
+.compareTag span,.tools button,.tools a{display:flex;align-items:center;background:#0a0d13c9;backdrop-filter:blur(9px);border:1px solid #fff2;padding:7px 13px;border-radius:3px;color:#fff3da;font-size:12px}
+.compareTag{bottom:17px;top:auto;left:17px;right:17px;justify-content:space-between;pointer-events:none}
+.tools{right:16px;gap:8px;z-index:2}
+.tools:focus-within,.stage:hover .tools{opacity:1}
+.tools button,.tools a{padding:9px;color:#eee}
+.tools svg{width:18px;height:18px}
+.stage:fullscreen,.stage.theatre{background:#040508;border:none;display:grid;place-items:center}
+.stage.theatre{position:fixed;inset:0;z-index:10}
+.stage:fullscreen .hint,.stage.theatre .hint{display:block}
+.hint{display:none;position:absolute;top:22px;left:22px;letter-spacing:.08em;padding:.55em .86em;background:#06070bd9;color:#f2e9d7;border:1px solid #ffffff30;font-size:13px}
+.notice{position:absolute;inset:auto;max-width:86%;background:#251d19;padding:18px;border:1px solid var(--gold);color:var(--ink)}
+.side{min-height:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(2px,.45vw,14px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#564f48 transparent}
+.chapter{padding-bottom:clamp(12px,2.7vh,38px);border-bottom:1px solid var(--edge)}
+.index{font:14px var(--sans);color:var(--gold);letter-spacing:.15em}
+.index .stroke{width:36px;height:1px;margin:0 13px;background:#68543e}
+.index .out{color:#959395}
+.page{margin-left:auto;display:flex;gap:7px}
+.page button,#exit{width:34px;height:34px;border:1px solid #454750;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.page button:hover,#exit:hover{color:var(--gold);border-color:var(--gold)}
+.page svg{width:16px;height:16px}
+.chapter h2{font-size:clamp(30px,2.17vw,45px);line-height:1.3;margin:clamp(10px,1.5vh,24px) 0 .28em;color:#fff2da;letter-spacing:.059em}
+.chapter p{line-height:1.82;color:#c5c4c8;font-size:clamp(13px,.94vw,17px);min-height:3.65em;text-wrap:pretty;max-width:27em}
+.field{margin:clamp(12px,2.42vh,31px) 0 0}
+.tag{display:flex;align-items:center;gap:.65em;color:#aaaeb8;font-size:12px;margin-bottom:clamp(7px,.95vh,13px);letter-spacing:.13em}
+.tag em{font-style:normal;font-size:11px;color:#94979f;margin-left:auto;letter-spacing:0}
+.choices{display:flex;gap:4px;margin-inline:0}
+.choices button{min-width:0;flex:1;display:flex;align-items:center;justify-content:center;gap:.5em;padding:0 .2rem;height:clamp(33px,4.3vh,52px);border:1px solid #333740;border-radius:3px;background:#191b21;color:#cbcbd0;white-space:nowrap;font-size:clamp(13px,.94vw,16px)}
+.choices button:hover{background:#28282c;border-color:#696159}
+.choices button[aria-pressed="true"]{color:#ffe1ab;background:#3b3023;border-color:#b7905c}
+.choices button:disabled{cursor:default;opacity:.55}
+#mode button{font-size:clamp(12px,.85vw,15px);padding:0 3px}
+.anote{font-size:12px;color:#b8aba0;margin-top:12px;min-height:1.5em;letter-spacing:.01em}
+.meta{margin-top:clamp(12px,2.1vh,30px);border-top:1px solid var(--edge);padding-top:clamp(12px,2vh,24px);font-size:12px;line-height:1.85;color:var(--low)}
+.meta a,.textlink{color:var(--gold);font-size:13px}
+.meta a:hover,.textlink:hover{text-decoration:underline}
+.meta .row{justify-content:space-between;gap:10px}
+.keyboard{font-size:11px;white-space:nowrap}
+footer{min-width:0;padding:clamp(12px,1.8vh,25px) var(--p) clamp(14px,2.15vh,30px)}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(69px,1fr));gap:clamp(6px,.63vw,14px);overflow:auto;scrollbar-width:thin;scrollbar-color:#7e684e transparent;padding:3px;margin:-3px;scroll-snap-type:x proximity}
+.strip button{display:block;min-width:0;text-align:left;scroll-snap-align:center;background:#11131a;position:relative;aspect-ratio:1.50;border:1px solid #434349;overflow:hidden;border-radius:2px;color:#ccc}
+.strip button img{width:100%;height:100%;object-fit:cover;opacity:.76;transition:transform .33s;display:block}
+.strip button:hover img,.strip button[aria-current] img{opacity:1}
+.strip button:hover img{transform:scale(1.05)}
+.strip button[aria-current]{border-color:#ffe4ad;box-shadow:0 0 0 1px #efcb91;color:#ffe2b4}
+.strip span{position:absolute;inset:auto 0 0 0;padding:15px 6px 4px;background:linear-gradient(#080a0e00,#06070be0);font:12px var(--sans);letter-spacing:.09em}
+dialog{margin:auto;padding:0;background:#11141a;border:1px solid #5e5244;color:var(--ink);width:min(1200px,94vw);overflow:hidden;border-radius:5px}
+dialog::backdrop{background:#020309e0;backdrop-filter:blur(9px)}
+dialog video{display:block;width:100%;max-height:80vh;background:#000;aspect-ratio:16/9}
+.dialogHead{gap:18px;padding:13px 19px}
+#clipTitle{font-size:17px;margin-right:auto;font-weight:400}
+@media(min-width:2100px){.tag,.meta,.anote,.meta a,.strip span,.edition,nav a,nav button{font-size:16px}.keyboard{font-size:14px}}
+@media(max-height:810px){.chapter{padding-bottom:12px}.field{margin-top:13px}.tag{margin-bottom:5px}.meta{margin-top:14px;padding-top:10px}.chapter h2{margin-top:6px;font-size:28px}.anote{margin-top:8px}.choices button{height:34px}.page button{height:30px;width:30px}.chapter p{font-size:13px}}
+@media(max-width:1050px){.edition{display:none}.keyboard{display:none}nav a,nav button{font-size:12px}.tools{top:8px;right:8px}}
+@media(max-height:690px) and (min-width:901px){.side{justify-content:flex-start}.tag{margin-bottom:3px}.field{margin-top:9px}.meta{margin-top:7px;padding-top:4px}.anote{margin-top:6px}.choices button{height:30px}.chapter{padding-bottom:6px}.chapter p{min-height:auto;line-height:1.55}footer{padding-block:10px}.strip button{aspect-ratio:1.86}}
+@media(max-width:900px){
+ body{display:flex;flex-direction:column;min-height:100dvh;height:auto}
+ header{height:auto;min-height:63px;gap:10px;padding-block:12px;flex-wrap:wrap}
+ h1{font-size:19px}.rose{height:30px}
+ nav{gap:13px}nav .film{height:31px;padding:0 9px}
+ main{display:contents}.stage{order:2;flex-shrink:0;aspect-ratio:1.6;min-height:0;width:100%;border-inline:none}
+ footer{order:3;padding-block:15px}.strip{grid-template-columns:repeat(15,90px)}
+ .side{order:4;overflow:visible;padding:4px var(--p) 25px;display:grid;grid-template-columns:1fr 1fr;gap:15px 19px}
+ .chapter,.meta{grid-column:span 2;margin:0}.chapter p{min-height:auto}.field{margin:0}.anote{min-height:auto;margin-top:5px;line-height:1.65}
+ .chapter h2{font-size:25px;margin:4px 0}.tag{margin-bottom:5px}
+ .hint{display:none!important}.compareTag{inset:auto 9px 9px}.compareTag span{padding:4px 8px}
+ .stage:fullscreen,.stage.theatre{aspect-ratio:auto;width:100vw;height:100dvh}
+}
+@media(max-width:640px){.side{grid-template-columns:1fr;gap:15px}.chapter,.meta{grid-column:span 1}.choices button{height:40px}.strip{grid-template-columns:repeat(15,80px)}.chapter p{font-size:13px}.chapter h2{font-size:23px}.page button{height:31px;width:31px}.tools button,.tools a{padding:6px}}
+@media(max-width:570px){header{gap:8px 10px;padding-block:11px}nav{width:100%;justify-content:space-between;gap:9px}.edition{display:block;font-size:10px;letter-spacing:.04em;margin-left:auto;padding-left:9px}nav a,nav button{font-size:12px}nav .film{height:29px}nav svg{width:15px}.dialogHead{padding:9px 12px;gap:12px}#clipTitle{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+#perfInspect{gap:8px;font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.12px;padding:8px 12px;color:#f7dfb1;border-color:#7a6a51b0}
+#perfInspect svg{width:16px;height:16px}
+#perfInspect:hover{border-color:var(--gold);background:#1a1510dc}
+#perfModal{width:min(760px,94vw);max-height:87dvh;overflow:auto;scrollbar-color:#665840 #14171c}
+#perfModal .dialogHead{position:sticky;top:0;background:#141820;z-index:1;border-bottom:1px solid var(--edge)}
+#perfModal h2{flex:1;text-wrap:balance;font-size:clamp(18px,2.3vw,24px)}
+#perfModal h3{font-size:16px;font-weight:500;margin:0 0 12px;color:var(--gold)}
+#perfModal table{border-collapse:collapse;width:100%;margin-bottom:20px;font-variant-numeric:tabular-nums}
+#perfModal th,#perfModal td{text-align:right;padding:9px 10px;font-weight:400;font-size:14px;border-bottom:1px solid #2d3541}
+#perfModal th{color:#aeb5c1;font-size:12px;padding-top:0}
+#perfModal tr>:first-child{text-align:left}
+#perfModal .choice td{color:#ffe3ad;background:#372d20}
+#perfModal .choice2 td{color:#d6ebff;background:#1c2b39}
+#perfModal small{color:#a9b1bf;font-size:13px;line-height:1.7;display:block}
+#perfBody{padding:21px 26px}
+#perfClose{display:flex;align-items:center;justify-content:center;width:32px;height:32px;color:var(--gold)}
+#perfClose svg{width:22px;height:22px}
+#perfModal th:nth-child(2),#perfModal td:nth-child(2){width:27%}
+#perfModal .runbar{background:#a4bbde38;display:inline-block;vertical-align:middle;height:4px;width:calc(100% - 63px);margin-right:10px;max-width:110px;direction:ltr}
+#perfModal .runbar i{display:block;height:100%;background:#a4b7d9}
+#perfModal .choice .runbar i{background:#e2b976}
+@media(max-width:620px){#perfBody{padding:15px 10px}#perfModal th,#perfModal td{font-size:12px;padding:8px 4px}#perfModal th{font-size:11px}#perfModal th:nth-child(2),#perfModal td:nth-child(2){width:auto}#perfModal .runbar{display:none}#perfModal small{font-size:12px}#perfInspect{padding:6px 9px;font-size:11px}}
+#movie{max-height:95dvh;overflow-y:auto}
+#movie video{max-height:calc(94dvh - 136px);min-height:135px}
+.cues{gap:8px;padding:10px 17px;border-top:1px solid var(--edge)}
+.cues svg{width:16px;height:16px}
+.cues button,.cues select{height:34px;border:1px solid #393e49;border-radius:3px;background:#171c23;color:var(--ink);font:14px "Microsoft YaHei",sans-serif;cursor:pointer}
+.cues select{padding:0 8px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+.cues button{min-width:34px;display:flex;align-items:center;justify-content:center}
+.cues button:disabled{opacity:.45;cursor:default}
+.cues #goStill{margin-left:auto;color:var(--gold);white-space:nowrap;padding-inline:16px;border-color:#746044}
+.cues button:not(:disabled):hover,.cues select:hover{color:var(--gold);border-color:#d9ac64}
+@media(max-width:670px){.cues{padding:9px;gap:4px;flex-wrap:wrap}.cues select{flex:1;font-size:12px}.cues #goStill{font-size:12px;padding:6px;width:100%}#movie video{max-height:calc(91dvh - 172px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+ <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 15A9 9 0 0 1 9 3.5a9 9 0 1 0 11.5 11.5Z"/><path d="M16 4v4m-2-2h4m2 3v2m-1-1h2"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z"/></symbol>
+ <symbol id="page" viewBox="0 0 24 24"><path d="M5 3v18h14V9l-6-6H5m8 0v6h6M9 13h6m-6 4h6"/></symbol>
+ <symbol id="keysIcon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.5m3 0h.5m3.5 0h.5m3 0h.5M6 12h.5m3 0h.5m3.5 0h.5m3 0h.5M8 15.5h8"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15m0-9H4v14h14v-5"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ </defs>
+</svg>
+<header class="row">
+ <svg class="rose" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="30"/><circle r="26.2"/><circle r="5.8"/>
+ <g id="petal"><path d="M0 -6C-7 -13 -4 -22 0 -26 4 -22 7 -13 0 -6Z"/><path d="M0 -18v7"/></g>
+ <use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(150)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(210)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(300)"/><use href="#petal" transform="rotate(330)"/>
+ </svg>
+ <h1>圆与莫比乌斯环</h1><span class="edition">神殿灯光图鉴　V0.2</span>
+ <nav class="row" aria-label="影像和验收资料">
+  <button class="row film" data-movie="灯光巡礼"><svg><use href="#play"/></svg>灯光巡礼</button>
+  <button class="row" data-movie="操作示范"><svg><use href="#keysIcon"/></svg>操作示范</button>
+  <a class="row" href="验收/灯光验收报告.pdf" target="_blank" rel="noopener"><svg><use href="#page"/></svg>验收报告</a>
+ </nav>
+</header>
+<main>
+ <section class="stage" id="stage" aria-label="神殿实机画面">
+  <figure class="frame single" id="frame">
+   <img id="rightImg" class="dual" draggable="false" alt="">
+   <img id="leftImg" draggable="false" src="高清实机/R06_Dawn_A_D0_Q3.jpg" alt="神位与赐福厅清晨正面">
+   <input type="range" id="split" class="dual" min="1" max="99" value="50" aria-label="移动左右画面的分界线">
+   <div class="dual" id="rail"><i><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></i></div>
+   <div class="dual compareTag"><span id="lTag"></span><span id="rTag"></span></div>
+  </figure>
+  <div class="hint" id="hint">神位与赐福厅</div>
+  <div class="tools">
+    <button id="perfInspect" title="查看当前环境各档帧率" hidden><svg viewBox="0 0 24 24"><path d="M3 18h18M5 15l5-6 4 3 5-8m-5 0h5v5"/></svg><span id="perfCaption"></span></button>
+    <a id="open" href="高清实机/R06_Dawn_A_D0_Q3.jpg" target="_blank" rel="noopener" title="打开左侧原图" aria-label="打开左侧原图"><svg><use href="#full"/></svg></a>
+    <button id="expand" title="全屏查看（空格）" aria-label="全屏查看"><svg><use href="#zoom"/></svg></button>
+  </div>
+  <p id="notice" class="notice" role="alert" hidden>找不到对照图。请解压完整展示包并保留各个图片目录。</p>
+ </section>
+ <aside class="side" aria-label="选房和光照">
+  <section class="chapter">
+   <div class="row"><div class="index row"><b id="num">R06</b><span class="stroke"></span><span class="out">15</span></div>
+    <div class="page"><button id="before" title="上一间（←）" aria-label="上一间"><svg><use href="#prev"/></svg></button><button id="after" title="下一间（→）" aria-label="下一间"><svg><use href="#next"/></svg></button></div>
+   </div>
+   <h2 id="room" aria-live="polite">神位与赐福厅</h2><p id="copy"></p>
+  </section>
+  <div class="field"><div class="tag">观察方式<em id="gesture">300 张实机图</em></div>
+   <div class="choices" id="mode" role="group" aria-label="观察方式">
+    <button data-value="one">单幅</button><button data-value="time">昼夜</button><button data-value="face">正反</button><button data-value="age">污损</button><button data-value="upscale">FSR</button><button data-value="tier">画质</button><button data-value="baseline" title="对照获批地编原版">原版</button>
+   </div>
+   <p class="anote" id="explain"></p>
+  </div>
+  <div class="field"><div class="tag">时段<em id="timeTip">D</em></div>
+   <div class="choices" id="time" role="group" aria-label="时段"><button data-value="0"><svg><use href="#sun"/></svg>清晨</button><button data-value="1"><svg><use href="#moon"/></svg>深夜</button></div>
+  </div>
+  <div class="field"><div class="tag">朝向<em id="faceTip">T</em></div>
+   <div class="choices" id="face" role="group" aria-label="正反面"><button data-value="0">正面</button><button data-value="1">反面</button></div>
+  </div>
+  <div class="field"><div class="tag">污损层级<em id="dirtTip">[　]</em></div>
+   <div class="choices" id="age" role="group" aria-label="污损层级"><button data-value="0">0</button><button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button></div>
+  </div>
+  <div class="field tierGroup" hidden><div class="tag">样板间<em>污损 2 级</em></div>
+   <div class="choices" id="sample" role="group" aria-label="画质样板间"><button data-value="1">寝殿</button><button data-value="6">主殿</button><button data-value="15">墓窖</button></div>
+  </div>
+  <div class="field tierGroup" hidden><div class="tag">左侧画质<em>原生</em></div>
+   <div class="choices" id="qLeft" role="group" aria-label="左侧画质"><button data-value="0">低</button><button data-value="1">中</button><button data-value="2">高</button><button data-value="3">极高</button></div>
+  </div>
+  <div class="field tierGroup" hidden><div class="tag">右侧画质<em>原生</em></div>
+   <div class="choices" id="qRight" role="group" aria-label="右侧画质"><button data-value="0">低</button><button data-value="1">中</button><button data-value="2">高</button><button data-value="3">极高</button></div>
+  </div>
+  <div class="meta">
+   <div class="row"><span id="format">2560 × 1600　·　原生极高</span><a id="origin" target="_blank" rel="noopener" href="高清实机/R06_Dawn_A_D0_Q3.jpg">查看原图 ↗</a></div>
+   <div class="row"><span class="keyboard">← → 切房　空格 全屏</span><a href="Windows/启动说明.txt" target="_blank" rel="noopener">试走按键 ↗</a></div>
+  </div>
+ </aside>
+</main>
+<footer><div class="strip" id="strip" role="group" aria-label="十五个房间"></div></footer>
+<dialog id="movie">
+ <div class="dialogHead row"><h2 id="clipTitle"></h2><a class="textlink" id="openMovie" href="#" target="_blank" rel="noopener">打开视频 ↗</a><button id="exit" aria-label="关闭视频"><svg><use href="#x"/></svg></button></div>
+ <video id="clip" controls playsinline muted preload="none"></video>
+ <div class="cues row">
+  <button id="cuePrev" aria-label="上一段" title="上一段"><svg><use href="#prev"/></svg></button>
+  <select id="cueSelect" aria-label="选择影片片段"></select>
+  <button id="cueNext" aria-label="下一段" title="下一段"><svg><use href="#next"/></svg></button>
+  <button id="goStill">查看这一组高清图 ↗</button>
+ </div>
+</dialog>
+<dialog id="perfModal" aria-labelledby="perfTitle">
+ <div class="dialogHead row"><h2 id="perfTitle"></h2><button id="perfClose" aria-label="关闭实测"><svg><use href="#x"/></svg></button></div>
+ <div id="perfBody"></div>
+</dialog>
+<script id="perfData" type="application/json">{}</script>
+<script>
+'use strict';
+const rooms=[["寝殿","床帐下留着一圈烛光。抬头看天穹，低头看脚边铜栅上的冷色反光。"],["净足所","池中浮烛沿中轴排开。看水里的拱窗与吊灯，石岸上的反光会比水面更散。"],["长楼梯间","侧窗的光落在两段扶梯上，旧轿藏在挑台下。走到转角，留意扶手的亮边。"],["餐厅","烛火沿白桌布排成一线。壁炉照亮侧墙，长桌尽头的高窗框住下一扇门。"],["授课厅","窄窗的光斜切过桌排。翻到反面，再对照前排纸张和两块黑板的明暗。"],["神位与赐福厅","晨光穿过玫瑰窗，斜落在红毯和长椅上。入夜后，目光会跟着烛火移向祭台。"],["大楼梯间","吊灯悬在楼梯井里。顺着石栏的弧线往下看，墙边的小烛照出每段转折。"],["中枢大厅","钟盘外沿接住一圈暖光。周围拱廊退入暗处，反面只留下几道冷白的金属亮边。"],["厨房","炉火照到铜锅和案板，梁底压暗。翻面时留意余烬、灶口和门后的冷光。"],["石阶间","两盏壁烛分照不同高度的转台。穿过窄拱门，下一段台阶从暗处显出来。"],["杂役院","天光从敞院落下。翻面后，晾布和井架换到另一侧，石拱仍在原处。"],["奉献库","窄窗对着石台，成对的烛火勾出台阶。看两侧货架如何逐层隐入阴影。"],["水闸室","从水帘看向闸轮。冷色水光贴着下层石岸，暖烛标出上层平台和扶梯。"],["排水暗渠","倒影从窄桥伸向尽头的金环。沿岸走近，能看到潮石、木板和水面不同的反光。"],["历代墓窖","烛火落在低处的石棺边。透过柱间的冷光，可以看到通往上层的旋梯。"]];
+const $=id=>document.getElementById(id);
+const state={room:6,time:0,face:0,age:0,mode:'one',qLeft:0,qRight:3};
+const weather=['初始','浮灰','斑驳','渗痕','积垢'];
+const code=n=>'R'+String(n).padStart(2,'0');
+const presets=['one','time','face','age','upscale','tier','baseline'];
+const sampleRooms=[1,6,15],qualities=['低','中','高','极高'];
+const describe=v=>[v.time?'深夜':'清晨',v.face?'反面':'正面','污损 '+v.age].join(' · ');
+const url=(v,up=false)=> (state.mode==='tier'?'画质对照/四档/':state.mode==='upscale'?'画质对照/':'高清实机/')+code(v.room)+'_'+(v.time?'Night':'Dawn')+'_'+(v.face?'B':'A')+'_D'+v.age+'_Q'+(v.quality??3)+(up?'_FSR':'')+'.jpg';
+const icons=[];
+function jump(n){
+ state.room=((n-1+rooms.length)%rooms.length)+1;
+ if(state.mode==='tier'&&!sampleRooms.includes(state.room))state.mode='one';
+ render();
+}
+function button(el,handler){$(el).addEventListener('click',handler)}
+rooms.forEach(([title],i)=>{
+ const el=document.createElement('button');
+ el.title=code(i+1)+' '+title;el.setAttribute('aria-label',el.title);
+ el.innerHTML='<img decoding="async" alt="" draggable="false" src="高清实机/索引/'+code(i+1)+'_'+(i<6?'Dawn':'Night')+'_A_D0_Q3.jpg"><span>'+code(i+1)+'</span>';
+ el.firstElementChild.onerror=function(){this.onerror=null;this.src=this.getAttribute('src').replace('索引/','')};
+ el.addEventListener('click',()=>jump(i+1));icons.push(el);$('strip').append(el);
+});
+function select(id,v,lock=false){
+ for(const btn of $(id).children){
+  btn.disabled=lock;
+  btn.setAttribute('aria-pressed',String(btn.dataset.value===String(v)));
+ }
+}
+function set(k,v){
+ if(state.mode==='baseline'&&k==='age')return;
+ if(k!=='mode'&&state.mode==='upscale'&&(k==='age'||k==='face'))return;
+ if(k==='mode'&&v==='tier'&&!sampleRooms.includes(state.room))state.room=6;
+ if(state.mode==='tier'&&['age','time','face'].includes(k))return;
+ if(k==='sample'){jump(v);return}
+ if(k==='qLeft'&&v===state.qRight)state.qRight=state.qLeft;
+ if(k==='qRight'&&v===state.qLeft)state.qLeft=state.qRight;
+ state[k]=v;
+ render();
+}
+for(const id of ['mode','time','face','age','sample','qLeft','qRight']){
+ for(const btn of $(id).children){
+  btn.addEventListener('click',()=>set(id,id==='mode'?btn.dataset.value:Number(btn.dataset.value)));
+ }
+}
+const runData=JSON.parse($('perfData').textContent);
+const samplesOf=v=>runData.data[(v.room-1)*20+v.time*10+v.face*5+v.age];
+const gradeNames=['原生低','原生中','原生高','原生极高','极高 FSR'];
+let perfContext;
+function perfNote(left,right,isDual,isUp,baseline){
+ const key=$('perfInspect');
+ key.hidden=baseline||!runData.data;
+ if(key.hidden)return;
+ perfContext=[left,right,isDual,isUp];
+ const caption=isDual?'帧率对照':'实测 '+samplesOf(left)[3][0].toFixed(1)+' FPS';
+ $('perfCaption').textContent=caption;
+ key.setAttribute('aria-label',caption+'，查看当前环境的逐档实测');
+}
+function openMeasurement(){
+ if(!perfContext)return;
+ const [l,r,paired,up]=perfContext;
+ const idl=l.quality??3,idr=up?4:(r.quality??3);
+ const merge=paired&&samplesOf(l)===samplesOf(r);
+ $('perfTitle').textContent=code(l.room)+'　'+rooms[l.room-1][0]+'　/　帧率实测';
+ const scale=Math.ceil(Math.max(...[...samplesOf(l),...samplesOf(r)].map(a=>a[0]))/50)*50;
+ const table=(v,a,b,tag)=>{
+  const rows=samplesOf(v).map(([fps,low,p99,worst],i)=>{
+   const con=i===a?'choice':i===b?'choice2':'';
+   const side=merge?(i===a?'左 · ':i===b?'右 · ':''):'';
+   return '<tr class="'+con+'"><td>'+side+gradeNames[i]+'</td><td><span class="runbar"><i style="width:'+Math.min(100,100*fps/scale)+'%"></i></span>'+fps.toFixed(1)+'</td><td>'+low.toFixed(1)+'</td><td>'+p99.toFixed(2)+'</td><td>'+worst.toFixed(2)+'</td></tr>';
+  }).join('');
+  return '<h3>'+tag+describe(v)+'</h3><table><thead><tr><th>画质</th><th>平均 FPS</th><th>1% Low</th><th>P99 ms</th><th>最大 ms</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ };
+ $('perfBody').innerHTML=table(l,idl,merge?idr:-1,paired&&!merge?'左侧　':'')+(paired&&!merge?table(r,-1,idr,'右侧　'):'')+
+  '<small id="perfMachine"></small><small>每档预热 30 帧，轻微摆动镜头采 200 帧。1% Low 由其中最慢两帧求得。单帧超过 16.67 ms 即超出 60 FPS 预算。这里是该环境的预录测量值，完整方法见验收报告。</small>';
+ $('perfMachine').textContent=runData.device+'　·　2560 × 1600　·　Direct3D 12　·　'+runData.stamp;
+ $('perfModal').showModal();$('perfModal').scrollTop=0;
+}
+button('perfInspect',openMeasurement);button('perfClose',()=>$('perfModal').close());
+$('perfModal').addEventListener('click',e=>{if(e.target===$('perfModal'))$('perfModal').close()});
+
+let timer=0,epoch=0;
+function render(){
+ const token=++epoch;
+ const {room:r,time:t,face:b,age:g,mode:m}=state;
+ const up=m==='upscale',tier=m==='tier',base=m==='baseline',dual=m!=='one';
+ for(const id of ['time','face','age'])$(id).parentNode.hidden=tier;
+ for(const el of document.querySelectorAll('.tierGroup'))el.hidden=!tier;
+ const l={...state},u={...state};
+ if(m==='time')u.time=1-t;
+ if(m==='face')u.face=1-b;
+ if(m==='age'){l.age=0;u.age=g||4}
+ if(up){l.face=u.face=0;l.age=u.age=2}
+ if(tier){
+  l.face=u.face=r===15?1:0;l.time=u.time=r===6?0:1;l.age=u.age=2;
+  l.quality=state.qLeft;u.quality=state.qRight;
+  select('sample',r);select('qLeft',l.quality);select('qRight',u.quality);
+ }
+ const oldname=String(r-1+b*15).padStart(2,'0')+'.png';
+ const title=rooms[r-1][0],lPath=base?'原版对照/原版/'+oldname:url(l),rPath=base?'原版对照/'+(t?'深夜/':'清晨/')+oldname:url(u,up);
+ if(base)l.age=u.age=0;
+ perfNote(l,u,dual,up,base);
+ $('room').textContent=title;$('num').textContent=code(r);
+ $('copy').textContent=base?'对照两个版本的入室视角。沿用原版的落点和视野，检查同一处建筑与陈设的变化。':rooms[r-1][1];
+ $('hint').textContent=code(r)+'　'+title+'　·　'+(dual?'左右拖动':describe(l));
+ $('gesture').textContent=dual?'拖动分界线':'300 张实机图';
+ $('explain').textContent=({one:'固定机位　·　'+describe(l),time:'两侧时段相反，点选左侧时段。',face:'镜头固定，陈设随正反面变化。',age:'左侧为初始环境，右侧为污损 '+u.age+' 级。',upscale:'正面 · 污损 2　｜　左原生，右 FSR 质量档。',tier:describe(l)+'　·　四档可选',baseline:'左为原地编，右为灯光版。可切换晨夜。'})[m];
+ $('timeTip').textContent=m==='time'?'切换左侧':'D';
+ $('faceTip').textContent=up?'固定正面':m==='face'?'切换左侧':'T';
+ $('dirtTip').textContent=up?'固定 2 级':base?'灯光版初始状态':m==='age'?'右侧 '+u.age+' 级':weather[g]+'　[　]';
+ $('format').textContent=base?'1600 × 900　·　入室对照':'2560 × 1600　·　'+(tier?'画质对照':up?'极高对照':'原生极高');
+ select('mode',m);select('time',t);select('face',l.face,up);select('age',m==='age'?u.age:l.age,up||base);
+ $('age').children[0].disabled=up||base||m==='age';
+ $('lTag').textContent=base?'获批地编 · '+(b?'反面':'正面'):tier?qualities[l.quality]+'画质':up?'原生极高':describe(l);
+ $('rTag').textContent=base?'灯光版 · '+(t?'深夜':'清晨'):tier?qualities[u.quality]+'画质':up?'FSR 质量':describe(u);
+ $('open').href=lPath;$('origin').href=dual?rPath:lPath;
+ $('origin').textContent=dual?'右侧原图 ↗':'查看原图 ↗';
+ $('open').title=dual?'打开左侧原图':'打开原图';$('open').setAttribute('aria-label',$('open').title);
+ const target=icons[r-1];
+ for(const icon of icons)if(icon===target)icon.setAttribute('aria-current','true');else icon.removeAttribute('aria-current');
+ const box=$('strip').getBoundingClientRect(),rect=target.getBoundingClientRect();
+ if(rect.left<box.left||rect.right>box.right)$('strip').scrollLeft+=rect.left+rect.width/2-box.left-box.width/2;
+ const param=new URLSearchParams({r,t,b,g,m});
+ if(tier){param.set('l',state.qLeft);param.set('u',state.qRight)}
+ try{history.replaceState(null,'','#'+param.toString())}catch{}
+ $('notice').hidden=true;
+ $('stage').setAttribute('aria-busy','true');
+ const decode=path=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=path;});
+ Promise.all([decode(lPath),dual?decode(rPath):null]).then(([a,c])=>{
+  if(token!==epoch)return;
+  $('frame').style.aspectRatio=base?'16/9':'8/5';fit();
+  $('leftImg').src=a.src;$('leftImg').alt=title+' '+(base?'原地编入室机位':describe(l));
+  if(c){$('rightImg').src=c.src;$('rightImg').alt=title+' '+describe(u)+(up?' FSR':'')}
+  $('frame').classList.toggle('single',!dual);
+  $('stage').setAttribute('aria-busy','false');
+ }).catch(()=>{if(token===epoch){$('notice').hidden=false;$('stage').setAttribute('aria-busy','false')}});
+}
+function fit(){
+ const el=$('stage');const w=Math.min(el.clientWidth,el.clientHeight*($('frame').style.aspectRatio.startsWith('16')?16/9:1.6));
+ $('frame').style.width=Math.floor(w)+'px';
+}
+const observer=new ResizeObserver(fit);observer.observe($('stage'));
+function drag(){const value=$('split').value;$('frame').style.setProperty('--cut',value+'%');$('split').setAttribute('aria-valuetext','左侧 '+value+'%')}
+$('split').addEventListener('input',drag);
+$('split').addEventListener('dblclick',()=>{$('split').value=50;drag()});
+async function toggle(){
+ const s=$('stage');if(document.fullscreenElement)return document.exitFullscreen();
+ if(s.classList.contains('theatre')){s.classList.remove('theatre');fit();return}
+ try{await s.requestFullscreen()}catch{s.classList.add('theatre');fit()}
+}
+function shiftRoom(delta){
+ if(state.mode==='tier')jump(sampleRooms[(sampleRooms.indexOf(state.room)+delta+3)%3]);
+ else jump(state.room+delta);
+}
+button('before',()=>shiftRoom(-1));button('after',()=>shiftRoom(1));button('expand',toggle);
+const tourCuts=[[6,0,0,0],[1,0,0,0],[2,0,0,0],[3,0,0,0],[4,0,0,0],[5,0,0,0],[6,0,0,0],[6,1,0,0],[7,1,0,0],[8,1,0,0],[9,1,0,0],[10,1,0,0],[11,1,0,0],[12,1,0,0],[15,1,0,0],[15,1,1,1],[13,1,1,2],[14,1,1,3],[1,0,1,4],[6,1,1,4],[14,1,0,0]];
+const helpCuts=[[0,"从授课厅步入主殿"],[6.5,"Tab　打开灯光台"],[8.5,"F4　固定机位"],[10.5,"F1　切换时段"],[13,"T　翻面"],[15.7,"[  ]　逐级污损"],[21,"选房与直接跳转"],[24.5,"F4　回到试走"],[26.2,"F　打开手灯"],[29.25,"H　隐藏界面与截图"]];
+let cues=[];
+function activeClip(){
+ let i=0;while(i+1<cues.length&&$('clip').currentTime>=cues[i+1][0]-.001)i++;return i;
+}
+function syncCue(){
+ const index=activeClip();
+ if(document.activeElement!==$('cueSelect'))$('cueSelect').selectedIndex=index;
+ $('cuePrev').disabled=index===0;$('cueNext').disabled=index===cues.length-1;
+}
+function seekCue(i){
+ if(!cues[i])return;
+ $('clip').currentTime=cues[i][0];
+ $('cueSelect').selectedIndex=i;
+ syncCue();
+}
+function changeIntro(tour){
+ cues=tour?tourCuts.map(([room,time,face,age],i)=>[3.5*i,code(room)+' '+rooms[room-1][0]+' · '+(time?'深夜':'清晨')+(face?'反面':'正面')+(age?' · 污损 '+age:'')]):helpCuts;
+ const select=$('cueSelect');select.replaceChildren();
+ cues.forEach(([t,title],i)=>{
+  const opt=document.createElement('option');
+  opt.textContent=String(i+1).padStart(2,'0')+'　'+title;opt.value=i;select.add(opt);
+ });
+ $('goStill').hidden=!tour;syncCue();
+}
+$('cueSelect').addEventListener('change',e=>seekCue(Number(e.target.value)));
+$('cueSelect').addEventListener('blur',syncCue);
+button('cuePrev',()=>seekCue(activeClip()-1));button('cueNext',()=>seekCue(activeClip()+1));
+$('clip').addEventListener('timeupdate',syncCue);
+button('goStill',()=>{
+ const [room,time,face,age]=tourCuts[activeClip()];
+ $('movie').close();
+ Object.assign(state,{room,time,face,age,mode:'one'});render();
+});
+for(const el of document.querySelectorAll('[data-movie]')){
+ el.addEventListener('click',()=>{
+  const name=el.dataset.movie,src='影像/'+name+'.mp4';
+  $('clipTitle').textContent=name;$('openMovie').href=src;
+  $('clip').src=src;changeIntro(name==='灯光巡礼');$('movie').showModal();$('clip').play().catch(()=>{});
+ });
+}
+button('exit',()=>$('movie').close());
+$('movie').addEventListener('close',()=>{$('clip').pause();$('clip').removeAttribute('src');$('clip').load()});
+$('movie').addEventListener('click',e=>{if(e.target===$('movie'))$('movie').close()});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||$('movie').open||$('perfModal').open)return;
+ if(e.target.id==='split'&&e.key.startsWith('Arrow'))return;
+ if(e.key===' '&&e.target.tagName==='BUTTON')return;
+ switch(e.key.toLowerCase()){
+  case 'arrowleft':shiftRoom(-1);break;
+  case 'arrowright':shiftRoom(1);break;
+  case 'd':set('time',1-state.time);break;
+  case 't':set('face',1-state.face);break;
+  case '[':set('age',Math.max(state.mode==='age'?1:0,(state.mode==='age'?(state.age||4):state.age)-1));break;
+  case ']':set('age',Math.min(4,(state.mode==='age'?(state.age||4):state.age)+1));break;
+  case ' ':toggle();break;
+  case 'escape':$('stage').classList.remove('theatre');break;
+  default:return;
+ }
+ e.preventDefault();
+});
+const params=new URLSearchParams(location.hash.slice(1));
+for(const [k,key,min,max]of [['r','room',1,15],['t','time',0,1],['b','face',0,1],['g','age',0,4]]){
+ const n=Number(params.get(k));if(Number.isInteger(n)&&n>=min&&n<=max)state[key]=n;
+}
+if(presets.includes(params.get('m')))state.mode=params.get('m');
+if(state.mode==='tier'){
+ if(!sampleRooms.includes(state.room))state.room=6;
+ if(/^[0-3]$/.test(params.get('l')))state.qLeft=Number(params.get('l'));
+ if(/^[0-3]$/.test(params.get('u')))state.qRight=Number(params.get('u'));
+ if(state.qLeft===state.qRight)state.qRight=state.qLeft===3?0:3;
+}
+fit();drag();render();
+</script></body></html>

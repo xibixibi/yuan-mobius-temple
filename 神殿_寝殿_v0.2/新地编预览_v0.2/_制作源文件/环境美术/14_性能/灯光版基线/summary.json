@@ -1,0 +1,1564 @@
+{
+  "native": {
+    "source": "frames.csv",
+    "sha256": "2f395643af6b97d424746f759951da005f63b6ef8d6ff52f8ef30fb9536681ba",
+    "profile_verified": true,
+    "evidence": "summary.csv 每段验证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 1006,
+        "last_s": 513.6,
+        "player_dedicated_mib": {
+          "n": 1006,
+          "peak": 835.78
+        },
+        "player_shared_mib": {
+          "n": 1006,
+          "peak": 185.29
+        },
+        "device_temp_C": {
+          "n": 1006,
+          "peak": 75.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 1006,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 1006,
+          "peak": 76.038
+        }
+      }
+    },
+    "main": "steady",
+    "phases": {
+      "cold": {
+        "n": 45,
+        "seconds": 0.5046122,
+        "avg_fps": 89.17739206463895,
+        "low1_fps": 3.899039822453323,
+        "tail_n": 1,
+        "p50_ms": 4.88540000000004,
+        "p95_ms": 16.886940000000017,
+        "p99_ms": 153.17530400000004,
+        "max_ms": 256.47339999999997,
+        "worst_line": 2,
+        "worst_case": "R01_Dawn_A_D0",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 6.666666666666667,
+        "avg_ge90": false,
+        "low1_ge90": false,
+        "gpu_over90": 0,
+        "over60": 3,
+        "over60_pct": 6.666666666666667,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": 0,
+        "gc0": 2,
+        "cpu_n": 42,
+        "cpu_mean_ms": 11.848802380952382,
+        "gpu_n": 40,
+        "gpu_mean_ms": 4.574464,
+        "gpu_p99_ms": 5.30939136,
+        "gpu_max_ms": 5.371392
+      },
+      "warmup": {
+        "n": 9000,
+        "seconds": 55.97049770000066,
+        "avg_fps": 160.79899893403834,
+        "low1_fps": 120.57467497757766,
+        "tail_n": 90,
+        "p50_ms": 6.286200000005238,
+        "p95_ms": 7.514829999996664,
+        "p99_ms": 8.006110000016804,
+        "max_ms": 10.16629999999985,
+        "worst_line": 1699,
+        "worst_case": "R01_Night_A_D1",
+        "worst_room": "R01",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 5,
+        "cpu_n": 9000,
+        "cpu_mean_ms": 6.218455788888888,
+        "gpu_n": 8999,
+        "gpu_mean_ms": 6.175061285920658,
+        "gpu_p99_ms": 7.938816,
+        "gpu_max_ms": 8.886016
+      },
+      "steady": {
+        "n": 60000,
+        "seconds": 373.02084429999957,
+        "avg_fps": 160.84892015242286,
+        "low1_fps": 121.66602890009666,
+        "tail_n": 600,
+        "p50_ms": 6.281950000015968,
+        "p95_ms": 7.497504999999194,
+        "p99_ms": 7.993500999997707,
+        "max_ms": 8.786899999989828,
+        "worst_line": 30161,
+        "worst_case": "R06_Night_A_D4",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 68,
+        "cpu_n": 60000,
+        "cpu_mean_ms": 6.217349071666666,
+        "gpu_n": 60000,
+        "gpu_mean_ms": 6.1754032896,
+        "gpu_p99_ms": 7.94292224,
+        "gpu_max_ms": 8.743936
+      },
+      "transition": {
+        "n": 13455,
+        "seconds": 82.51420499999962,
+        "avg_fps": 163.0628326359087,
+        "low1_fps": 117.65325163957525,
+        "tail_n": 135,
+        "p50_ms": 6.2004999999913935,
+        "p95_ms": 7.483929999989414,
+        "p99_ms": 8.094297999992932,
+        "max_ms": 15.372800000001519,
+        "worst_line": 5503,
+        "worst_case": "R02_Dawn_A_D0",
+        "worst_room": "R02",
+        "over90": 1,
+        "over90_pct": 0.007432181345224823,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 12,
+        "cpu_n": 13455,
+        "cpu_mean_ms": 6.185876811594203,
+        "gpu_n": 13302,
+        "gpu_mean_ms": 6.11105121034431,
+        "gpu_p99_ms": 7.9218176,
+        "gpu_max_ms": 8.811264
+      },
+      "all": {
+        "n": 82500,
+        "seconds": 512.0101591999999,
+        "avg_fps": 161.12961533596075,
+        "low1_fps": 116.1892887728323,
+        "tail_n": 825,
+        "p50_ms": 6.270900000004076,
+        "p95_ms": 7.498404999995856,
+        "p99_ms": 8.01389999998051,
+        "max_ms": 256.47339999999997,
+        "worst_line": 2,
+        "worst_case": "R01_Dawn_A_D0",
+        "worst_room": "R01",
+        "over90": 4,
+        "over90_pct": 0.0048484848484848485,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 3,
+        "over60_pct": 0.0036363636363636364,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 87,
+        "cpu_n": 82497,
+        "cpu_mean_ms": 6.215203808623343,
+        "gpu_n": 82341,
+        "gpu_mean_ms": 6.164192269319051,
+        "gpu_p99_ms": 7.9406592,
+        "gpu_max_ms": 8.886016
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R06",
+        "avg_fps": 131.8455234034572
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 116.10167720482984
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "R06_Dawn_A_D2",
+        "avg_fps": 130.00429599195985
+      },
+      "low1_fps": {
+        "case": "R06_Dawn_B_D3",
+        "low1_fps": 114.69928714407149
+      }
+    },
+    "main_cases": 300,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 4
+  },
+  "repeat": {
+    "source": "frames.csv",
+    "sha256": "cbfafd762da5cf6589aee96143e2d4608299227acf204e1a993e7f77a69da2c1",
+    "profile_verified": true,
+    "evidence": "summary.csv 每段验证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 985,
+        "last_s": 502.659,
+        "player_dedicated_mib": {
+          "n": 985,
+          "peak": 835.9
+        },
+        "player_shared_mib": {
+          "n": 985,
+          "peak": 185.29
+        },
+        "device_temp_C": {
+          "n": 985,
+          "peak": 74.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 985,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 985,
+          "peak": 76.366
+        }
+      }
+    },
+    "main": "steady",
+    "phases": {
+      "cold": {
+        "n": 45,
+        "seconds": 0.48160849999999966,
+        "avg_fps": 93.43688909145091,
+        "low1_fps": 4.1848270724833,
+        "tail_n": 1,
+        "p50_ms": 4.764400000000002,
+        "p95_ms": 15.493500000000004,
+        "p99_ms": 142.38892799999996,
+        "max_ms": 238.95849999999984,
+        "worst_line": 2,
+        "worst_case": "R01_Dawn_A_D0",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 6.666666666666667,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": 0,
+        "over60": 3,
+        "over60_pct": 6.666666666666667,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": 0,
+        "gc0": 2,
+        "cpu_n": 42,
+        "cpu_mean_ms": 11.292119047619048,
+        "gpu_n": 38,
+        "gpu_mean_ms": 4.477999157894737,
+        "gpu_p99_ms": 5.27274496,
+        "gpu_max_ms": 5.36576
+      },
+      "warmup": {
+        "n": 9000,
+        "seconds": 54.77200890000037,
+        "avg_fps": 164.3175078064361,
+        "low1_fps": 128.59271985173902,
+        "tail_n": 90,
+        "p50_ms": 6.212650000023245,
+        "p95_ms": 7.315299999989122,
+        "p99_ms": 7.648203000005651,
+        "max_ms": 8.052300000002788,
+        "worst_line": 31973,
+        "worst_case": "R06_Night_B_D1",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 6,
+        "cpu_n": 9000,
+        "cpu_mean_ms": 6.085399944444444,
+        "gpu_n": 9000,
+        "gpu_mean_ms": 6.049058673777777,
+        "gpu_p99_ms": 7.60985856,
+        "gpu_max_ms": 8.033024
+      },
+      "steady": {
+        "n": 60000,
+        "seconds": 365.03974719999997,
+        "avg_fps": 164.36566280856772,
+        "low1_fps": 128.64063999231425,
+        "tail_n": 600,
+        "p50_ms": 6.210100000004104,
+        "p95_ms": 7.307799999979636,
+        "p99_ms": 7.653299999987269,
+        "max_ms": 9.083099999998012,
+        "worst_line": 31160,
+        "worst_case": "R06_Dawn_B_D3",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 68,
+        "cpu_n": 60000,
+        "cpu_mean_ms": 6.084164096666667,
+        "gpu_n": 59997,
+        "gpu_mean_ms": 6.047913403670184,
+        "gpu_p99_ms": 7.60756224,
+        "gpu_max_ms": 8.039168
+      },
+      "transition": {
+        "n": 13455,
+        "seconds": 80.82720299999959,
+        "avg_fps": 166.46623290923563,
+        "low1_fps": 120.87685683643227,
+        "tail_n": 135,
+        "p50_ms": 6.12380000001167,
+        "p95_ms": 7.3115000000029795,
+        "p99_ms": 7.730914000009648,
+        "max_ms": 16.695499999968888,
+        "worst_line": 72340,
+        "worst_case": "R14_Dawn_A_D3",
+        "worst_room": "R14",
+        "over90": 3,
+        "over90_pct": 0.022296544035674472,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 1,
+        "over60_pct": 0.007432181345224823,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 12,
+        "cpu_n": 13455,
+        "cpu_mean_ms": 6.058332961724266,
+        "gpu_n": 13291,
+        "gpu_mean_ms": 5.9874997902339935,
+        "gpu_p99_ms": 7.5915008,
+        "gpu_max_ms": 8.013312
+      },
+      "all": {
+        "n": 82500,
+        "seconds": 501.12056759999996,
+        "avg_fps": 164.6310395821798,
+        "low1_fps": 122.45137682175285,
+        "tail_n": 825,
+        "p50_ms": 6.195600000012291,
+        "p95_ms": 7.309204999980068,
+        "p99_ms": 7.663899999983244,
+        "max_ms": 238.95849999999984,
+        "worst_line": 2,
+        "worst_case": "R01_Dawn_A_D0",
+        "worst_room": "R01",
+        "over90": 6,
+        "over90_pct": 0.007272727272727273,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": 0,
+        "over60": 4,
+        "over60_pct": 0.0048484848484848485,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": 0,
+        "gc0": 88,
+        "cpu_n": 82497,
+        "cpu_mean_ms": 6.082737363782925,
+        "gpu_n": 82326,
+        "gpu_mean_ms": 6.037560578966548,
+        "gpu_p99_ms": 7.606784,
+        "gpu_max_ms": 8.039168
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R06",
+        "avg_fps": 134.66900884353535
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 125.19213079820562
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "R06_Dawn_B_D3",
+        "avg_fps": 132.6105351909237
+      },
+      "low1_fps": {
+        "case": "R06_Dawn_B_D3",
+        "low1_fps": 117.23466863622006
+      }
+    },
+    "main_cases": 300,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 6
+  },
+  "moveA": {
+    "source": "motion.csv",
+    "sha256": "0e46dc5fc30308ef595383a13579c884e2763822afafdffea6fe05234cf4ff9e",
+    "profile_verified": false,
+    "evidence": "仅记录 fsr=False，Q3 与尺寸待补证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 214,
+        "last_s": 108.773,
+        "player_dedicated_mib": {
+          "n": 214,
+          "peak": 836.01
+        },
+        "player_shared_mib": {
+          "n": 214,
+          "peak": 182.29
+        },
+        "device_temp_C": {
+          "n": 214,
+          "peak": 75.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 214,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 214,
+          "peak": 77.003
+        }
+      }
+    },
+    "main": "motion",
+    "phases": {
+      "priming": {
+        "n": 989,
+        "seconds": 5.9357439,
+        "avg_fps": 166.6177006053108,
+        "low1_fps": 27.429416568080775,
+        "tail_n": 10,
+        "p50_ms": 5.8493,
+        "p95_ms": 6.77122,
+        "p99_ms": 7.233668,
+        "max_ms": 260.304,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 4,
+        "over90_pct": 0.4044489383215369,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.3033367037411527,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": 4,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "cruise": {
+        "n": 16836,
+        "seconds": 95.1011338,
+        "avg_fps": 177.0325896997876,
+        "low1_fps": 120.96173021368499,
+        "tail_n": 169,
+        "p50_ms": 5.5754,
+        "p95_ms": 7.144325,
+        "p99_ms": 7.8742,
+        "max_ms": 10.0532,
+        "worst_line": 5208,
+        "worst_case": "route=1",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 11,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "entry": {
+        "n": 1127,
+        "seconds": 6.8359545,
+        "avg_fps": 164.8635900078036,
+        "low1_fps": 99.77450960828527,
+        "tail_n": 12,
+        "p50_ms": 5.983,
+        "p95_ms": 7.36397,
+        "p99_ms": 8.551848000000001,
+        "max_ms": 12.0066,
+        "worst_line": 2139,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.1774622892635315,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 2,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "motion": {
+        "n": 17963,
+        "seconds": 101.9370883,
+        "avg_fps": 176.21653021062403,
+        "low1_fps": 118.86297265200726,
+        "tail_n": 180,
+        "p50_ms": 5.6019,
+        "p95_ms": 7.17256,
+        "p99_ms": 7.930822,
+        "max_ms": 12.0066,
+        "worst_line": 2139,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.011133997661860491,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 13,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "all": {
+        "n": 18952,
+        "seconds": 107.8728322,
+        "avg_fps": 175.68835093587168,
+        "low1_fps": 101.05476173494432,
+        "tail_n": 190,
+        "p50_ms": 5.616,
+        "p95_ms": 7.152535,
+        "p99_ms": 7.926734,
+        "max_ms": 260.304,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 6,
+        "over90_pct": 0.031658927817644573,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.015829463908822287,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 17,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R02",
+        "avg_fps": 161.02358133382745
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 113.04668767094492
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "route=3",
+        "avg_fps": 167.50272983424733
+      },
+      "low1_fps": {
+        "case": "route=1",
+        "low1_fps": 113.59800866133182
+      }
+    },
+    "main_cases": 6,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 6
+  },
+  "moveB": {
+    "source": "motion.csv",
+    "sha256": "43870481927799eee30d7e7013368f4893e2cddac2fcfc73752aaa2b4b0c9a8e",
+    "profile_verified": false,
+    "evidence": "仅记录 fsr=False，Q3 与尺寸待补证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 213,
+        "last_s": 108.475,
+        "player_dedicated_mib": {
+          "n": 213,
+          "peak": 836.16
+        },
+        "player_shared_mib": {
+          "n": 213,
+          "peak": 182.45
+        },
+        "device_temp_C": {
+          "n": 213,
+          "peak": 75.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 213,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 213,
+          "peak": 77.198
+        }
+      }
+    },
+    "main": "motion",
+    "phases": {
+      "priming": {
+        "n": 978,
+        "seconds": 5.9490244,
+        "avg_fps": 164.396703432583,
+        "low1_fps": 27.14927949884602,
+        "tail_n": 10,
+        "p50_ms": 5.9925,
+        "p95_ms": 6.79267,
+        "p99_ms": 7.179957000000001,
+        "max_ms": 266.6058,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 0.3067484662576687,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.3067484662576687,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": 3,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "cruise": {
+        "n": 16653,
+        "seconds": 95.0817973,
+        "avg_fps": 175.14393367488435,
+        "low1_fps": 120.59108696112122,
+        "tail_n": 167,
+        "p50_ms": 5.6321,
+        "p95_ms": 7.22478,
+        "p99_ms": 7.981616,
+        "max_ms": 9.5232,
+        "worst_line": 4134,
+        "worst_case": "route=1",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 11,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "entry": {
+        "n": 1130,
+        "seconds": 6.834325,
+        "avg_fps": 165.3418589253511,
+        "low1_fps": 105.78633628418442,
+        "tail_n": 12,
+        "p50_ms": 6.0154,
+        "p95_ms": 7.411865000000001,
+        "p99_ms": 7.9801969999999995,
+        "max_ms": 13.3307,
+        "worst_line": 2075,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.17699115044247787,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 3,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "motion": {
+        "n": 17783,
+        "seconds": 101.9161223,
+        "avg_fps": 174.48662290794397,
+        "low1_fps": 119.43911926398663,
+        "tail_n": 178,
+        "p50_ms": 5.6582,
+        "p95_ms": 7.24442,
+        "p99_ms": 7.982554,
+        "max_ms": 13.3307,
+        "worst_line": 2075,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.011246696282966878,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 14,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "all": {
+        "n": 18761,
+        "seconds": 107.8651467,
+        "avg_fps": 173.93013938208458,
+        "low1_fps": 101.04223995597138,
+        "tail_n": 188,
+        "p50_ms": 5.6725,
+        "p95_ms": 7.2256,
+        "p99_ms": 7.97832,
+        "max_ms": 266.6058,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 5,
+        "over90_pct": 0.026651031394914985,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.01599061883694899,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 17,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R02",
+        "avg_fps": 157.22134737783276
+      },
+      "low1_fps": {
+        "room": "R04",
+        "low1_fps": 112.22577377120429
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "route=3",
+        "avg_fps": 164.46795489194085
+      },
+      "low1_fps": {
+        "case": "route=1",
+        "low1_fps": 114.07045198515425
+      }
+    },
+    "main_cases": 6,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 5
+  },
+  "sunA": {
+    "source": "motion.csv",
+    "sha256": "1515a345a375c3fdc38976d2c0a5c66de9bdeb6dd8fe49397767e992741c5f33",
+    "profile_verified": false,
+    "evidence": "仅记录 fsr=False，Q3 与尺寸待补证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 335,
+        "last_s": 170.676,
+        "player_dedicated_mib": {
+          "n": 335,
+          "peak": 836.16
+        },
+        "player_shared_mib": {
+          "n": 335,
+          "peak": 183.29
+        },
+        "device_temp_C": {
+          "n": 335,
+          "peak": 75.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 335,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 335,
+          "peak": 76.91
+        }
+      }
+    },
+    "main": "motion",
+    "phases": {
+      "priming": {
+        "n": 989,
+        "seconds": 5.9323463,
+        "avg_fps": 166.7131266426574,
+        "low1_fps": 27.585765524303337,
+        "tail_n": 10,
+        "p50_ms": 5.8269,
+        "p95_ms": 6.7318,
+        "p99_ms": 7.418204,
+        "max_ms": 258.6835,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 0.3033367037411527,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.3033367037411527,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": 5,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "cruise": {
+        "n": 27716,
+        "seconds": 156.8957555,
+        "avg_fps": 176.6523250528597,
+        "low1_fps": 121.37336494687447,
+        "tail_n": 278,
+        "p50_ms": 5.5997,
+        "p95_ms": 7.1518,
+        "p99_ms": 7.8859,
+        "max_ms": 9.6141,
+        "worst_line": 6673,
+        "worst_case": "route=1",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 20,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "entry": {
+        "n": 1134,
+        "seconds": 6.841632499999999,
+        "avg_fps": 165.74991422003447,
+        "low1_fps": 99.11400340456602,
+        "tail_n": 12,
+        "p50_ms": 5.9575499999999995,
+        "p95_ms": 7.546955,
+        "p99_ms": 8.268287,
+        "max_ms": 13.5491,
+        "worst_line": 3339,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 4,
+        "over90_pct": 0.3527336860670194,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 1,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "motion": {
+        "n": 28850,
+        "seconds": 163.737388,
+        "avg_fps": 176.1967767557157,
+        "low1_fps": 120.08379438862141,
+        "tail_n": 289,
+        "p50_ms": 5.61215,
+        "p95_ms": 7.169815,
+        "p99_ms": 7.903218,
+        "max_ms": 13.5491,
+        "worst_line": 3339,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 4,
+        "over90_pct": 0.01386481802426343,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 21,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "all": {
+        "n": 29839,
+        "seconds": 169.66973430000002,
+        "avg_fps": 175.8651896468491,
+        "low1_fps": 107.96548397640561,
+        "tail_n": 299,
+        "p50_ms": 5.6208,
+        "p95_ms": 7.16075,
+        "p99_ms": 7.9020340000000004,
+        "max_ms": 258.6835,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 7,
+        "over90_pct": 0.023459231207480145,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.010053956231777204,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 26,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R02",
+        "avg_fps": 160.63726924556374
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 113.4867892721515
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "route=5",
+        "avg_fps": 166.48692502358318
+      },
+      "low1_fps": {
+        "case": "route=1",
+        "low1_fps": 114.34223818459044
+      }
+    },
+    "main_cases": 6,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 7
+  },
+  "sunB": {
+    "source": "motion.csv",
+    "sha256": "0511e799dd3bb7d4e042e4228975b3d85ca68c88e6415fbeafb7fd5502eaa573",
+    "profile_verified": false,
+    "evidence": "仅记录 fsr=False，Q3 与尺寸待补证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 214,
+        "last_s": 108.919,
+        "player_dedicated_mib": {
+          "n": 214,
+          "peak": 835.94
+        },
+        "player_shared_mib": {
+          "n": 214,
+          "peak": 180.28
+        },
+        "device_temp_C": {
+          "n": 214,
+          "peak": 75.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 214,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 214,
+          "peak": 81.291
+        }
+      }
+    },
+    "main": "motion",
+    "phases": {
+      "priming": {
+        "n": 977,
+        "seconds": 5.9460394,
+        "avg_fps": 164.31105384199103,
+        "low1_fps": 27.50815960784368,
+        "tail_n": 10,
+        "p50_ms": 5.9864,
+        "p95_ms": 6.782299999999999,
+        "p99_ms": 7.384964,
+        "max_ms": 264.2972,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 0.3070624360286592,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.3070624360286592,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": 5,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "cruise": {
+        "n": 16636,
+        "seconds": 95.07572710000001,
+        "avg_fps": 174.9763110673071,
+        "low1_fps": 119.79125047575778,
+        "tail_n": 167,
+        "p50_ms": 5.63725,
+        "p95_ms": 7.24465,
+        "p99_ms": 8.01173,
+        "max_ms": 9.5327,
+        "worst_line": 4116,
+        "worst_case": "route=1",
+        "worst_room": "R06",
+        "over90": 0,
+        "over90_pct": 0.0,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 12,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "entry": {
+        "n": 1129,
+        "seconds": 6.8489543,
+        "avg_fps": 164.84268262674783,
+        "low1_fps": 105.87126759668695,
+        "tail_n": 12,
+        "p50_ms": 6.0274,
+        "p95_ms": 7.45638,
+        "p99_ms": 8.263179999999998,
+        "max_ms": 13.633,
+        "worst_line": 2041,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.1771479185119575,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 0,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "motion": {
+        "n": 17765,
+        "seconds": 101.9246814,
+        "avg_fps": 174.2953694432642,
+        "low1_fps": 118.67035335897768,
+        "tail_n": 178,
+        "p50_ms": 5.6632,
+        "p95_ms": 7.26576,
+        "p99_ms": 8.034036,
+        "max_ms": 13.633,
+        "worst_line": 2041,
+        "worst_case": "route=1",
+        "worst_room": "R04",
+        "over90": 2,
+        "over90_pct": 0.01125809175344779,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 12,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "all": {
+        "n": 18742,
+        "seconds": 107.8707208,
+        "avg_fps": 173.74501496795412,
+        "low1_fps": 100.79044909704356,
+        "tail_n": 188,
+        "p50_ms": 5.67995,
+        "p95_ms": 7.246095,
+        "p99_ms": 8.024239,
+        "max_ms": 264.2972,
+        "worst_line": 3,
+        "worst_case": "route=1",
+        "worst_room": "R01",
+        "over90": 5,
+        "over90_pct": 0.02667804930103511,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.016006829580621065,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": 17,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R02",
+        "avg_fps": 153.38325300138567
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 113.45189686844401
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "route=3",
+        "avg_fps": 164.43004122894845
+      },
+      "low1_fps": {
+        "case": "route=1",
+        "low1_fps": 113.55346647764028
+      }
+    },
+    "main_cases": 6,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 5
+  },
+  "switch": {
+    "source": "switches.csv",
+    "sha256": "d701fa7fd21c88763e87c60ce4232ca08c85a9fc42307b798d6dc983428ba412",
+    "profile_verified": false,
+    "evidence": "Q3、尺寸与 FSR 待补证",
+    "hardware": {
+      "renderer": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "api": "Direct3D 12",
+      "vram_log_MB": 7891,
+      "app_budget_log_MB": 7123,
+      "adapter": {
+        "samples": 30,
+        "last_s": 14.811,
+        "player_dedicated_mib": {
+          "n": 30,
+          "peak": 835.72
+        },
+        "player_shared_mib": {
+          "n": 30,
+          "peak": 181.31
+        },
+        "device_temp_C": {
+          "n": 30,
+          "peak": 74.0
+        },
+        "device_gpu_busy_percent": {
+          "n": 30,
+          "peak": 99.0
+        },
+        "device_power_W": {
+          "n": 30,
+          "peak": 85.227
+        }
+      }
+    },
+    "main": "jump",
+    "phases": {
+      "initial": {
+        "n": 48,
+        "seconds": 0.5355937000000001,
+        "avg_fps": 89.62017290345274,
+        "low1_fps": 3.861294576232573,
+        "tail_n": 1,
+        "p50_ms": 4.8535,
+        "p95_ms": 16.389445000000002,
+        "p99_ms": 148.182183,
+        "max_ms": 258.9805,
+        "worst_line": 3,
+        "worst_case": "pass=1 R01",
+        "worst_room": "R01",
+        "over90": 3,
+        "over90_pct": 6.25,
+        "avg_ge90": false,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 6.25,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": null,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "jump": {
+        "n": 2112,
+        "seconds": 13.5087001,
+        "avg_fps": 156.3436884648879,
+        "low1_fps": 107.89750913695725,
+        "tail_n": 22,
+        "p50_ms": 6.38205,
+        "p95_ms": 7.870265,
+        "p99_ms": 8.674534000000001,
+        "max_ms": 11.5037,
+        "worst_line": 51,
+        "worst_case": "pass=1 R02",
+        "worst_room": "R02",
+        "over90": 1,
+        "over90_pct": 0.04734848484848485,
+        "avg_ge90": true,
+        "low1_ge90": true,
+        "gpu_over90": null,
+        "over60": 0,
+        "over60_pct": 0.0,
+        "avg_ge60": true,
+        "low1_ge60": true,
+        "gpu_over60": null,
+        "gc0": null,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      },
+      "all": {
+        "n": 2160,
+        "seconds": 14.0442938,
+        "avg_fps": 153.79911804465385,
+        "low1_fps": 45.6119349018172,
+        "tail_n": 22,
+        "p50_ms": 6.3709,
+        "p95_ms": 7.88588,
+        "p99_ms": 8.896208,
+        "max_ms": 258.9805,
+        "worst_line": 3,
+        "worst_case": "pass=1 R01",
+        "worst_room": "R01",
+        "over90": 4,
+        "over90_pct": 0.18518518518518517,
+        "avg_ge90": true,
+        "low1_ge90": false,
+        "gpu_over90": null,
+        "over60": 3,
+        "over60_pct": 0.1388888888888889,
+        "avg_ge60": true,
+        "low1_ge60": false,
+        "gpu_over60": null,
+        "gc0": null,
+        "cpu_n": 0,
+        "cpu_mean_ms": null,
+        "gpu_n": 0,
+        "gpu_mean_ms": null,
+        "gpu_p99_ms": null,
+        "gpu_max_ms": null
+      }
+    },
+    "worst_room": {
+      "avg_fps": {
+        "room": "R06",
+        "avg_fps": 127.23579354932198
+      },
+      "low1_fps": {
+        "room": "R06",
+        "low1_fps": 100.6056459888529
+      }
+    },
+    "worst_case": {
+      "avg_fps": {
+        "case": "pass=1 R06",
+        "avg_fps": 121.25606122420625
+      },
+      "low1_fps": {
+        "case": "pass=1 R02",
+        "low1_fps": 86.92855342194251
+      }
+    },
+    "main_cases": 44,
+    "limits": {
+      "90": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 1
+      },
+      "60": {
+        "primary": true,
+        "rooms_below_avg": 0,
+        "rooms_below_low1": 0,
+        "cases_below_avg": 0,
+        "cases_below_low1": 0
+      }
+    },
+    "slow_rows": 4
+  }
+}

@@ -1,31 +1,42 @@
-# 能重新打包出来的，放在发布页
-/1_双击试走_Windows/
-/2_Unity工程包/
-*.zip
-
-# Blender 自动备份、Python 缓存
-*.blend[0-9]*
-__pycache__/
-*.pyc
-
-# Unity 缓存和个人设置
-/_制作工程/Unity/Library/
-/_制作工程/Unity/Temp/
-/_制作工程/Unity/Logs/
-/_制作工程/Unity/Obj/
-/_制作工程/Unity/obj/
-/_制作工程/Unity/Build/
-/_制作工程/Unity/Builds/
-/_制作工程/Unity/UserSettings/
-/_制作工程/Unity/MemoryCaptures/
+# 本地环境、认证信息和缓存
+/.codex/
+/.本地保留/
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+*.keystore
+*.jks
+*.user
 *.csproj
 *.sln
 *.slnx
+*.tmp
+~$*
+*.blend[0-9]*
+__pycache__/
+*.pyc
 .vs/
 .vscode/
 .idea/
-
-# 系统文件
+.DS_Store
 Thumbs.db
 desktop.ini
-~$*
+/环境暂停.flag
+
+# Unity 导入后产生的文件，样板间的 Game 交付文件须保留
+/寝殿制作_v0.2/U/[Ll]ibrary/
+/寝殿制作_v0.2/U/[Tt]emp/
+/寝殿制作_v0.2/U/[Oo]bj/
+/寝殿制作_v0.2/U/[Ll]ogs/
+/寝殿制作_v0.2/U/[Bb]uild/
+/寝殿制作_v0.2/U/[Bb]uilds/
+/寝殿制作_v0.2/U/UserSettings/
+/寝殿制作_v0.2/U/MemoryCaptures/
+/寝殿制作_v0.2/U/Recordings/
+/寝殿制作_v0.2/U/build_log.txt
+/寝殿制作_v0.2/工具/性能/交换链/build/
+*.zip
