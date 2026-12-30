@@ -1,0 +1,39 @@
+{
+  "name": "神父交叉折椅",
+  "mm": [
+    640.0,
+    490.8,
+    818.0
+  ],
+  "base": 0.0,
+  "triangles": 41684,
+  "materials": [
+    "bronze",
+    "maple",
+    "pear",
+    "silk",
+    "umber",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "silk": 512,
+    "umber": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.99959,
+    1.0
+  ]
+}

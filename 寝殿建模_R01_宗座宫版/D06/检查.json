@@ -1,0 +1,27 @@
+{
+  "name": "九节记岁绳",
+  "mm": [
+    433.29,
+    579.21,
+    53.84
+  ],
+  "base": -0.0,
+  "triangles": 15604,
+  "materials": [
+    "piping",
+    "velvet"
+  ],
+  "images": {
+    "piping": 512,
+    "velvet": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.98576,
+    0.99737,
+    1.12595
+  ]
+}

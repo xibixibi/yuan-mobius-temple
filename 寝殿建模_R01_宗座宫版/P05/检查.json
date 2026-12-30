@@ -1,0 +1,31 @@
+{
+  "name": "斜面读书架",
+  "mm": [
+    520.0,
+    334.46,
+    189.69
+  ],
+  "base": 0.0,
+  "triangles": 7852,
+  "materials": [
+    "maple",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.99999,
+    0.99999
+  ]
+}

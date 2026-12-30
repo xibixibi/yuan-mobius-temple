@@ -1,0 +1,41 @@
+{
+  "name": "私祷小三联画",
+  "mm": [
+    650.0,
+    41.59,
+    420.0
+  ],
+  "base": 0.0,
+  "triangles": 5692,
+  "materials": [
+    "amber",
+    "blue",
+    "bronze",
+    "camel",
+    "flax",
+    "oak",
+    "sage",
+    "walnut"
+  ],
+  "images": {
+    "amber": 1024,
+    "blue": 512,
+    "bronze": 512,
+    "camel": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "oak": 1024,
+    "sage": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.10907,
+    1.0
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "软榻高背靠枕",
+  "mm": [
+    550.0,
+    221.54,
+    475.0
+  ],
+  "base": 0.0,
+  "triangles": 25612,
+  "materials": [
+    "T02",
+    "blue",
+    "flax",
+    "silk"
+  ],
+  "images": {
+    "blue": 512,
+    "flax": 512,
+    "silk": 512,
+    "T02": 2048,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99685,
+    1.01438,
+    0.99843
+  ]
+}

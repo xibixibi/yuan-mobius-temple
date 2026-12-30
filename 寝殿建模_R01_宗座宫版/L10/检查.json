@@ -1,0 +1,25 @@
+{
+  "name": "成对炉犬柴架",
+  "mm": [
+    796.0,
+    486.99,
+    853.0
+  ],
+  "base": 0.0,
+  "triangles": 8696,
+  "materials": [
+    "iron"
+  ],
+  "images": {
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.98957,
+    1.04842,
+    1.0
+  ]
+}

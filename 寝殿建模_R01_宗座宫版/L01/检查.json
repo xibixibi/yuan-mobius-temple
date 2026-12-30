@@ -1,0 +1,25 @@
+{
+  "name": "高托单枝烛台",
+  "mm": [
+    108.0,
+    108.0,
+    235.0
+  ],
+  "base": 0.0,
+  "triangles": 15336,
+  "materials": [
+    "bronze"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

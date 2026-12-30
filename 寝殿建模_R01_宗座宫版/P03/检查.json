@@ -1,0 +1,31 @@
+{
+  "name": "削管羽毛笔",
+  "mm": [
+    58.99,
+    15.85,
+    288.16
+  ],
+  "base": 0.0,
+  "triangles": 9584,
+  "materials": [
+    "flax",
+    "ink",
+    "parchment",
+    "piping"
+  ],
+  "images": {
+    "flax": 512,
+    "parchment": 512,
+    "piping": 512,
+    "skinN": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.79405,
+    0.86732,
+    1.00018
+  ]
+}

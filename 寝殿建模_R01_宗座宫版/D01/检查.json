@@ -1,0 +1,39 @@
+{
+  "name": "床头白焰横帷",
+  "mm": [
+    1828.0,
+    64.88,
+    597.87
+  ],
+  "base": 0.0,
+  "triangles": 30392,
+  "materials": [
+    "blue",
+    "bronze",
+    "flax",
+    "piping",
+    "sage",
+    "silk",
+    "walnut"
+  ],
+  "images": {
+    "blue": 512,
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "piping": 512,
+    "sage": 512,
+    "silk": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.01011,
+    0.93285,
+    0.96931
+  ]
+}

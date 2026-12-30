@@ -1,0 +1,31 @@
+{
+  "name": "卷叶铜框凸面镜",
+  "mm": [
+    558.0,
+    89.0,
+    605.0
+  ],
+  "base": -0.0,
+  "triangles": 15400,
+  "materials": [
+    "bronze",
+    "gold",
+    "mirror",
+    "umber"
+  ],
+  "images": {
+    "bronze": 512,
+    "gold": 512,
+    "hammerN": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.03341,
+    1.00565,
+    1.01525
+  ]
+}

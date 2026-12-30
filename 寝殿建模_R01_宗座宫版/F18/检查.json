@@ -1,0 +1,34 @@
+{
+  "name": "壁挂礼服架备选",
+  "mm": [
+    856.0,
+    224.0,
+    548.5
+  ],
+  "base": 0.0,
+  "triangles": 6448,
+  "materials": [
+    "bronze",
+    "maple",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.99115,
+    1.00097
+  ]
+}

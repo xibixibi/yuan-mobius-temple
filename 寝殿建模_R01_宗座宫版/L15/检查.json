@@ -1,0 +1,25 @@
+{
+  "name": "铸铁炉背板",
+  "mm": [
+    1220.0,
+    75.0,
+    826.0
+  ],
+  "base": 0.0,
+  "triangles": 8828,
+  "materials": [
+    "iron"
+  ],
+  "images": {
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.01186,
+    1.00012
+  ]
+}

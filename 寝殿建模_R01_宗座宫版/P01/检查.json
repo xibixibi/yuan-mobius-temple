@@ -1,0 +1,33 @@
+{
+  "name": "铜扣手抄本",
+  "mm": [
+    204.14,
+    256.0,
+    48.88
+  ],
+  "base": 0.0,
+  "triangles": 8816,
+  "materials": [
+    "bronze",
+    "leather",
+    "parchment",
+    "umber"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "leather": 512,
+    "parchment": 512,
+    "skinN": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00087,
+    1.0,
+    0.97653
+  ]
+}

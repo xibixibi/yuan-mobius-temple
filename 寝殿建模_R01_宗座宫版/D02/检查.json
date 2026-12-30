@@ -1,0 +1,33 @@
+{
+  "name": "山谷果林横挂毯",
+  "mm": [
+    3138.0,
+    145.9,
+    1710.0
+  ],
+  "base": 0.0,
+  "triangles": 25076,
+  "materials": [
+    "T04",
+    "bronze",
+    "silk",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "silk": 512,
+    "T04": 2048,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.98312,
+    0.84521,
+    0.99895
+  ]
+}

@@ -32,14 +32,24 @@ public sealed class RoomLights
         }
     }
 
-    // 取自 data.json 的 lights (x, -y, z)，灯龛略移向龛口，烛火上提避开灯托。
-    // 窗位取 Blender 窗洞内侧。坐标后依次为 Range、正面夜间基准强度（窗为晨间）。
+    // The same definitions drive the player, probe visibility and scattering.
+    // Front co-ordinates (x, south, elevation). The two wicks sit 17 cm below the lights.
+    static Site BedKey()=>new(1,"床帐主烛",Source.Candle,1.686f,3.57f,14.61f,4.6f,2.65f,shadow:2);
+    static Site BedFill()=>new(1,"床帐辅烛",Source.Candle,-1.686f,3.57f,14.61f,3.65f,1.40f);
+    static Site Niche()=>new(1,"起点灯龛",Source.Lamp,6.48f,11.12f,14.52f,4f,1.85f);
+    static Site Fire()=>new(1,"授课壁炉",Source.Hearth,6.27f,7.98f,13.88f,3.3f,1.13f,shadow:3);
+#if UNITY_EDITOR
+    public static (Vector3 point,float range,float power)[] PalaceBakeLights()
+    {
+        return System.Array.ConvertAll(new[]{BedKey(),Niche(),BedFill(),Fire()},s=>(s.front,s.range,s.power));
+    }
+#endif
     readonly Site[] sites =
     {
-        new(1, "床帐主烛", Source.Candle, 3.05f, 5.9f, 15.42f, 4.6f, 2.65f, shadow: 2),
-        new(1, "起点灯龛", Source.Lamp, 6.48f, 11.12f, 14.52f, 4f, 1.85f, shadow: 3),
-        new(1, "床帐辅烛", Source.Candle, -3.05f, 5.9f, 15.42f, 3.65f, 1.40f),
-        new(1, "门牌灯芯", Source.Wick, 1.79f, 13.77f, 15.25f, 2.15f, .42f, from: 2),
+        PalaceAssembly.Active ? BedKey() : new(1, "床帐主烛", Source.Candle, 3.05f, 5.9f, 15.42f, 4.6f, 2.65f, shadow: 2),
+        PalaceAssembly.Active ? Niche() : new(1, "起点灯龛", Source.Lamp, 6.48f, 11.12f, 14.52f, 4f, 1.85f, shadow: 3),
+        PalaceAssembly.Active ? BedFill() : new(1, "床帐辅烛", Source.Candle, -3.05f, 5.9f, 15.42f, 3.65f, 1.40f),
+        PalaceAssembly.Active ? Fire() : new(1, "门牌灯芯", Source.Wick, 1.79f, 13.77f, 15.25f, 2.15f, .42f, from: 2),
 
         new(2, "北池吊环", Source.Ring, 0, 19.5f, 16.36f, 4.85f, 3.81f, from: 1, shadow: 2),
         new(2, "南池吊环", Source.Ring, 0, 24.5f, 16.36f, 4.85f, 3.23f, from: 3),
@@ -116,7 +126,7 @@ public sealed class RoomLights
     const int Capacity = 14;
     readonly Stack<Light> pool = new Stack<Light>(Capacity);
     readonly List<Site> live = new List<Site>(Capacity);
-    // 仅门槛共用四席。下标对应上表前八行，出寝殿时先让辅烛，最后让门牌。
+    // 仅门槛共用四席。下标对应上表前八行，出寝殿时先让辅烛，最后让门牌或壁炉。
     static readonly (int bedroom, int basin)[] Seats = { (2, 4), (0, 6), (1, 7), (3, 5) };
     const float Fade = .08f, Stagger = .07f, Duration = 2 * Fade + 3 * Stagger;
     readonly Transform eye;
@@ -164,6 +174,7 @@ public sealed class RoomLights
             if (source == Source.Lamp)
                 return back ? new Color32(237, 245, 255, 255) : new Color32(255, 204, 138, 255);
             if (back) return new Color32(212, 230, 255, 255);
+            if (source == Source.Hearth) return night ? new Color32(255,148,77,255) : new Color32(255,171,106,255);
             if (source == Source.Wick) return new Color32(255, 219, 176, 255);
             return night ? new Color32(255, 186, 115, 255) : new Color32(255, 199, 138, 255);
         }

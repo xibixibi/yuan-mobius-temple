@@ -1,0 +1,30 @@
+{
+  "name": "无字散页与封函",
+  "mm": [
+    236.12,
+    295.85,
+    12.87
+  ],
+  "base": 0.0,
+  "triangles": 32052,
+  "materials": [
+    "parchment",
+    "red",
+    "velvet"
+  ],
+  "images": {
+    "parchment": 512,
+    "red": 512,
+    "skinN": 512,
+    "velvet": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99737,
+    0.99786,
+    1.0186
+  ]
+}

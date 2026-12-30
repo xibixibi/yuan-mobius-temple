@@ -1,0 +1,27 @@
+{
+  "name": "环耳灭烛罩",
+  "mm": [
+    287.84,
+    70.0,
+    96.29
+  ],
+  "base": 0.0,
+  "triangles": 3056,
+  "materials": [
+    "bronze",
+    "iron"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00335,
+    1.0,
+    1.0044
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "寝床被褥",
+  "mm": [
+    1920.0,
+    1850.0,
+    147.49
+  ],
+  "base": 0.0,
+  "triangles": 25116,
+  "materials": [
+    "flax",
+    "piping"
+  ],
+  "images": {
+    "flax": 512,
+    "piping": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    0.96499
+  ]
+}

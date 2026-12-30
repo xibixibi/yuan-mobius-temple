@@ -1,0 +1,32 @@
+{
+  "name": "金穗梳理软凳",
+  "mm": [
+    480.0,
+    420.0,
+    453.0
+  ],
+  "base": 0.0,
+  "triangles": 22868,
+  "materials": [
+    "silk",
+    "umber",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "silk": 512,
+    "umber": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.9954,
+    0.99482,
+    1.0
+  ]
+}

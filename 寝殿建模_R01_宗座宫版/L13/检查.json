@@ -1,0 +1,25 @@
+{
+  "name": "炉边壁挂钩",
+  "mm": [
+    329.06,
+    143.01,
+    175.0
+  ],
+  "base": 0.0,
+  "triangles": 3604,
+  "materials": [
+    "iron"
+  ],
+  "images": {
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00018,
+    1.00069,
+    1.00859
+  ]
+}

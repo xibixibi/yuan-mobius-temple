@@ -1,0 +1,1651 @@
+{
+  "B01": {
+    "meshes": 38,
+    "groups": [
+      "盛开枝"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "foliage.png",
+      "leaf.png",
+      "lily.png",
+      "piping.png",
+      "skinN.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "B02": {
+    "meshes": 16,
+    "groups": [
+      "花苞枝"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bud.png",
+      "foliage.png",
+      "leaf.png",
+      "skinN.png"
+    ]
+  },
+  "B03": {
+    "meshes": 19,
+    "groups": [
+      "配叶枝"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "foliage.png",
+      "leaf.png",
+      "skinN.png"
+    ]
+  },
+  "B04": {
+    "meshes": 137,
+    "groups": [
+      "盛开枝",
+      "盛开枝.001",
+      "盛开枝.002",
+      "花苞枝",
+      "花苞枝.001",
+      "配叶枝"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bud.png",
+      "foliage.png",
+      "leaf.png",
+      "lily.png",
+      "piping.png",
+      "skinN.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "B05": {
+    "meshes": 83,
+    "groups": [
+      "十四道旋筋矮插",
+      "盛开枝",
+      "盛开枝.001",
+      "花苞枝"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bud.png",
+      "foliage.png",
+      "hammerN.png",
+      "leaf.png",
+      "lily.png",
+      "piping.png",
+      "silver.png",
+      "skinN.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "B06": {
+    "meshes": 5,
+    "groups": [
+      "果体与果萼",
+      "弯蒂与叶"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "apple.png",
+      "foliage.png",
+      "leaf.png",
+      "skinN.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "B07": {
+    "meshes": 5,
+    "groups": [
+      "果体与果萼",
+      "弯蒂与叶"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "foliage.png",
+      "leaf.png",
+      "quince.png",
+      "skinN.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "B08": {
+    "meshes": 73,
+    "groups": [
+      "支梗",
+      "穗尖",
+      "穗尖.001",
+      "中段",
+      "中段.001",
+      "穗肩",
+      "穗肩.001",
+      "穗肩.002",
+      "叶"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "foliage.png",
+      "grape.png",
+      "grape2.png",
+      "grape3.png",
+      "leaf.png",
+      "skinN.png"
+    ]
+  },
+  "D01": {
+    "meshes": 80,
+    "groups": [
+      "挂杆与吊环",
+      "石蓝横帷",
+      "灰绿绣枝与白焰"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "piping.png",
+      "sage.png",
+      "silk.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "D02": {
+    "meshes": 23,
+    "groups": [
+      "挂杆与吊环",
+      "T04 横毯"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "silk.png",
+      "T04.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "D03": {
+    "meshes": 38,
+    "groups": [
+      "中央",
+      "左翼",
+      "右翼"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "blue.png",
+      "bronze.png",
+      "camel.png",
+      "flax.png",
+      "hammerN.png",
+      "oak.png",
+      "sage.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "D04": {
+    "meshes": 23,
+    "groups": [
+      "挂架",
+      "内袍与袖",
+      "弧摆与罩衣",
+      "披肩"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "piping.png",
+      "silk.png",
+      "T01.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "D05": {
+    "meshes": 7,
+    "groups": [
+      "01 柱身承座",
+      "02 弧形托臂与卷唇"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png"
+    ]
+  },
+  "D06": {
+    "meshes": 23,
+    "groups": [
+      "01 捻股",
+      "01 绯红双道结",
+      "02 绯红双道结",
+      "03 绯红双道结",
+      "04 绯红双道结",
+      "05 绯红双道结",
+      "06 绯红双道结",
+      "07 绯红双道结",
+      "08 绯红双道结",
+      "09 褪色末结",
+      "散穗"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "piping.png",
+      "velvet.png",
+      "weftN.png"
+    ]
+  },
+  "D07": {
+    "meshes": 15,
+    "groups": [
+      "绒面与内衬",
+      "收腰与流苏"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "silk.png",
+      "velvet.png",
+      "weftN.png",
+      "wine.png"
+    ]
+  },
+  "D08": {
+    "meshes": 7,
+    "groups": [
+      "衬芯",
+      "对鸟锦",
+      "素背"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "flax.png",
+      "silk.png",
+      "T02.png",
+      "weftN.png"
+    ]
+  },
+  "D09": {
+    "meshes": 5,
+    "groups": [
+      "细麻枕"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "piping.png",
+      "weftN.png"
+    ]
+  },
+  "D10": {
+    "meshes": 7,
+    "groups": [
+      "石榴格垂被"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "silk.png",
+      "T01.png",
+      "weftN.png"
+    ]
+  },
+  "D11": {
+    "meshes": 59,
+    "groups": [
+      "亚麻巾与水禽织带",
+      "抽经"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "piping.png",
+      "T03.png",
+      "weftN.png"
+    ]
+  },
+  "D12": {
+    "meshes": 7,
+    "groups": [
+      "夹芯与麻面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "piping.png",
+      "weftN.png"
+    ]
+  },
+  "D13": {
+    "meshes": 37,
+    "groups": [
+      "围布与厚芯"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "piping.png",
+      "weftN.png"
+    ]
+  },
+  "D14": {
+    "meshes": 76,
+    "groups": [
+      "双足与柱",
+      "牌心 · 留空",
+      "白焰铜圈"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "piping.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F01": {
+    "meshes": 165,
+    "groups": [
+      "01 床箱承条",
+      "02 床头与背幔",
+      "03 左柱",
+      "04 右柱",
+      "05 顶架",
+      "直裁短帷檐",
+      "绒面与内衬",
+      "收腰与流苏",
+      "直裁短帷檐.001",
+      "绒面与内衬.001",
+      "收腰与流苏.001",
+      "直裁短帷檐.002",
+      "围布与厚芯",
+      "夹芯与麻面",
+      "细麻枕",
+      "细麻枕.001",
+      "石榴格垂被"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "piping.png",
+      "silk.png",
+      "T01.png",
+      "umber.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "wine.png",
+      "woodN.png"
+    ]
+  },
+  "F02": {
+    "meshes": 71,
+    "groups": [
+      "01 托座与短脚",
+      "02 榫接空箱",
+      "03 城景镶片",
+      "04 后铰与掀盖",
+      "05 驼色坐面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bronze.png",
+      "camel.png",
+      "ebony.png",
+      "hammerN.png",
+      "lime.png",
+      "maple.png",
+      "pear.png",
+      "piping.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F03": {
+    "meshes": 78,
+    "groups": [
+      "束腰台基",
+      "立梃与柜腹",
+      "右铰单扇"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bronze.png",
+      "hammerN.png",
+      "lime.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F04": {
+    "meshes": 368,
+    "groups": [
+      "01 弧台与柜框",
+      "02 两翼内隔与衣杆",
+      "翼左",
+      "中左",
+      "中右",
+      "翼右",
+      "叠檐与台面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bronze.png",
+      "ebony.png",
+      "hammerN.png",
+      "iron.png",
+      "lime.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F05": {
+    "meshes": 211,
+    "groups": [
+      "01 弧台与柜框",
+      "门扇1",
+      "门扇2",
+      "门扇3",
+      "门扇4",
+      "叠檐与台面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "iron.png",
+      "maple.png",
+      "pear.png",
+      "skinN.png",
+      "stone.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F06": {
+    "meshes": 112,
+    "groups": [
+      "脚架",
+      "梳理台",
+      "镜背与铜框",
+      "凸面芯"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "gold.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F07": {
+    "meshes": 70,
+    "groups": [
+      "01 弧台与柜框",
+      "门扇1",
+      "门扇2",
+      "门扇3",
+      "叠檐与台面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "iron.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F08": {
+    "meshes": 43,
+    "groups": [
+      "地柜",
+      "单扇",
+      "五搁板"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F09": {
+    "meshes": 314,
+    "groups": [
+      "板架脚",
+      "板架脚.001",
+      "穿枨与案面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F10": {
+    "meshes": 294,
+    "groups": [
+      "双层八角座",
+      "拱廊与城景 1",
+      "拱廊与城景 2",
+      "拱廊与城景 3",
+      "拱廊与城景 4",
+      "拱廊与城景 5",
+      "拱廊与城景 6",
+      "拱廊与城景 7",
+      "拱廊与城景 8"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "ebony.png",
+      "lime.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F11": {
+    "meshes": 298,
+    "groups": [
+      "背柱弧撑",
+      "托板与铜栏",
+      "托板与铜栏.001"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F12": {
+    "meshes": 112,
+    "groups": [
+      "脚与枨",
+      "织金穗",
+      "活垫"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "silk.png",
+      "umber.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F13": {
+    "meshes": 37,
+    "groups": [
+      "弧形脚座与分格背",
+      "翻盖-1",
+      "翻盖0",
+      "翻盖1",
+      "可取长垫"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "bronze.png",
+      "hammerN.png",
+      "indigo.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F14": {
+    "meshes": 33,
+    "groups": [
+      "脚与枨",
+      "蓝垫",
+      "背架与滚圆扶手"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "blue.png",
+      "indigo.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F15": {
+    "meshes": 9,
+    "groups": [
+      "通弧脚与横枨",
+      "绒面"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "pear.png",
+      "silk.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F16": {
+    "meshes": 126,
+    "groups": [
+      "脚与枨",
+      "织金穗",
+      "活垫",
+      "三道通拱"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "silk.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F17": {
+    "meshes": 82,
+    "groups": [
+      "弯肋-1",
+      "弯肋1",
+      "轴与弧座",
+      "选配 · 低背",
+      "选配 · 薄垫"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "silk.png",
+      "umber.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "F18": {
+    "meshes": 70,
+    "groups": [
+      "挂架"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "F19": {
+    "meshes": 12,
+    "groups": [
+      "绒面与内衬",
+      "收腰与流苏"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "silk.png",
+      "velvet.png",
+      "weftN.png",
+      "wine.png"
+    ]
+  },
+  "F20": {
+    "meshes": 4,
+    "groups": [
+      "直裁短帷檐"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "silk.png",
+      "velvet.png",
+      "weftN.png",
+      "wine.png"
+    ]
+  },
+  "F21": {
+    "meshes": 46,
+    "groups": [
+      "镜背与铜框",
+      "凸面芯"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "gold.png",
+      "hammerN.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "L01": {
+    "meshes": 10,
+    "groups": [
+      "铜足与卵节",
+      "接蜡盘",
+      "双退蜡窗"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png"
+    ]
+  },
+  "L02": {
+    "meshes": 10,
+    "groups": [
+      "蜂蜡熔池",
+      "短芯"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "ebony.png",
+      "skinN.png",
+      "wax.png",
+      "woodN.png"
+    ]
+  },
+  "L03": {
+    "meshes": 7,
+    "groups": [
+      "弧托",
+      "铸盏",
+      "卷耳油舌"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "skinN.png",
+      "wax.png",
+      "weftN.png"
+    ]
+  },
+  "L04": {
+    "meshes": 10,
+    "groups": [
+      "铁叶壁板",
+      "提梁与碗"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "iron.png",
+      "skinN.png",
+      "wax.png",
+      "weftN.png"
+    ]
+  },
+  "L05": {
+    "meshes": 8,
+    "groups": [
+      "三足盏座",
+      "八瓣盏"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "flax.png",
+      "hammerN.png",
+      "skinN.png",
+      "wax.png",
+      "weftN.png"
+    ]
+  },
+  "L06": {
+    "meshes": 3,
+    "groups": [
+      "整锻弹簧"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L07": {
+    "meshes": 4,
+    "groups": [
+      "钟腹",
+      "铁柄"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L08": {
+    "meshes": 8,
+    "groups": [
+      "主柄与回折舌"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L09": {
+    "meshes": 8,
+    "groups": [
+      "折边斗",
+      "长杆与挂环"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L10": {
+    "meshes": 22,
+    "groups": [
+      "炉犬-1",
+      "炉犬1"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L11": {
+    "meshes": 29,
+    "groups": [
+      "承脚与横档",
+      "扭铁栅"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L12": {
+    "meshes": 138,
+    "groups": [
+      "双级炉台",
+      "砖衬与膛口",
+      "槽柱与托叶",
+      "槽柱与托叶.001",
+      "浅拱与石楣",
+      "烟罩与本色石焰"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "clay.png",
+      "leather.png",
+      "skinN.png",
+      "stone.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "L13": {
+    "meshes": 9,
+    "groups": [
+      "背板与双钩"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "L14": {
+    "meshes": 28,
+    "groups": [
+      "劈面与树皮"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "amber.png",
+      "oak.png",
+      "pear.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "L15": {
+    "meshes": 20,
+    "groups": [
+      "圆肩铁背",
+      "M04 侧藤与折叶"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "P01": {
+    "meshes": 41,
+    "groups": [
+      "装订册",
+      "折页",
+      "封壳"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "leather.png",
+      "parchment.png",
+      "skinN.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "P02": {
+    "meshes": 65,
+    "groups": [
+      "摊开封壳",
+      "左页",
+      "右页"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "gold.png",
+      "hammerN.png",
+      "leather.png",
+      "parchment.png",
+      "red.png",
+      "skinN.png",
+      "T05.png",
+      "weftN.png"
+    ]
+  },
+  "P03": {
+    "meshes": 55,
+    "groups": [
+      "削口与羽管",
+      "羽瓣",
+      "羽瓣.001"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "parchment.png",
+      "piping.png",
+      "skinN.png",
+      "weftN.png"
+    ]
+  },
+  "P04": {
+    "meshes": 5,
+    "groups": [
+      "铜足墨盂",
+      "小盖"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "P05": {
+    "meshes": 39,
+    "groups": [
+      "底与双侧托",
+      "斜板",
+      "P05 定尺"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "maple.png",
+      "pear.png",
+      "umber.png",
+      "walnut.png",
+      "woodN.png"
+    ]
+  },
+  "P06": {
+    "meshes": 21,
+    "groups": [
+      "木座与叉托",
+      "子午环",
+      "黄道与刻点",
+      "赤道与极轴"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "blue.png",
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "P07": {
+    "meshes": 13,
+    "groups": [
+      "横卧卷轴"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "ebony.png",
+      "parchment.png",
+      "pear.png",
+      "skinN.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "P08": {
+    "meshes": 6,
+    "groups": [
+      "槽板与衬布"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "maple.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "P09": {
+    "meshes": 32,
+    "groups": [
+      "装订册",
+      "折页",
+      "封壳"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "leather.png",
+      "parchment.png",
+      "skinN.png",
+      "umber.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "P10": {
+    "meshes": 5,
+    "groups": [
+      "背脊",
+      "尖椭阴刻"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png"
+    ]
+  },
+  "P11": {
+    "meshes": 4,
+    "groups": [
+      "铜壳",
+      "吊耳与钟舌"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "iron.png"
+    ]
+  },
+  "P12": {
+    "meshes": 76,
+    "groups": [
+      "仿骨中梁与边框",
+      "疏齿",
+      "密齿"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "piping.png",
+      "silver.png",
+      "weftN.png"
+    ]
+  },
+  "P13": {
+    "meshes": 41,
+    "groups": [
+      "装订册",
+      "折页",
+      "封壳"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "leather.png",
+      "parchment.png",
+      "skinN.png",
+      "umber.png",
+      "woodN.png"
+    ]
+  },
+  "P14": {
+    "meshes": 11,
+    "groups": [
+      "散页",
+      "封函",
+      "朱蜡阳印"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "parchment.png",
+      "red.png",
+      "skinN.png",
+      "velvet.png",
+      "weftN.png"
+    ]
+  },
+  "P15": {
+    "meshes": 24,
+    "groups": [
+      "写蜡板",
+      "写蜡板.001"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png",
+      "maple.png",
+      "piping.png",
+      "umber.png",
+      "walnut.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "P16": {
+    "meshes": 3,
+    "groups": [
+      "八棱笔杆"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "hammerN.png"
+    ]
+  },
+  "S01": {
+    "meshes": 68,
+    "groups": [
+      "01 喇叭足",
+      "02 锤银球腹",
+      "03 外翻流口",
+      "04 弯柄榫头",
+      "05 拱盖与提钮",
+      "06 披羽与口箍"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S02": {
+    "meshes": 241,
+    "groups": [
+      "01 沉底盆胎",
+      "02 卷边宽沿",
+      "03 九段回藤 · 十八旋筋",
+      "04 可选水位参考"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S03": {
+    "meshes": 30,
+    "groups": [
+      "双阶卷足",
+      "鼓腹与卷唇",
+      "腹下剑叶"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S04": {
+    "meshes": 29,
+    "groups": [
+      "酒水壶胎与挑唇",
+      "弓把"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S05": {
+    "meshes": 34,
+    "groups": [
+      "波齿足与杯壁",
+      "错位贴滴"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": []
+  },
+  "S06": {
+    "meshes": 29,
+    "groups": [
+      "圈足",
+      "锤银盘胎",
+      "沿口分区"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S07": {
+    "meshes": 52,
+    "groups": [
+      "圈足",
+      "锤银盘胎",
+      "沿口分区"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S08": {
+    "meshes": 8,
+    "groups": [
+      "药罐",
+      "波卷",
+      "亚麻封盖"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "flax.png",
+      "hammerN.png",
+      "silver.png",
+      "umber.png",
+      "weftN.png",
+      "woodN.png"
+    ]
+  },
+  "S09": {
+    "meshes": 5,
+    "groups": [
+      "玻璃胎",
+      "液面与亚麻塞"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "flax.png",
+      "weftN.png"
+    ]
+  },
+  "S10": {
+    "meshes": 43,
+    "groups": [
+      "匣底与木帮",
+      "茜红绒托",
+      "拱盖",
+      "双卷锁扣"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "bronze.png",
+      "ebony.png",
+      "hammerN.png",
+      "iron.png",
+      "maple.png",
+      "umber.png",
+      "velvet.png",
+      "walnut.png",
+      "weftN.png",
+      "wine.png",
+      "woodN.png"
+    ]
+  },
+  "S11": {
+    "meshes": 17,
+    "groups": [
+      "圈足",
+      "锤银盘胎",
+      "沿口分区"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S12": {
+    "meshes": 20,
+    "groups": [
+      "圈足",
+      "锤银盘胎",
+      "沿口分区"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "chased.png",
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S13": {
+    "meshes": 14,
+    "groups": [
+      "外撇足与高柄",
+      "杯斗"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": []
+  },
+  "S14": {
+    "meshes": 43,
+    "groups": [
+      "三足",
+      "筒身",
+      "尖盖",
+      "出水旋塞"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "silver.png"
+    ]
+  },
+  "S15": {
+    "meshes": 33,
+    "groups": [
+      "小足节柄",
+      "多棱盅身",
+      "拱盖"
+    ],
+    "missingUV": [],
+    "broken": [],
+    "absolute": [],
+    "maps": [
+      "hammerN.png",
+      "piping.png",
+      "silver.png",
+      "weftN.png"
+    ]
+  }
+}

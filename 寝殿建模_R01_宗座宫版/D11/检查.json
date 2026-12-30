@@ -1,0 +1,29 @@
+{
+  "name": "巾端靛蓝亚麻巾",
+  "mm": [
+    334.0,
+    279.18,
+    361.11
+  ],
+  "base": 0.0,
+  "triangles": 20296,
+  "materials": [
+    "T03",
+    "flax",
+    "piping"
+  ],
+  "images": {
+    "flax": 512,
+    "piping": 512,
+    "T03": 1024,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.98655,
+    1.05534,
+    0.99132
+  ]
+}

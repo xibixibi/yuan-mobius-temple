@@ -1,0 +1,36 @@
+{
+  "name": "弧形侍奉边柜",
+  "mm": [
+    1572.71,
+    640.41,
+    999.0
+  ],
+  "base": 0.0,
+  "triangles": 17964,
+  "materials": [
+    "bronze",
+    "iron",
+    "maple",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "iron": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00029,
+    1.00099,
+    1.0
+  ]
+}

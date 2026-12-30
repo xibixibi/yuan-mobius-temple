@@ -1,0 +1,32 @@
+{
+  "name": "丝绒束帘与系带",
+  "mm": [
+    448.01,
+    109.1,
+    2801.15
+  ],
+  "base": 0.0,
+  "triangles": 54228,
+  "materials": [
+    "bronze",
+    "silk",
+    "velvet",
+    "wine"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "silk": 512,
+    "velvet": 512,
+    "weftN": 512,
+    "wine": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.01825,
+    0.89023,
+    0.99829
+  ]
+}

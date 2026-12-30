@@ -1,0 +1,38 @@
+{
+  "name": "银瓶用百合花束",
+  "mm": [
+    319.09,
+    230.22,
+    478.82
+  ],
+  "base": 0.0,
+  "triangles": 73352,
+  "materials": [
+    "amber",
+    "bud",
+    "foliage",
+    "green",
+    "leaf",
+    "lily",
+    "piping"
+  ],
+  "images": {
+    "amber": 1024,
+    "bud": 512,
+    "foliage": 512,
+    "leaf": 512,
+    "lily": 512,
+    "piping": 512,
+    "skinN": 512,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.97237,
+    1.06972,
+    0.9734
+  ]
+}

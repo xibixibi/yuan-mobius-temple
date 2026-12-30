@@ -1,0 +1,31 @@
+{
+  "name": "炉边架脚书案",
+  "mm": [
+    1600.0,
+    800.0,
+    770.0
+  ],
+  "base": 0.0,
+  "triangles": 7384,
+  "materials": [
+    "maple",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

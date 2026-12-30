@@ -1,0 +1,35 @@
+{
+  "name": "系带羊皮卷",
+  "mm": [
+    322.0,
+    61.39,
+    52.0
+  ],
+  "base": -0.0,
+  "triangles": 20212,
+  "materials": [
+    "ebony",
+    "parchment",
+    "pear",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "ebony": 1024,
+    "parchment": 512,
+    "pear": 1024,
+    "skinN": 512,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.99167,
+    0.97401
+  ]
+}

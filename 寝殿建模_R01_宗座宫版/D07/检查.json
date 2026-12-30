@@ -1,0 +1,32 @@
+{
+  "name": "遮光帐布",
+  "mm": [
+    1169.53,
+    230.66,
+    2616.42
+  ],
+  "base": 0.0,
+  "triangles": 55424,
+  "materials": [
+    "bronze",
+    "silk",
+    "velvet",
+    "wine"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "silk": 512,
+    "velvet": 512,
+    "weftN": 512,
+    "wine": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.01533,
+    0.99092,
+    0.99795
+  ]
+}

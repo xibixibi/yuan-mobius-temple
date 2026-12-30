@@ -1,0 +1,41 @@
+{
+  "name": "拱盖首饰匣",
+  "mm": [
+    343.0,
+    247.0,
+    162.0
+  ],
+  "base": 0.0,
+  "triangles": 23608,
+  "materials": [
+    "bronze",
+    "ebony",
+    "iron",
+    "maple",
+    "umber",
+    "velvet",
+    "walnut",
+    "wine"
+  ],
+  "images": {
+    "bronze": 512,
+    "ebony": 1024,
+    "hammerN": 512,
+    "iron": 512,
+    "maple": 1024,
+    "umber": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "wine": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.00407,
+    1.0
+  ]
+}

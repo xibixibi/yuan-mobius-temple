@@ -1,0 +1,27 @@
+{
+  "name": "寝床大枕",
+  "mm": [
+    894.0,
+    570.0,
+    334.0
+  ],
+  "base": 0.0,
+  "triangles": 7460,
+  "materials": [
+    "flax",
+    "piping"
+  ],
+  "images": {
+    "flax": 512,
+    "piping": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00481,
+    1.00007,
+    1.00602
+  ]
+}

@@ -24,7 +24,7 @@ public partial class LoopWalker : MonoBehaviour
                 string benchPath=Option("-benchStudio");
                 string shotsPath=Option("-studioProof");
                 string filmPath=Option("-studioFilm");
-                if(TryBedroomProof() || TryBedroomFilm() || TryBedroomAccess() || TryBedroomTransit() || TryBedroomFooting() || TryBedroomVisit() ||
+                if(TryPalaceProof() || TryBedroomProof() || TryBedroomFilm() || TryBedroomAccess() || TryBedroomTransit() || TryBedroomFooting() || TryBedroomVisit() ||
                    TryBedroomReview() || TryBedroomNative() || TryBedroomVisible() || TryBedroomCycle() || TryBedroomRetreat() || TryBedroomIsolate())return;
                 if(TryEnvironmentProof(a))return;
                 if(Option("-driveStudio") is string drivePath) StartDrive(drivePath);
@@ -58,11 +58,11 @@ public partial class LoopWalker : MonoBehaviour
                     // Opt-in opening pose only. Go, Jump, the loop and the default spawn are untouched.
                     if(start==0 && Option("-bedroomEntry")=="1" && Option("-gallery")!="1")
                     {
-                        safe=V(0,15.11f,13);safeYaw=0;
+                        safe=V(0,PalaceAssembly.Active?15.31f:15.11f,13);safeYaw=0;
                         Place(safe,safeYaw);Size();
-                        view.fieldOfView=66;
+                        view.fieldOfView=PalaceAssembly.Active?71:66;
                         cam.localPosition=Vector3.up*(cc.height-.12f);
-                        pitch=-6.44f;
+                        pitch=PalaceAssembly.Active?-4.5f:-6.44f;
                         cam.localRotation=Quaternion.Euler(pitch,0,0);
                         grabBedroomMouse=!Application.isBatchMode;sampleEntry=Option("-bedroomGuide")=="1";
                     }

@@ -1,0 +1,27 @@
+{
+  "name": "分格餐盘",
+  "mm": [
+    265.06,
+    265.06,
+    29.01
+  ],
+  "base": 0.0,
+  "triangles": 8504,
+  "materials": [
+    "chased",
+    "silver"
+  ],
+  "images": {
+    "chased": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.00034
+  ]
+}

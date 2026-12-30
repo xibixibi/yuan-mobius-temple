@@ -1,0 +1,27 @@
+{
+  "name": "圈足果盘",
+  "mm": [
+    381.1,
+    381.1,
+    76.0
+  ],
+  "base": 0.0,
+  "triangles": 8088,
+  "materials": [
+    "chased",
+    "silver"
+  ],
+  "images": {
+    "chased": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

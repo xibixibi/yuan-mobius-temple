@@ -1,0 +1,35 @@
+{
+  "name": "石蓝弧形箱座长凳",
+  "mm": [
+    3386.91,
+    1042.27,
+    1086.0
+  ],
+  "base": 0.0,
+  "triangles": 22592,
+  "materials": [
+    "blue",
+    "bronze",
+    "indigo",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "blue": 512,
+    "bronze": 512,
+    "hammerN": 512,
+    "indigo": 512,
+    "umber": 1024,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00029,
+    1.00089,
+    1.0
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "起居高背扶手椅",
+  "mm": [
+    734.0,
+    670.3,
+    1230.0
+  ],
+  "base": 0.0,
+  "triangles": 25280,
+  "materials": [
+    "amber",
+    "blue",
+    "indigo",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "amber": 1024,
+    "blue": 512,
+    "indigo": 512,
+    "umber": 1024,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.00045,
+    1.00041
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "白百合 · 盛放单枝",
+  "mm": [
+    194.09,
+    149.14,
+    435.46
+  ],
+  "base": 0.0,
+  "triangles": 19996,
+  "materials": [
+    "amber",
+    "foliage",
+    "green",
+    "leaf",
+    "lily",
+    "piping"
+  ],
+  "images": {
+    "amber": 1024,
+    "foliage": 512,
+    "leaf": 512,
+    "lily": 512,
+    "piping": 512,
+    "skinN": 512,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.02864,
+    0.95524,
+    0.9708
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "三足龛前火盏",
+  "mm": [
+    141.0,
+    141.0,
+    124.0
+  ],
+  "base": 0.0,
+  "triangles": 5148,
+  "materials": [
+    "bronze",
+    "flax",
+    "wax"
+  ],
+  "images": {
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "skinN": 512,
+    "wax": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.00267
+  ]
+}

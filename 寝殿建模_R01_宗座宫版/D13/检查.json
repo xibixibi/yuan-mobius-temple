@@ -1,0 +1,27 @@
+{
+  "name": "寝床软垫",
+  "mm": [
+    1890.0,
+    2460.0,
+    240.0
+  ],
+  "base": 0.0,
+  "triangles": 15464,
+  "materials": [
+    "flax",
+    "piping"
+  ],
+  "images": {
+    "flax": 512,
+    "piping": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

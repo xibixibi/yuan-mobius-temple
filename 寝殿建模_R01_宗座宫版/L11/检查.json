@@ -1,0 +1,25 @@
+{
+  "name": "炉前挡火栅",
+  "mm": [
+    1412.0,
+    208.0,
+    483.0
+  ],
+  "base": 0.0,
+  "triangles": 14348,
+  "materials": [
+    "iron"
+  ],
+  "images": {
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "压腰香液瓶",
+  "mm": [
+    73.32,
+    73.32,
+    188.0
+  ],
+  "base": 0.0,
+  "triangles": 7248,
+  "materials": [
+    "flax",
+    "glass",
+    "water"
+  ],
+  "images": {
+    "flax": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.01833,
+    1.01833,
+    1.0
+  ]
+}

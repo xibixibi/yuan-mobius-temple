@@ -1,0 +1,29 @@
+{
+  "name": "白百合 · 待放花苞",
+  "mm": [
+    118.61,
+    97.14,
+    377.37
+  ],
+  "base": 0.0,
+  "triangles": 8968,
+  "materials": [
+    "bud",
+    "foliage",
+    "leaf"
+  ],
+  "images": {
+    "bud": 512,
+    "foliage": 512,
+    "leaf": 512,
+    "skinN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0942,
+    1.04832,
+    1.00006
+  ]
+}

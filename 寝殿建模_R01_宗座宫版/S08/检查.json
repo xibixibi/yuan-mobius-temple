@@ -1,0 +1,33 @@
+{
+  "name": "束腰香膏罐",
+  "mm": [
+    84.0,
+    88.98,
+    124.0
+  ],
+  "base": 0.0,
+  "triangles": 9688,
+  "materials": [
+    "chased",
+    "flax",
+    "silver",
+    "umber"
+  ],
+  "images": {
+    "chased": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "silver": 512,
+    "umber": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.00149,
+    1.0
+  ]
+}

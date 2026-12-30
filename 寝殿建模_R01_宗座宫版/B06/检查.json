@@ -1,0 +1,32 @@
+{
+  "name": "红皮苹果",
+  "mm": [
+    84.39,
+    84.95,
+    104.68
+  ],
+  "base": 0.0,
+  "triangles": 3600,
+  "materials": [
+    "apple",
+    "foliage",
+    "leaf",
+    "umber"
+  ],
+  "images": {
+    "apple": 512,
+    "foliage": 512,
+    "leaf": 512,
+    "skinN": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.98665,
+    1.02214,
+    1.09896
+  ]
+}

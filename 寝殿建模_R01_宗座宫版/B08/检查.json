@@ -1,0 +1,33 @@
+{
+  "name": "紫葡萄串",
+  "mm": [
+    179.14,
+    101.96,
+    69.21
+  ],
+  "base": 0.0,
+  "triangles": 19868,
+  "materials": [
+    "foliage",
+    "grape",
+    "grape2",
+    "grape3",
+    "leaf"
+  ],
+  "images": {
+    "foliage": 512,
+    "grape": 512,
+    "grape2": 512,
+    "grape3": 512,
+    "leaf": 512,
+    "skinN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.01174,
+    1.0431,
+    0.99967
+  ]
+}

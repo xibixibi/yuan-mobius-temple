@@ -1,0 +1,33 @@
+{
+  "name": "厚板大部头",
+  "mm": [
+    104.9,
+    254.68,
+    330.0
+  ],
+  "base": -0.0,
+  "triangles": 8816,
+  "materials": [
+    "bronze",
+    "leather",
+    "parchment",
+    "umber"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "leather": 512,
+    "parchment": 512,
+    "skinN": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.97527,
+    0.97975,
+    1.0
+  ]
+}

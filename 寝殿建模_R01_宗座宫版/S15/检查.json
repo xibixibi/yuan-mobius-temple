@@ -1,0 +1,29 @@
+{
+  "name": "珠边带盖盅",
+  "mm": [
+    84.66,
+    84.66,
+    239.79
+  ],
+  "base": 0.0,
+  "triangles": 11136,
+  "materials": [
+    "glass",
+    "piping",
+    "silver"
+  ],
+  "images": {
+    "hammerN": 512,
+    "piping": 512,
+    "silver": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00786,
+    1.00786,
+    0.99913
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "月桂圆章盥洗柜",
+  "mm": [
+    3510.33,
+    1123.56,
+    964.0
+  ],
+  "base": 0.0,
+  "triangles": 53924,
+  "materials": [
+    "bronze",
+    "iron",
+    "maple",
+    "pear",
+    "stone",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "iron": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "skinN": 512,
+    "stone": 512,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00029,
+    1.00033,
+    1.0
+  ]
+}

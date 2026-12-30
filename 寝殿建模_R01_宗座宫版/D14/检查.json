@@ -1,0 +1,37 @@
+{
+  "name": "仪轨牌与支座",
+  "mm": [
+    956.0,
+    476.0,
+    2115.0
+  ],
+  "base": 0.0,
+  "triangles": 16668,
+  "materials": [
+    "bronze",
+    "maple",
+    "pear",
+    "piping",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "piping": 512,
+    "umber": 1024,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.00001
+  ]
+}

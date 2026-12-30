@@ -1,0 +1,43 @@
+{
+  "name": "茜绒四柱寝床",
+  "mm": [
+    2318.0,
+    2956.0,
+    3250.0
+  ],
+  "base": 0.0,
+  "triangles": 324342,
+  "materials": [
+    "T01",
+    "bronze",
+    "flax",
+    "piping",
+    "silk",
+    "umber",
+    "velvet",
+    "walnut",
+    "wine"
+  ],
+  "images": {
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "piping": 512,
+    "silk": 512,
+    "T01": 1024,
+    "umber": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "wine": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.9868,
+    1.0
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "白焰浅雕壁炉",
+  "mm": [
+    2680.0,
+    1580.0,
+    4900.0
+  ],
+  "base": 0.0,
+  "triangles": 29540,
+  "materials": [
+    "clay",
+    "leather",
+    "stone",
+    "umber"
+  ],
+  "images": {
+    "clay": 512,
+    "leather": 512,
+    "skinN": 512,
+    "stone": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

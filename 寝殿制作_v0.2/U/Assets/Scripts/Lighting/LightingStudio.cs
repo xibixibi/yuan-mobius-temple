@@ -53,7 +53,16 @@ public sealed class LightingStudio : IDisposable
         radiance=Resources.Load<Texture3D>("VaultRadiance");
         grain=Resources.Load<Texture2D>("LimeWash");
         traffic=Resources.Load<Texture3D>("FootTraffic");
-        bedroom=Resources.Load<Texture3D>("BedroomBounce");
+        bedroom=Resources.Load<Texture3D>(PalaceAssembly.Active?"PalaceBounce":"BedroomBounce");
+        if(PalaceAssembly.Active)
+        {
+            var palaceVault=Resources.Load<Texture3D>("PalaceVault");
+            if(!palaceVault)throw new InvalidOperationException("R01 缺少宗座宫辐照体，请运行 YuanBaker.BakePalace");
+            Shader.SetGlobalTexture("_YPalaceVault",palaceVault);
+            var returned=Resources.Load<Texture3D>("PalaceReturn");
+            if(!returned)throw new InvalidOperationException("R01 缺少二次反射，请运行 YuanBaker.BakePalace");
+            Shader.SetGlobalTexture("_YPalaceReturn",returned);
+        }
         if(!HasTransfer)throw new InvalidOperationException("缺少离线辐照体或表面纹理。请重建灯光资源。");
         Shader.SetGlobalTexture("_YVault",radiance);
         Shader.SetGlobalTexture("_YTraffic",traffic);

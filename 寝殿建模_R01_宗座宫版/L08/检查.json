@@ -1,0 +1,25 @@
+{
+  "name": "回折炭钳",
+  "mm": [
+    90.94,
+    27.0,
+    658.0
+  ],
+  "base": 0.0,
+  "triangles": 3736,
+  "materials": [
+    "iron"
+  ],
+  "images": {
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.15192,
+    1.42527,
+    1.00147
+  ]
+}

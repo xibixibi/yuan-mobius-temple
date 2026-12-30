@@ -1,0 +1,41 @@
+{
+  "name": "壁挂礼服",
+  "mm": [
+    1162.0,
+    213.0,
+    1455.68
+  ],
+  "base": 0.0,
+  "triangles": 67944,
+  "materials": [
+    "T01",
+    "blue",
+    "bronze",
+    "flax",
+    "piping",
+    "silk",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "blue": 512,
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "piping": 512,
+    "silk": 512,
+    "T01": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99259,
+    1.00624,
+    1.00063
+  ]
+}

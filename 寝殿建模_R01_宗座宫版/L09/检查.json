@@ -1,0 +1,27 @@
+{
+  "name": "炉灰铲",
+  "mm": [
+    173.0,
+    57.44,
+    701.38
+  ],
+  "base": 0.0,
+  "triangles": 2060,
+  "materials": [
+    "bronze",
+    "iron"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00679,
+    1.2487,
+    1.00114
+  ]
+}

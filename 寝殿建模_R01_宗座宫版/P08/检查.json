@@ -1,0 +1,30 @@
+{
+  "name": "胡桃木笔床",
+  "mm": [
+    142.0,
+    37.0,
+    19.05
+  ],
+  "base": 0.0,
+  "triangles": 1704,
+  "materials": [
+    "maple",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "maple": 1024,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.00263
+  ]
+}

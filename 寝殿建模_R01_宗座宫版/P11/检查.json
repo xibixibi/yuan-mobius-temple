@@ -1,0 +1,27 @@
+{
+  "name": "铸铜环耳小铃",
+  "mm": [
+    96.0,
+    96.0,
+    79.7
+  ],
+  "base": 0.0,
+  "triangles": 4376,
+  "materials": [
+    "bronze",
+    "iron"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "iron": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99775,
+    0.99775,
+    0.99635
+  ]
+}

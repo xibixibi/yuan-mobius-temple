@@ -1,0 +1,33 @@
+{
+  "name": "旧铜天球仪",
+  "mm": [
+    223.0,
+    166.6,
+    269.0
+  ],
+  "base": 0.0,
+  "triangles": 9752,
+  "materials": [
+    "blue",
+    "bronze",
+    "maple",
+    "walnut"
+  ],
+  "images": {
+    "blue": 512,
+    "bronze": 512,
+    "hammerN": 512,
+    "maple": 1024,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    0.91952,
+    1.03065
+  ]
+}

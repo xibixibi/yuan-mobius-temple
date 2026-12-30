@@ -1,0 +1,28 @@
+{
+  "name": "短芯蜂蜡烛",
+  "mm": [
+    24.87,
+    25.45,
+    180.34
+  ],
+  "base": 0.0,
+  "triangles": 3724,
+  "materials": [
+    "ebony",
+    "wax"
+  ],
+  "images": {
+    "ebony": 1024,
+    "skinN": 512,
+    "wax": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.97525,
+    1.0045,
+    1.00408
+  ]
+}

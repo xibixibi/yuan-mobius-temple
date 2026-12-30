@@ -1,0 +1,45 @@
+{
+  "name": "城景镶嵌床尾坐箱",
+  "mm": [
+    1120.0,
+    530.0,
+    496.0
+  ],
+  "base": 0.0,
+  "triangles": 38470,
+  "materials": [
+    "amber",
+    "bronze",
+    "camel",
+    "ebony",
+    "lime",
+    "maple",
+    "pear",
+    "piping",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "amber": 1024,
+    "bronze": 512,
+    "camel": 512,
+    "ebony": 1024,
+    "hammerN": 512,
+    "lime": 1024,
+    "maple": 1024,
+    "pear": 1024,
+    "piping": 512,
+    "umber": 1024,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

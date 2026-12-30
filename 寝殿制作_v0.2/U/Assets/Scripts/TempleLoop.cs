@@ -30,6 +30,7 @@ public partial class TempleLoop : MonoBehaviour
         if (L != null) return;
         L = LevelD.Load(data);
         environment=temple.GetComponent<EnvironmentLayers>();
+        PalaceAssembly.Install(this);
         foreach (Transform room in temple)
         {
             foreach (Transform g in room)

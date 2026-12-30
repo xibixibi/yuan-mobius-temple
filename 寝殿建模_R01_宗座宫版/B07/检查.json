@@ -1,0 +1,32 @@
+{
+  "name": "长颈秋梨",
+  "mm": [
+    82.87,
+    83.4,
+    127.27
+  ],
+  "base": 0.0,
+  "triangles": 3744,
+  "materials": [
+    "foliage",
+    "leaf",
+    "quince",
+    "umber"
+  ],
+  "images": {
+    "foliage": 512,
+    "leaf": 512,
+    "quince": 512,
+    "skinN": 512,
+    "umber": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99463,
+    1.02655,
+    1.00755
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "软皮习字簿",
+  "mm": [
+    147.84,
+    198.0,
+    19.83
+  ],
+  "base": 0.0,
+  "triangles": 4960,
+  "materials": [
+    "flax",
+    "leather",
+    "parchment",
+    "umber"
+  ],
+  "images": {
+    "flax": 512,
+    "leather": 512,
+    "parchment": 512,
+    "skinN": 512,
+    "umber": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.97933,
+    1.0,
+    1.02221
+  ]
+}

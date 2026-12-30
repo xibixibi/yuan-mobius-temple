@@ -32,7 +32,7 @@ public static class YuanBaker
     {
         const float GlassY=24.790f, Radius=1.04f, FloorY=13f, AxisZ=-8.5f;
         // RoomLights 的四个环境灯芯，手灯不参与烘焙。Range 与实时光一致。
-        static readonly (Vector3 point,float range,float power)[] flames={
+        public static readonly (Vector3 point,float range,float power)[] flames={
             (new Vector3( 3.05f,15.42f, -5.90f),4.60f,2.65f),
             (new Vector3(-3.05f,15.42f, -5.90f),3.65f,1.40f),
             (new Vector3( 6.48f,14.52f,-11.12f),4.00f,1.85f),
@@ -63,7 +63,7 @@ public static class YuanBaker
             stop[k+offset[axis+1]]|=(byte)(1<<axis);
         }
 
-        public static Sample Read(Vector3 p,int k,byte[] stop,bool occupied)
+        public static Sample Read(Vector3 p,int k,byte[] stop,bool occupied,(Vector3 point,float range,float power)[] lights)
         {
             Edge(stop,k,0,p,Vector3.right);
             Edge(stop,k,2,p,Vector3.up);
@@ -93,7 +93,7 @@ public static class YuanBaker
             bool near=occupied || stop[k]!=0;
             float sky=diffuse*(near ? 1f : .65f)+((stop[k]&4)!=0 ? .32f*beam : 0);
             float fire=0;
-            foreach(var light in flames)
+            foreach(var light in lights)
             {
                 var to=light.point-p;
                 float d2=to.sqrMagnitude;
@@ -114,7 +114,18 @@ public static class YuanBaker
         if(!AssetDatabase.LoadAssetAtPath<Texture3D>(BedroomLightBake.PathName)||!AssetDatabase.LoadAssetAtPath<Texture3D>(Map)||!AssetDatabase.LoadAssetAtPath<Texture3D>(Wear)||AssetDatabase.LoadAssetAtPath<Texture3D>(Wear).graphicsFormat!=UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm||Array.IndexOf(Environment.GetCommandLineArgs(),"-bakeVault")>=0) Bake();
     }
     [MenuItem("圆环境/重算房间辐照体缓存（请先保存场景）")]
-    public static void Bake()
+    public static void Bake()=>BakeInternal(false);
+
+    [MenuItem("圆环境/R01 / 重烘宗座宫天光与反弹光")]
+    public static void BakePalace()
+    {
+        if(!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
+        var setup=EditorSceneManager.GetSceneManagerSetup();
+        try { BakeInternal(true); }
+        finally { if(!Application.isBatchMode && setup.Length>0 && setup.All(x=>!string.IsNullOrEmpty(x.path)))EditorSceneManager.RestoreSceneManagerSetup(setup); }
+    }
+
+    static void BakeInternal(bool palace)
     {
         Directory.CreateDirectory(Root);
         var clock=System.Diagnostics.Stopwatch.StartNew();
@@ -148,7 +159,10 @@ public static class YuanBaker
             }
         }
         EnvAssembler.Mount(temple,true);
-        File.WriteAllText("glass-bounds.txt",trace.ToString());
+        Vector3[] accents=null;
+        if(palace)accents=PalaceAssembly.MountLightGeometry(temple.transform.Cast<Transform>().Single(r=>r.name.StartsWith("R01_")));
+        else File.WriteAllText("glass-bounds.txt",trace.ToString());
+        var lights=palace?RoomLights.PalaceBakeLights():Bedroom.flames;
         Physics.SyncTransforms();
         var cells=new Sample[Count];
         var active=new List<int>(480000);
@@ -162,14 +176,18 @@ public static class YuanBaker
         bool old=Physics.queriesHitBackfaces;
         Physics.queriesHitBackfaces=true;
         try {
-            Bedroom.BakeLocal();
+            if(palace){
+                foreach(var lamp in lights) Debug.Log($"PALACE_LIGHT {lamp.point:F3} range={lamp.range} power={lamp.power}");
+                BedroomLightBake.Bake(lights,Root+"PalaceBounce.asset",accents);
+            }
+            else Bedroom.BakeLocal();
             for(int z=1;z<D-1;z++)
             for(int y=1;y<H-1;y++)
             for(int x=1;x<W-1;x++)
             {
                 var p=origin+new Vector3(x+.5f,y+.5f,z+.5f)*.5f;
                 int rid=level.Where(p);
-                if(rid<0)continue;
+                if(rid<0 || (palace && rid!=0))continue;
                 int ix=Index(x,y,z);
                 active.Add(ix);
                 membership[ix]=(byte)(rid+1);
@@ -177,7 +195,7 @@ public static class YuanBaker
                 bool occupied=Physics.CheckBox(p,small);
                 if(rid==0)
                 {
-                    var s=Bedroom.Read(p,ix,bedroomStops,occupied);
+                    var s=Bedroom.Read(p,ix,bedroomStops,occupied,lights);
                     cells[ix]=s;
                     if(p.y==13.25f && Sq(p.x)+Sq(p.z+8.5f)<1)grillePeak=Mathf.Max(grillePeak,s.shaft);
                     continue;
@@ -289,6 +307,22 @@ public static class YuanBaker
         }
         // Extend the outermost texel only into unused space at a room boundary.
         foreach(int k in ids)foreach(int d in offset)if(membership[k+d]==0)pixels[k+d]=pixels[k];
+        if(palace){
+            // Aligned with the fine grid: lower corner (-8,12.5,-16.5), 16 x 13 x 16 metres.
+            if(grillePeak<=0||ids.Length<4000)throw new InvalidDataException("R01 light volume empty or skylight blocked");
+            const int nx=32,ny=26,nz=32;
+            var cropped=new Color32[nx*ny*nz];
+            for(int z=0;z<nz;z++)for(int y=0;y<ny;y++)
+                Array.Copy(pixels,Index(20,49+y,235+z),cropped,nx*(y+ny*z),nx);
+            var volume=new Texture3D(nx,ny,nz,UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,UnityEngine.Experimental.Rendering.TextureCreationFlags.None)
+                {wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear,name="PalaceVault"};
+            volume.SetPixels32(cropped);
+            volume.Apply(false,true);
+            Save(volume,Root+"PalaceVault.asset");
+            Debug.Log($"PALACE_BAKED cells={ids.Length} peak={grillePeak:F3} seconds={clock.Elapsed.TotalSeconds:F2}");
+            UnityEngine.Object.DestroyImmediate(temple);
+            return;
+        }
         var map=new Texture3D(W,H,D,UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,UnityEngine.Experimental.Rendering.TextureCreationFlags.None){wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear,name="VaultRadiance"};
         map.SetPixels32(pixels);map.Apply(false,true);
         Save(map,Map);

@@ -1,0 +1,29 @@
+{
+  "name": "直裁短帷檐",
+  "mm": [
+    2022.15,
+    51.76,
+    204.78
+  ],
+  "base": 0.0,
+  "triangles": 16442,
+  "materials": [
+    "silk",
+    "velvet",
+    "wine"
+  ],
+  "images": {
+    "silk": 512,
+    "velvet": 512,
+    "weftN": 512,
+    "wine": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.9983,
+    1.17153,
+    0.99835
+  ]
+}

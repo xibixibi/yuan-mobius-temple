@@ -1,0 +1,27 @@
+{
+  "name": "酒水执壶",
+  "mm": [
+    227.07,
+    184.33,
+    246.66
+  ],
+  "base": 0.0,
+  "triangles": 17592,
+  "materials": [
+    "chased",
+    "silver"
+  ],
+  "images": {
+    "chased": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99827,
+    1.00179,
+    1.00268
+  ]
+}

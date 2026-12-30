@@ -111,7 +111,7 @@ public sealed class HolyAir
             float value=TestingMuted ? 0:b.gain;
             if(value==b.applied)continue;
             b.applied=value;
-            props.SetFloat(Gain,value);
+            props.SetFloat(Gain,i==0 && PalaceAssembly.Active ? value*2.96f : value);
             var shift=i==8&&mirrored ? Vector3.left*(2*b.air.bounds.center.x) : Vector3.zero;
             b.veil.transform.position=shift;
             b.veil.transform.localScale=i==5&&mirrored ? new Vector3(-1,1,1):Vector3.one;
@@ -121,7 +121,7 @@ public sealed class HolyAir
             {
                 b.pollen.transform.position=shift;
                 b.pollen.transform.localScale=b.veil.transform.localScale;
-                if (i == 0) props.SetFloat(Gain, value * .52f);
+                if (i == 0) props.SetFloat(Gain, value * (PalaceAssembly.Active ? 1.24f : .52f));
                 b.pollen.SetPropertyBlock(props);
                 b.pollen.enabled=quality>0&&value>0;
             }
@@ -158,7 +158,7 @@ public sealed class HolyAir
         readonly List<int> faces = new List<int>(), quads = new List<int>();
         readonly System.Random random = new System.Random(2147);
         const int Skylight = 5;
-        const float SkySpread = 2.25f; // 自玻璃至铜栅增加的半径，以窗半径为单位
+        static float SkySpread => PalaceAssembly.Active ? 1.04f : 2.25f; // 光束到达地面时增加的窗半径数
 
         // 坐标系的前两列为窗平面半轴，第三列为斜射方向。逆矩阵只在建网时计算。
         // kind: 0 窗，1 玫瑰，2 暗渠光井，3 炊烟，4 水汽，5 寝殿天窗。

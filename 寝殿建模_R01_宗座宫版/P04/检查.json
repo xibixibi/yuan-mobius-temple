@@ -1,0 +1,28 @@
+{
+  "name": "旧铜梨腹墨盂",
+  "mm": [
+    88.0,
+    88.0,
+    88.0
+  ],
+  "base": 0.0,
+  "triangles": 5120,
+  "materials": [
+    "bronze",
+    "ink",
+    "silver"
+  ],
+  "images": {
+    "bronze": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

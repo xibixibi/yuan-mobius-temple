@@ -1,0 +1,37 @@
+{
+  "name": "城景八角茶几",
+  "mm": [
+    980.0,
+    980.0,
+    562.0
+  ],
+  "base": 0.0,
+  "triangles": 133080,
+  "materials": [
+    "amber",
+    "ebony",
+    "lime",
+    "maple",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "amber": 1024,
+    "ebony": 1024,
+    "lime": 1024,
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "桌上小花插",
+  "mm": [
+    184.12,
+    129.32,
+    281.98
+  ],
+  "base": 0.0,
+  "triangles": 47780,
+  "materials": [
+    "amber",
+    "bud",
+    "foliage",
+    "green",
+    "leaf",
+    "lily",
+    "piping",
+    "silver"
+  ],
+  "images": {
+    "amber": 1024,
+    "bud": 512,
+    "foliage": 512,
+    "hammerN": 512,
+    "leaf": 512,
+    "lily": 512,
+    "piping": 512,
+    "silver": 512,
+    "skinN": 512,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.93078,
+    0.99607,
+    0.97212
+  ]
+}

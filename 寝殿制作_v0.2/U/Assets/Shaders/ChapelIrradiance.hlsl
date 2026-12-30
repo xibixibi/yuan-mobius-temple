@@ -3,6 +3,9 @@
 // Linear irradiance and interpolating mask channels from the fixed geometry.
 TEXTURE3D(_YTraffic); SAMPLER(sampler_YTraffic);
 TEXTURE3D(_YBedroomBounce);
+TEXTURE3D(_YPalaceVault);
+TEXTURE3D(_YPalaceReturn);
+float _YPalace;
 TEXTURE3D(_YVault); SAMPLER(sampler_YVault);
 TEXTURE2D(_YGrainTex); SAMPLER(sampler_YGrainTex);
 float _YQuality, _YuanBack, _YNight, _YGrime;
@@ -40,7 +43,7 @@ float4 YFittings(float3 p)
     float3 uvw=(p+float3(18,12,134))/float3(36,44,136);
     return SAMPLE_TEXTURE3D_LOD(_YTraffic,sampler_YTraffic,uvw,0);
 }
-float3 YLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
+float3 YOriginalLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
 {
     float3 giant=saturate(float3((w.y+4.5)/5,(w.y-6.8)/1.8,(w.y-12)/6));
     float underground=1-giant.x;
@@ -326,6 +329,79 @@ float3 YLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
     float3 luma=dot(L,float3(.2126,.7152,.0722)).xxx;
     return lerp(L,luma,ash*.038);
 }
+// Paired with YuanBaker.BakePalace. Keep all sampling in the front-side room frame.
+float3 YPalaceLightAt(float3 w,float3 n)
+{
+    float3 radial=w-float3(0,13,-8.5);
+    float r=length(radial.xz);
+    float3 toSky=float3(-radial.x,11.79-radial.y,-radial.z);
+    float3 toward=toSky*rsqrt(max(.0001,dot(toSky,toSky)));
+    float3 scale=rcp(float3(16,13,16));
+    float3 room=radial+float3(8,.5,8);
+    float masonry=smoothstep(6.87,7.35,r)*smoothstep(1.3,1.9,radial.y);
+    // Keep all three wall samples on the room side of the cornice.
+    // A tangent offset smooths voxel stair-steps around the curved plaster.
+    float3 inside=float3(-radial.x,0,-radial.z)/max(.1,r);
+    float3 bias=lerp(n*.112,inside*.46+n*.035,masonry);
+    float3 uv=(room+bias)*scale;
+    float4 cell=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv,0);
+    float4 farField=SAMPLE_TEXTURE3D_LOD(_YPalaceVault,sampler_LinearClamp,(room+.186*n)*scale,0);
+    float4 reflected=SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv,0);
+    [branch] if(masonry>.02){
+        float3 offset=float3(-inside.z,0,inside.x)*(.178/16.0);
+        float4 v=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv+offset,0)
+                +SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv-offset,0);
+        float4 b=SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv+offset,0)
+                +SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv-offset,0);
+        cell=lerp(cell,.5*v,.64*masonry);
+        reflected=lerp(reflected,.5*b,.64*masonry);
+    }
+    float openSky=saturate(cell.b*1.2);
+    float exposed=saturate((cell.a-.3)*1.62);
+    float occlusion=lerp(.27,1,exposed);
+    float3 cool=lerp(float3(.089,.102,.161),float3(.036,.05,.095),_YNight);
+    float3 shade=cool*occlusion*(.64+.36*farField.a)*(.8+.20*n.y);
+    float3 ivory=lerp(float3(1.08,.887,.66),float3(.31,.465,.91),_YNight);
+    ivory=lerp(ivory,float3(.53,.68,1.05),_YuanBack*.80);
+    float aperture=saturate(dot(n,toward));
+    float grazing=aperture*sqrt(aperture);
+    float dayGain=lerp(1.15,.37,_YNight);
+    float falloff=1-smoothstep(1.42,6.9,r);
+    float fromSky=(.82*Ysq(cell.g)+.39*Ysq(farField.g))*(.26+.74*aperture);
+    float wash=(.104+.395*falloff)*grazing*openSky;
+    float3 skyLight=ivory*dayGain*(fromSky+wash)*occlusion;
+    float3 pool=_YAperture.rgb*farField.b*openSky*grazing*lerp(1.01,.52,_YNight);
+    float flame=Ysq(farField.r)*.72+Ysq(cell.r)*.86;
+    float3 fireLight=_YFire.rgb*flame*occlusion*lerp(.80,.94,_YNight)*(1-.31*masonry);
+
+    // Bounced energy, separate from aperture transmission and the four realtime lights.
+    float3 groundRay=-radial+float3(0,.03,0);
+    float face=saturate(dot(n,groundRay)*rsqrt(.001+dot(groundRay,groundRay)));
+    float upper=smoothstep(3.5,7.8,radial.y);
+    float ground=reflected.r*(.13+.87*face)*(.41+.69*upper)*rcp(.81+.013*dot(radial,radial));
+    float3 marble=lerp(float3(.93,.75,.59),float3(.31,.395,.71),_YNight);
+    marble=lerp(marble,float3(.47,.61,.81),.87*_YuanBack);
+    float3 bounce=marble*ground*lerp(1.09,.54,_YNight);
+    // The low front of a drape or wood panel can see the lit stone even
+    // when the tester blocks its direct view of the glass.
+    float low=(1-smoothstep(1.5,3.2,radial.y))*(1-abs(n.y));
+    bounce+=marble*reflected.r*face*low*lerp(.127,.21,_YNight);
+    bounce+=ivory*Ysq(reflected.g)*lerp(1.54,.69,_YNight);
+    bounce+=_YFire.rgb*(Ysq(reflected.b)*1.12+Ysq(reflected.a)*1.3);
+    float3 light=shade+skyLight+pool+fireLight+bounce*(.32+.68*occlusion);
+    return light*(1-.055*_YGrime)*lerp(1,.865,_YuanBack);
+}
+
+float3 YLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
+{
+    float3 result=0;
+    [branch] if(_YPalace>.5 && w.y>12.5 && w.z>-16.5 && length(w.xz-float2(0,-8.5))<7.92)
+        result=YPalaceLightAt(w,n);
+    else
+        result=YOriginalLightAt(w,n,baked,eye,fixture);
+    return result;
+}
+
 void YWeather(float3 p,float3 n,float mode,float moisture,inout float3 c,inout float gloss,inout float cavity)
 {
     if (_YGrime<.5 || mode>=18.5 || (mode>8.5&&mode<9.5))return;

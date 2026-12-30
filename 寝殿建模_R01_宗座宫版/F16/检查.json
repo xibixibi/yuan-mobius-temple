@@ -1,0 +1,30 @@
+{
+  "name": "神子高背书案椅",
+  "mm": [
+    472.73,
+    477.64,
+    1056.0
+  ],
+  "base": 0.0,
+  "triangles": 27148,
+  "materials": [
+    "silk",
+    "velvet",
+    "walnut"
+  ],
+  "images": {
+    "silk": 512,
+    "velvet": 512,
+    "walnut": 1024,
+    "weftN": 512,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.99943,
+    1.00239,
+    1.0
+  ]
+}

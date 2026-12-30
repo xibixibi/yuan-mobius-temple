@@ -1,0 +1,33 @@
+{
+  "name": "提梁悬壁灯",
+  "mm": [
+    167.0,
+    320.47,
+    423.0
+  ],
+  "base": 0.0,
+  "triangles": 8072,
+  "materials": [
+    "bronze",
+    "flax",
+    "iron",
+    "wax"
+  ],
+  "images": {
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "iron": 512,
+    "skinN": 512,
+    "wax": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00602,
+    0.99991,
+    1.00445
+  ]
+}

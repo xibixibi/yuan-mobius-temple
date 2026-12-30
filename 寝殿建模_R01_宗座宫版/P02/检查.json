@@ -1,0 +1,36 @@
+{
+  "name": "展开的彩饰经书",
+  "mm": [
+    477.0,
+    320.0,
+    56.01
+  ],
+  "base": 0.0,
+  "triangles": 38252,
+  "materials": [
+    "T05",
+    "gold",
+    "ink",
+    "leather",
+    "parchment",
+    "red"
+  ],
+  "images": {
+    "gold": 512,
+    "hammerN": 512,
+    "leather": 512,
+    "parchment": 512,
+    "red": 512,
+    "skinN": 512,
+    "T05": 1024,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    0.93361
+  ]
+}

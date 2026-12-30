@@ -7,7 +7,7 @@ using UnityEngine;
 // Extra probes for R01 only, sampled against the same solid meshes as YuanBaker.
 // The four channels hold linear transport weights, not finished colours. Room,
 // day, face and pollution may change without re-baking or recapturing a cubemap.
-internal static class BedroomLightBake
+internal static partial class BedroomLightBake
 {
     const int Width=112, Height=91, Stride=Width*Height, Count=Stride*Width;
     const float Cell=1f/7f;
@@ -32,7 +32,7 @@ internal static class BedroomLightBake
 
     // Jacobi steps end at the actual mesh boundaries, so two probes only a
     // palm apart on the inside and outside of the cabinet cannot share energy.
-    public static void Bake((Vector3 point,float range,float power)[] sources)
+    public static void Bake((Vector3 point,float range,float power)[] sources,string destination=PathName,Vector3[] accents=null)
     {
         var timer=System.Diagnostics.Stopwatch.StartNew();
         if(!Physics.queriesHitBackfaces||sources.Length!=4)
@@ -135,6 +135,7 @@ internal static class BedroomLightBake
             a0=a1;
             a1=(a0==a2)?buffer:a2;
         }
+        if(accents!=null)BakeReturn(a0,walls,accents);
         var pixels=new Color32[Count];
         for(int i=0;i<Count;i++){
             Vector4 sample=a0[i];
@@ -142,13 +143,13 @@ internal static class BedroomLightBake
         }
         var volume=new Texture3D(Width,Height,Width,UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,
             UnityEngine.Experimental.Rendering.TextureCreationFlags.None) {
-            name="BedroomBounce",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
+            name=Path.GetFileNameWithoutExtension(destination),filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp
         };
         volume.SetPixels32(pixels);
         volume.Apply(false,true);
-        var prior=AssetDatabase.LoadAssetAtPath<Texture3D>(PathName);
+        var prior=AssetDatabase.LoadAssetAtPath<Texture3D>(destination);
         if(prior){EditorUtility.CopySerialized(volume,prior);EditorUtility.SetDirty(prior);UnityEngine.Object.DestroyImmediate(volume);}
-        else AssetDatabase.CreateAsset(volume,PathName);
+        else AssetDatabase.CreateAsset(volume,destination);
         AssetDatabase.SaveAssets();
         Debug.Log($"R01_BOUNCE samples={populated} near={receivers} lit={lit} seconds={timer.Elapsed.TotalSeconds:F1}");
     }

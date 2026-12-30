@@ -1,0 +1,25 @@
+{
+  "name": "塔形储水罐",
+  "mm": [
+    168.96,
+    229.25,
+    444.5
+  ],
+  "base": 0.0,
+  "triangles": 13112,
+  "materials": [
+    "silver"
+  ],
+  "images": {
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.97321,
+    0.98963,
+    1.0
+  ]
+}

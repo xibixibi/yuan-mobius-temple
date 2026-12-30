@@ -1,0 +1,27 @@
+{
+  "name": "百合 · 配叶枝",
+  "mm": [
+    191.26,
+    163.28,
+    382.9
+  ],
+  "base": 0.0,
+  "triangles": 10436,
+  "materials": [
+    "foliage",
+    "leaf"
+  ],
+  "images": {
+    "foliage": 512,
+    "leaf": 512,
+    "skinN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.04238,
+    0.96223,
+    0.95164
+  ]
+}

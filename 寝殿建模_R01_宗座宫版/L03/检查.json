@@ -1,0 +1,31 @@
+{
+  "name": "双卷床头油盏",
+  "mm": [
+    202.29,
+    96.0,
+    142.98
+  ],
+  "base": 0.0,
+  "triangles": 4180,
+  "materials": [
+    "bronze",
+    "flax",
+    "wax"
+  ],
+  "images": {
+    "bronze": 512,
+    "flax": 512,
+    "hammerN": 512,
+    "skinN": 512,
+    "wax": 512,
+    "weftN": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0011,
+    0.99668,
+    0.98958
+  ]
+}

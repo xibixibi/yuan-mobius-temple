@@ -1,0 +1,22 @@
+{
+  "name": "无耳贴花杯",
+  "mm": [
+    79.69,
+    81.69,
+    105.0
+  ],
+  "base": 0.0,
+  "triangles": 7992,
+  "materials": [
+    "glass"
+  ],
+  "images": {},
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    0.96624,
+    0.99049,
+    1.0
+  ]
+}

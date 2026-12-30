@@ -1,0 +1,37 @@
+{
+  "name": "羽纹梳理案与壁镜",
+  "mm": [
+    1805.71,
+    1000.47,
+    1856.0
+  ],
+  "base": 0.0,
+  "triangles": 20768,
+  "materials": [
+    "bronze",
+    "gold",
+    "maple",
+    "mirror",
+    "pear",
+    "umber",
+    "walnut"
+  ],
+  "images": {
+    "bronze": 512,
+    "gold": 512,
+    "hammerN": 512,
+    "maple": 1024,
+    "pear": 1024,
+    "umber": 1024,
+    "walnut": 1024,
+    "woodN": 1024
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.00071,
+    1.00058,
+    1.0
+  ]
+}

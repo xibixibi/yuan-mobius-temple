@@ -1,0 +1,22 @@
+{
+  "name": "吹制高脚杯",
+  "mm": [
+    156.0,
+    156.0,
+    267.0
+  ],
+  "base": 0.0,
+  "triangles": 7944,
+  "materials": [
+    "glass"
+  ],
+  "images": {},
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

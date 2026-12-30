@@ -1,0 +1,27 @@
+{
+  "name": "宽沿洗漱银盆",
+  "mm": [
+    529.0,
+    529.0,
+    82.81
+  ],
+  "base": 0.0,
+  "triangles": 57568,
+  "materials": [
+    "chased",
+    "silver"
+  ],
+  "images": {
+    "chased": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

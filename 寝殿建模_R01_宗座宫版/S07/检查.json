@@ -1,0 +1,27 @@
+{
+  "name": "侍奉圆托盘",
+  "mm": [
+    440.0,
+    440.0,
+    36.45
+  ],
+  "base": 0.0,
+  "triangles": 12952,
+  "materials": [
+    "chased",
+    "silver"
+  ],
+  "images": {
+    "chased": 512,
+    "hammerN": 512,
+    "silver": 512
+  },
+  "missingUV": 0,
+  "invalid": 0,
+  "negative": [],
+  "fit": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}
