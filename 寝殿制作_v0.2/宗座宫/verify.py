@@ -48,5 +48,24 @@ def check():
                 assert num%3==0 and len(idx)==num and idx.min()>=0 and idx.max()<n,k
                 totals[k]+=num//3
             assert not f.read(1),k
+    if '--release' in sys.argv:
+        from seat import check
+        check(plan)
+        assert len([p for p in items if p.get('imprint')])==12
+        assert any(p['key']=='F01' and p.get('imprint') for p in items)
+        doors=[p for p in items if p['key']=='Service']
+        assert len(doors)==2 and all(p['fixedShell'] for p in doors)
+        assert len([p for p in plan['boxes'] if p['name']=='Service' and p['fixedShell']])==2
+        assert {'LampBase','LampFoot','Shelf'}<={p['name'] for p in plan['boxes']}
+        assert {'Flue','BayCarving','TextileCleats','PanelCleats','SconceCleat','Ledger','Cushion'}<=keys
+        assert all(not p['fixedShell'] for p in items if p['key'] in ['Stories','L12','Flue','BayCarving'])
+        assert 'R01_S_CoursedStone' in plan['retire']
+        for file in ('glassDay.jpg','glassNight.jpg','Contact.png','Supports.png','Field.png','CutStone.png','CutWalnut.png'):
+            with Image.open(out/file) as im:
+                if file.startswith('glass'):assert im.size==(1440,900)
+                im.verify()
+        for file in out.iterdir():
+            if file.is_file() and file.suffix!='.meta':
+                assert (out/(file.name+'.meta')).is_file(),file
     print('Palace OK | masters',len(masters),'| placements',len(items),'| meshes',len(keys),'| colliders',len(plan['boxes']),'| max triangles before culling',sum(totals[s['key']] for s in items))
 if __name__=='__main__':check()

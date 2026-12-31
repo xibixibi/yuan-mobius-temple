@@ -128,6 +128,24 @@ public partial class LoopWalker
         var photo=new Texture2D(w,h,TextureFormat.RGB24,false);
         target.Create();view.targetTexture=target;view.aspect=(float)w/h;T.SetRoom(0);
         var poses=new (string name,Vector3 eye,Vector3 aim,float fov)[]{
+            // Look out from the convex dressing mirror. The reflected direction, not
+            // the eye UV, selects a point on this wide field when the player moves.
+            ("glassDay",V(-6.858f,8.5f,14.554f),V(0,8.5f,14.554f),113),
+            ("glassNight",V(-6.858f,8.5f,14.554f),V(0,8.5f,14.554f),113),
+            ("comb",V(-4.91f,8.6f,14.44f),V(-6.7f,8.48f,14.26f),57),
+            ("work",V(-1.53f,11.74f,14.63f),V(-4.32f,13.97f,14.14f),65),
+            ("sill",V(1.54f,10.26f,14.62f),V(5.64f,13.52f,14.51f),62),
+            ("beyond",V(.08f,17.44f,14.52f),V(3.78f,21.73f,14.82f),72),
+            ("threshold",V(.04f,13.75f,14.56f),V(.96f,16.89f,14.9f),69),
+            ("flue",V(2.06f,7.64f,14.56f),V(6.37f,7.97f,15.77f),62),
+            ("backflue",V(-2.06f,7.64f,14.56f),V(-6.37f,7.97f,15.77f),62),
+            ("bindings",V(4.82f,9.22f,14.58f),V(6.7f,9.5f,14.63f),53),
+            ("feet",V(2.44f,9.93f,13.33f),V(4.76f,9.44f,13.37f),54),
+            ("sideboard",V(-1.34f,12.55f,14.33f),V(-3.43f,14.2f,14.16f),51),
+            ("chest",V(.43f,7.66f,14.26f),V(0,5.94f,13.56f),47),
+            ("linen",V(-3.8f,4.43f,14.3f),V(-4.48f,4,14.00f),60),
+            ("lamp",V(2.75f,13.69f,14.8f),V(3.72f,14.56f,14.86f),69),
+            ("inlay",V(-4.19f,8.91f,14.45f),V(-5.79f,10.31f,14.47f),58),
             ("entry",V(0,15.31f,14.55f),V(0,5,15.361f),71),
             ("west",V(.2f,9.3f,14.5f),V(-6,8.7f,14.55f),67),
             ("east",V(1.0f,10.2f,14.5f),V(6.05f,8.35f,14.7f),69),
@@ -147,16 +165,53 @@ public partial class LoopWalker
             ("back",V(0,15.31f,14.55f),V(0,5,15.361f),71)
         };
         var ids=(Option("-palaceViews")??"entry,west,east,bed,door,ceiling,night").Split(',');
-        foreach(var p in poses)
+        // Optional numeric routes recorded in the proof output folder. Standard
+        // views are rendered directly. Routes use the actual controller and stop
+        // at real obstructions, including those added since the original shot.
+        var routeFile=Path.Combine(path,"positions.tsv");
+        var routes=File.Exists(routeFile) ? File.ReadAllLines(routeFile) : Array.Empty<string>();
+        var recorded=routes.Where(row=>row.Length>0).Select(row=>{
+            var s=row.Split(new[]{' ', '\t'},StringSplitOptions.RemoveEmptyEntries);
+            if(s.Length<10 || s[0]!=Path.GetFileName(s[0]) || (s.Length!=10 && (s.Length<13 || s.Length%2==0)))throw new InvalidDataException(row);
+            float F(int k)=>float.Parse(s[k],System.Globalization.CultureInfo.InvariantCulture);
+            return (name:s[0],eye:V(F(1),F(2),F(3)),aim:V(F(4),F(5),F(6)),fov:F(7),floor:F(8),grime:(int)F(9),steps:s.Skip(10).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray());
+        }).ToArray();
+        var standard=poses.Where(p=>ids.Contains(p.name)).Select(p=>
+            (p.name,p.eye,p.aim,p.fov,floor:13f,grime:0,steps:Array.Empty<float>()));
+        foreach(var p in standard.Concat(recorded))
         {
-            if(!ids.Contains(p.name))continue;
             if(T.back!=p.name.StartsWith("back",StringComparison.Ordinal))T.Flip();
             S.CaptureTime=4f;
-            S.Set(0,p.name.EndsWith("night",StringComparison.OrdinalIgnoreCase),0,3,false);
-            cam.SetPositionAndRotation(p.eye,Quaternion.LookRotation(p.aim-p.eye));
+            int roomIndex=p.name=="beyond"?1:0;
+            T.SetRoom(roomIndex);
+            S.Set(roomIndex,p.name.EndsWith("night",StringComparison.OrdinalIgnoreCase),p.grime,3,false);
+            Vector3 eyePt=p.eye;
+            if(p.steps.Length>=3){
+                fly=false;room=0;
+                crouch=p.eye.y-p.floor<1.12f;
+                Place(V(p.steps[0],p.steps[1],p.steps[2]),0);Size();
+                cam.localPosition=Vector3.up*(cc.height-.12f);
+                for(int j=0;j<16;j++) WalkingStep(Vector3.zero,.02f);
+                Vector3 begun=transform.position;
+                for(int i=3;i<=p.steps.Length;i+=2){
+                    Vector3 dest=i==p.steps.Length?p.eye:V(p.steps[i],p.steps[i+1],p.floor);
+                    float speed=crouch?1.5f:2.6f;
+                    for(int j=0;j<168;j++){
+                        var dir=dest-transform.position;dir.y=0;
+                        if(dir.magnitude<.006f)break;
+                        var start=transform.position;
+                        WalkingStep(Vector3.ClampMagnitude(dir/.02f,speed),.02f);
+                        if(j>8 && Vector3.Distance(start,transform.position)<.00002f)break;
+                    }
+                }
+                for(int j=0;j<40;j++)WalkingStep(Vector3.zero,.02f);
+                eyePt=cam.position;
+                Debug.Log($"WALKING {p.name} from={begun:F3} to={transform.position:F3} eye={eyePt:F3} ground={cc.isGrounded} crouch={crouch}");
+            }
+            cam.SetPositionAndRotation(eyePt,Quaternion.LookRotation(p.aim-eyePt));
             view.fieldOfView=p.fov;
-            if(p.name=="closet"){
-                double wait=Time.realtimeSinceStartupAsDouble+.37;
+            if(p.name=="closet"||p.name.IndexOf("case",StringComparison.OrdinalIgnoreCase)>=0||p.name.Contains("hinge")){
+                double wait=Time.realtimeSinceStartupAsDouble+.45;
                 while(Time.realtimeSinceStartupAsDouble<wait)yield return null;
                 var hinges=T.temple.GetComponentInChildren<PalaceCupboard>();
                 Debug.Log($"PALACE_CLOSET angle={hinges.OpenAngle:F1}");
@@ -164,6 +219,18 @@ public partial class LoopWalker
             int f=0; double until=Time.realtimeSinceStartupAsDouble+28;
             while(f++<3||!S.Ready){if(Time.realtimeSinceStartupAsDouble>until)throw new TimeoutException("R01 light");yield return null;}
             yield return null;
+            Physics.SyncTransforms();
+            if(p.steps.Length>0)foreach(var cupboard in T.temple.GetComponentsInChildren<PalaceCupboard>()){
+                foreach(string leaf in new[]{"PC_Hinge0","PC_Hinge1"}){
+                    var l=cupboard.transform.Find(leaf);var io=l.InverseTransformPoint(eyePt);
+                    if(io.magnitude<2.5f){
+                        Debug.Log($"HINGE {p.name} {leaf} eyeLocal={io:F4}");
+                        float x=leaf=="PC_Hinge0"?io.x:-io.x;
+                        if(x>-.006f && x<.603f && io.y>.197f && io.y<2.425f && io.z>-.014f && io.z<.098f)
+                            Debug.LogError($"PALACE_CLIP {p.name} inside {leaf}");
+                    }
+                }
+            }
             RenderPipeline.SubmitRenderRequest(view,req);
             EnvWriteFrame(target,photo,Path.Combine(path,p.name+".jpg"));
         }

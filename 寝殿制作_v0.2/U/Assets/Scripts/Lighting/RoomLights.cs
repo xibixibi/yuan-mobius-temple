@@ -36,7 +36,7 @@ public sealed class RoomLights
     // Front co-ordinates (x, south, elevation). The two wicks sit 17 cm below the lights.
     static Site BedKey()=>new(1,"床帐主烛",Source.Candle,1.686f,3.57f,14.61f,4.6f,2.65f,shadow:2);
     static Site BedFill()=>new(1,"床帐辅烛",Source.Candle,-1.686f,3.57f,14.61f,3.65f,1.40f);
-    static Site Niche()=>new(1,"起点灯龛",Source.Lamp,6.48f,11.12f,14.52f,4f,1.85f);
+    static Site Niche()=>new(1,"起点灯龛",Source.Lamp,5.91f,10.89f,14.52f,4f,1.85f);
     static Site Fire()=>new(1,"授课壁炉",Source.Hearth,6.27f,7.98f,13.88f,3.3f,1.13f,shadow:3);
 #if UNITY_EDITOR
     public static (Vector3 point,float range,float power)[] PalaceBakeLights()

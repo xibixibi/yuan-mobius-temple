@@ -44,14 +44,31 @@ def arcsolid(k,yaw,angle,r1,r2,height,n):
   solid(k,polar(t,(r1+r2)/2),t,[2*r1*tan(radians(angle/2/n)),height,r2-r1])
 def build():
  # The centre remains physically supported by the old concealed grille.
- plan['retire']=['寝殿_立烛台','R01_S_Grille','R01_C_FineCandle','R01_C_Foliate','R01_C_SanctuaryCloth']
+ plan['retire']=['寝殿_立烛台','R01_S_Dais','R01_S_VineLedge','R01_S_CoursedStone','R01_S_Grille','R01_C_FineCandle','R01_C_Foliate','R01_C_SanctuaryCloth']
  for f in ['Env04','Env09','Env21','Env43']:
   db=json.loads((base/'寝殿制作_v0.2/U/Assets/Environment/Models'/(f+'.json')).read_text('utf-8-sig'))
   plan['retire'] += [o['name'] for o in db['objects'] if o['room']=='R01' and o['lod']==0]
  place('Apron',fix=True,no=True)
  place('Steps',(0,0,4.35),fix=True)
- place('Stories',(0,-13,0),fix=True,no=True)
- for a in (-76.3,-136.4):place('Service',polar(a,7.04),a)
+ place('Stories',(0,-13,0),no=True)
+ # The two closed service doors stay on the shell across reversals.
+ for a in (-134.55,134.55):
+  place('Service',polar(a,7.04),a,fix=True)
+  solid('Service',polar(a,7.055),a,[1.619,2.47,.454],fix=True)
+ # The pilasters project beyond the circular wall collider.
+ for a in np.arange(22.5,360,45):
+  solid('Pier',polar(a,7.242),float(a),[.58,3.5,.70],fix=True)
+ # The stone shelf, socket and brass vessel share one radial axis.
+ place('LampFoot',(6.106,.024,-2.467),112)
+ solid('LampBase',polar(112,6.89),112,[1.84,2.48,.96])
+ solid('LampFoot',(6.106,.024,-2.467),112,[.556,1.89,.556])
+ plan['boxes'][-1]['round']=True
+
+ # Recessed wall brackets are children of the same mirrored group as their loads.
+ for a in (-164,164):place('SconceCleat',polar(a,7.29,1.98),a)
+ place('Ledger',polar(149,6.91,1.37),149)
+ place('TextileCleats',polar(45,7.005,1.229),45)
+ place('PanelCleats',polar(-148.6,7.066,1.591),-148.6)
  # North platform.
  y=.338;z=4.35
  place('F01',(0,y,z))
@@ -64,6 +81,8 @@ def build():
   place('D07',(sign*.907,y+.055,4.56),90*sign)
   stand=np.array([sign*1.686,y,4.93])
   furnish('F03',stand,0,[.57,.707,.535])
+  # Baked occlusion + penumbra in the floor atlas replace the point-light hard outline.
+  plan['items'][-1]['unlit']=True
   candle(stand+[0,.711,0])
   for r in [-1,1]:solid('Post',(sign*1.064,y,z+r*1.38),0,[.14,3.02,.14])
  # Preserve the original crouch clearance (the upholstered surfaces yield).
@@ -92,7 +111,7 @@ def build():
  at('D11',p,a,1.026,.608,-.427,8.7)
  a=45;p=polar(a,6.485)
  place('F13',p,a);arcsolid('Bench',a,28,6.1,6.93,.47,5)
- for dx in [-.955,0,.955]:at('D08',p,a,dx,.482,.22-dx*dx*.074,dx*8,-6)
+ for dx in [-.955,0,.955]:at('D08' if not dx else 'Cushion',p,a,dx,.482,.22-dx*dx*.074,dx*8,-6)
  place('D02',polar(a,7.005,1.229),a)
  tea=polar(a,4.765)
  furnish('F10',tea,22.5,[.84,.55,.84])
@@ -105,6 +124,8 @@ def build():
  a=90;p=np.array([6.37,.024,.535])
  if (out/'L12.bytes').exists():
   place('L12',p,90)
+  place('Flue',p,90)
+  place('BayCarving',p,90)
   solid('Fireplace',local(p,a,0,0,.268),a,[2.36,4.27,1.074])
   solid('Plinth',p,a,[2.665,.214,1.556])
   for key,h,depth in [('L10',.22,.285),('L11',.22,-.21),('L15',.22,.59),('L14',.374,.21),('L14',.374,.361),('L14',.506,.287)]:at(key,p,a,0,h,depth)
@@ -113,7 +134,8 @@ def build():
   at('L09',p,a,-1.073,.4,-.241,0,2)
   at('Embers',p,a,0,.474,.11,no=True)
   at('Embers',p,a,-.22,.412,.197,18,no=True)
- for i,t in enumerate([74.7,98.5]):
+ from volumes import shelved
+ for i,t in enumerate([69.4,101.5]):
   shelf=polar(t,6.768)
   furnish('F08',shelf,t,[.864,3.24,.47])
   for row in range(6):
@@ -126,8 +148,8 @@ def build():
      at('P01',shelf,t,.168,h+.049*j,-.036,5*sin(2*j+row))
     at('P07',shelf,t,.157,h+.049*(2+row),-.06,-4)
    if row==3 and not i:at('L03',shelf,t,-.155,h,-.07,12)
-   for j in range(count):
-    at('P13',shelf,t,(-.282+.112*j)*(-1 if row==3 else 1),h,-.039+.02*sin(j*17.1+row))
+   for volume,x,z in shelved(i,row,count):
+    at(volume,shelf,t,x,h,z)
  # Desk: the pupil and the priest both face the fire, the book rests against a 24 degree support.
  desk=np.array([4.516,.024,-1.257])
  a=90
@@ -158,13 +180,14 @@ def build():
  at('P11',p,a,-.565,.934,-.08)
  at('L06',p,a,.231,.934,-.163,0)
  # Twin shelf in the empty south-east bay, outside the main entrance sight line.
- a=136;p=polar(a,6.91,1.37)
+ a=149;p=polar(a,6.91,1.37)
  place('F11',p,a)
+ solid('Shelf',polar(a,6.999),a,[1.59,2.40,.673])
  for key,x,z,h,t in [('S04',-.5,-.023,.256,10),('S05',-.244,-.063,.256,0),('S05',-.131,-.033,.256,0),('S11',.386,-.017,.256,0),('L07',-.467,-.07,.748,0),('L05',-.115,-.048,.748,0),('P07',.439,-.027,.748,-2),('S15',.159,-.036,.748,0)]:
   at(key,p,a,x,h,z,t)
  for a in (-164,164):
-  place('L04',polar(a,6.976,1.98),a)
-  place('Wick',polar(a,6.886,2.122),a,no=True)
+  place('L04',polar(a,7.29,1.98),a)
+  place('Wick',polar(a,7.20,2.122),a,no=True)
 def materials():
  wood='walnut umber pear maple ebony amber lime oak'.split()
  metal='silver chased bronze iron gold brass pewter mirror'.split()
@@ -176,10 +199,14 @@ def materials():
   if k=='bedrug':tex='wine'
   relief='';tint='ffffff';m=0;gloss=.34;nap=0;amount=0;mode=0;bright=1
   if k in wood or k=='woodpanel':
-   relief='woodN';amount=.34;gloss=.39;bright=1.033
+   relief='CutWalnut';amount=.62;gloss=.38;bright=1.09;mode=5
   elif k in metal:
    relief='hammerN';amount=.18;gloss=.69;m=.78
    if k in ('silver','chased','pewter'):m=.84;gloss=.824 if k=='silver' else .706;amount=.108
+   if k in ('silver','chased'):
+    mode=9 if k=='silver' else 10
+    gloss=.763 if k=='silver' else .642
+    amount=.145 if k=='silver' else .218
    if k=='iron':gloss=.47
    if k=='mirror':amount=.01;gloss=.958;m=.94
   elif k in fabric or k in ('Field','bedrug'):
@@ -187,15 +214,18 @@ def materials():
    if k=='Field':mode=1;nap=.31;amount=.41;bright=.913
    if k.startswith('T') or k=='bedrug':mode=2
   elif k.startswith('Paint'):mode=2;gloss=.09;bright=.957
-  elif k in ('stone','limestone','plaster','cream'):mode=3;gloss=.26
+  elif k in ('stone','limestone','plaster','cream'):mode=3;gloss=.26;relief='CutStone';amount=.51;tex='' if k=='stone' else tex;hues['stone']='D9CEBA'
+  elif k=='kiln':
+   mode=6;relief='CutStone';amount=.71;gloss=.14;hues['kiln']='845541'
   elif k=='flame':mode=7
-  elif k=='leather':mode=4
+  elif k=='leather':mode=4;relief='skinN';amount=.45;gloss=.36
   elif k in ('water','glass'):m=.42;gloss=.92
   if not tex and k not in hues and k!='fire':print('No texture',k)
   if not tex:tint=hues.get(k,'c9a784')
   plan['finishes'].append(dict(name=k,tex=tex,normal=relief,color=tint,spec=[m,gloss,nap,amount],kind=mode,brightness=bright))
 if __name__=='__main__':
- build();materials()
+ from seat import settle
+ build();settle(plan);materials()
  from contact import bake
  bake(plan)
  print(len(plan['items']),'placements',len(seen),'files',len(plan['boxes']),'contacts',len(used),'materials','missing',sorted(missing))

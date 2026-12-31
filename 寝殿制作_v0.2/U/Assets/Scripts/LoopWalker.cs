@@ -78,7 +78,7 @@ public partial class LoopWalker : MonoBehaviour
     void Go(int i) { var r = T.L.rooms[i]; fly = false; T.showAll = false; var p = T.Mir(V(r.x, r.s, r.z)); float yw = T.back ? -r.yaw : r.yaw; Place(p, yw); pitch = 0; cam.localEulerAngles = Vector3.zero; safe = p; safeYaw = yw; room = i; T.SetRoom(i); }
     void Say(string s, float t = 3.5f) { msg = s; msgT = t; }
     void Size() { float h = crouch ? 1.02f : 1.62f; if (Mathf.Abs(cc.height - h) > .001f) { if (h > cc.height && Physics.CheckCapsule(transform.position + Vector3.up * .9f, transform.position + Vector3.up * 1.36f, .24f, ~4, QueryTriggerInteraction.Ignore)) { crouch = true; return; } cc.height = h; cc.center = Vector3.up * (h / 2); } }
-    void Step(Vector3 mv, float dt) { if (cc.isGrounded && vy < 0) vy = -3; vy -= 9.81f * dt; cc.Move((mv + Vector3.up * vy) * dt); }
+    void Step(Vector3 mv, float dt) { PalaceCupboard.BeforeMove(transform.position, mv, dt); if (cc.isGrounded && vy < 0) vy = -3; vy -= 9.81f * dt; cc.Move((mv + Vector3.up * vy) * dt); }
     bool Free(Vector3 p) => !Physics.CheckCapsule(p + Vector3.up * .55f, p + Vector3.up * 1.3f, .27f, ~4, QueryTriggerInteraction.Ignore);
     void FlipHere(bool rule)
     {

@@ -33,13 +33,55 @@ def cylinder(m,r,y,r1,y1,N=192):
 def disc(m,r,y,n=192):
  v=[(sin(tau*i/n)*r,y,cos(tau*i/n)*r) for i in range(n)]
  face(m,v,(0,1,0),[(.5+x/16,.5+z/16) for x,_,z in v])
+def votive_grille():
+ # A flush pierced-work border to the prayer stone. The bronze trellis
+ # follows the lobes of the carved flower, with no lid, hinge or bolt.
+ def pt(t,r,h):return np.array([r*sin(t),h,r*cos(t)])
+ for r in (.944,1.155):
+  cylinder('bronze',r-.014,.029,r-.010,.032)
+  cylinder('bronze',r-.010,.032,r+.010,.032)
+  cylinder('bronze',r+.010,.032,r+.014,.029)
+ for j in range(40):
+  for sign in (-1,1):
+   for k in range(8):
+    def rail(v,dx):
+     t=(j+sign*(v-.5))*tau/40
+     return pt(t+dx,.954+v*.191,.0308+.00065*sign*sin(v*tau))
+    a=k/8;b=(k+1)/8
+    for l,r,m in [(-.011,-.007,'umber'),(-.007,.007,'bronze'),(.007,.011,'umber')]:
+     quad(m,[rail(a,l),rail(a,r),rail(b,r),rail(b,l)],(0,1,0))
+def lamp_foot():
+ # Return the front of the lower plinth to the stepped niche. The FBX
+ # nosing is at r=6.515, with a 20 mm round-over to its 13.18 m tread.
+ # The upper course sits on the tread and clears the riser at r=6.825.
+ axis=6.106*sin(radians(112))-2.467*cos(radians(112))
+ def nose(r,h,end):
+  tail=end-axis
+  arc=acos(-tail/r)
+  return [np.array([r*sin(a),h,-r*cos(a)]) for a in np.linspace(-arc,arc,21)]
+ rows=[nose(.281,0,6.515),nose(.281,.136,6.515),
+       nose(.277,.148,6.519),nose(.261,.156,6.535)]
+ for row,upper in zip(rows,rows[1:]):
+  for j in range(len(row)-1):
+   q=[row[j],row[j+1],upper[j+1],upper[j]]
+   quad('limestone',q,norm(np.cross(q[3]-q[0],q[1]-q[0])))
+ face('limestone',rows[-1],(0,1,0),[(p[0],p[2]) for p in rows[-1]])
+ profile=[(.218,.156),(.218,.177),(.197,.194),(.184,.205),(.184,.254),(.199,.268),(.222,.286),(.222,.324),(.212,.335)]
+ for j,((r,y),(s,h)) in enumerate(zip(profile,profile[1:])):
+  cylinder('cream' if j in (1,5,7) else 'limestone',r,y,s,h,32)
+ disc('cream',.212,.335,32)
+ cylinder('bronze',.193,.335,.189,.336,64)
+ disc('bronze',.189,.336,64)
+ write('LampFoot')
 def floor():
  disc('Field',7.515,.024,384)
  # Inset stone and trim appear only where the original barrier occupied the floor.
  disc('Field',1.225,.029)
  cylinder('amber',1.24,.023,1.225,.029)
  quad('Field',[(-1.09,.024,-7.41),(1.09,.024,-7.41),(1.09,.024,-8.04),(-1.09,.024,-8.04)],(0,1,0),[(.432,.037),(.568,.037),(.568,.0),(.432,0.)])
+ votive_grille()
  write('Apron')
+ lamp_foot()
  # Fold the oxblood cloth over both existing concentric risers.
  for a,b,y,z,m in [(2.856,2.852,.02,.139,'wine'),(2.852,2.835,.139,.17,'velvet'),(2.835,2.81,.17,.175,'piping'),(2.81,2.59,.175,.175,'wine'),(2.59,2.574,.175,.175,'piping'),(2.574,2.509,.175,.175,'wine'),(2.509,2.509,.17,.31,'velvet'),(2.509,2.49,.31,.335,'wine'),(2.49,2.47,.335,.337,'piping'),(2.47,2.446,.337,.338,'wine'),(2.446,2.429,.338,.338,'piping')]:
   cylinder(m,a,y,b,z)
@@ -56,29 +98,53 @@ def wall():
   def inward(u):return (-sin(a+u*half),0,-cos(a+u*half))
   def top(u):return 17.271+1.435*sqrt(max(0,1-u*u))
   bottom=16.88
-  if k==2:bottom=17.32
-  if k==4:bottom=17.0
+  # Reserve the entire chimney bay. The arched reveal continues above the flue.
+  if k==2:bottom=17.09
+  # Lift the sill in a shallow arch above the portal. Maintain a visible
+  # reveal even for the oblique view from immediately beneath the arch.
+  if k==4:bottom=17.088
+  def sill(u):
+   return bottom+(.79*(1-u*u)**2 if k==4 else 0.)
   def strip(m,v0,v1,r1,r2,curved):
    for j in range(88):
     u,w=-1+j/44,-1+(j+1)/44
-    h=top(u) if curved else bottom
-    l=top(w) if curved else bottom
-    quad(m,[pos(u,h+v0,r1),pos(w,l+v0,r1),pos(w,l+v1,r2),pos(u,h+v1,r2)],inward(u))
-  for j in range(112):
+    h=top(u) if curved else sill(u)
+    l=top(w) if curved else sill(w)
+    # Above the entrance a flat, deep underside coincides with the
+    # arch tip in perspective. Splay the return up into the wall instead.
+    def relief(x):
+     return .98*max(0,1-(x/.68)**2)**2 if k==4 and not curved and v0==v1 else 0.
+    fv=[pos(u,h+v0,r1),pos(w,l+v0,r1),pos(w,l+v1+relief(w),r2),pos(u,h+v1+relief(u),r2)]
+    # A horizontal return faces down at the sill and up on the crown.
+    # A radial normal here inverted the shading at the centre of the arch.
+    if v0==v1:
+     normal=norm(np.cross(fv[1]-fv[0],fv[3]-fv[0]))
+     if (normal[1]>0)!=curved:normal=-normal
+    else:normal=inward((u+w)*.5)
+    quad(m,fv,normal)
+  for j in range(0 if k==2 else 112):
    u,w=-1+j/56,-1+(j+1)/56
    def uv(x,h):return (.5+x*.492,1-.25*(order%4+1)+.003+.244*(h-bottom)/(18.706-bottom))
-   quad('Paint'+str(order//4),[pos(u,bottom),pos(w,bottom),pos(w,top(w)),pos(u,top(u))],inward(u),
-     [uv(u,bottom),uv(w,bottom),uv(w,top(w)),uv(u,top(u))])
+   quad('Paint'+str(order//4),[pos(u,sill(u)),pos(w,sill(w)),pos(w,top(w)),pos(u,top(u))],inward(u),
+     [uv(u,sill(u)),uv(w,sill(w)),uv(w,top(w)),uv(u,top(u))])
   for lo,hi,m,r0,r1 in [(0,.02,'amber',R,R-.032),(.02,.052,'plaster',R-.032,R-.081),(.052,.112,'cream',R-.081,R-.081),(.112,.135,'amber',R-.081,R-.063),(.135,.187,'plaster',R-.063,R)]:
    strip(m,lo,hi,r0,r1,True)
+  # Turn the outer arch back into the stone instead of leaving a thin picture card.
+  strip('limestone',.187,.187,R,7.57,True)
+  if k==2:continue
   strip('plaster',-.183,.002,R-.019,R-.019,False)
   strip('amber',-.043,-.02,R-.025,R-.023,False)
   strip('sage',-.135,-.051,R-.023,R-.024,False)
   strip('limestone',-.174,-.135,R-.096,R-.034,False)
   strip('limestone',-.205,-.174,R-.024,R-.096,False)
+  strip('limestone',-.205,-.205,R-.024,7.57,False)
+  for side in [-1,1]:
+   u=side*.999
+   nn=[side*cos(a+u*half),0,-side*sin(a+u*half)]
+   quad('limestone',[pos(u,bottom-.205,R-.024),pos(u,bottom-.205,7.57),pos(u,top(1)+.187,7.57),pos(u,top(1)+.187,R)],nn)
   # A rhythmic cornice of divided lozenges in alternating warm and cool pigments.
   for i in range(54):
-   u=-1+(i+.5)/27;h=bottom-.092
+   u=-1+(i+.5)/27;h=sill(u)-.092
    quad('ochre' if i%2 else 'cream',[pos(u-.014,h,R-.029),pos(u,h+.033,R-.029),pos(u+.014,h,R-.029),pos(u,h-.033,R-.029)],inward(u))
   for x in [-1,1]:
    u=x*.999;v=x*1.017
@@ -97,6 +163,11 @@ def bezel(x,y,z,r,b,m='bronze',s=1):
   for f,g,h,k in [(r-b,r-.38*b,0,-.006),(r-.38*b,r,-.006,0)]:
    quad(m,[p(a,f,h),p(t,f,h),p(t,g,k),p(a,g,k)],(0,0,-1))
 def door():
+ from carving import tile,pieces as carving_parts
+ def fit(*args):
+  tile(*args)
+  if pieces is not carving_parts:
+   pieces.extend(carving_parts);carving_parts.clear()
  # Blind service doors. No wall or navmesh cut.
  z=-.035
  for i in range(13):
@@ -115,6 +186,13 @@ def door():
      quad(m,[p(t0,R,-b/2),p(t1,R,-b/2),p(t1,R,b/2),p(t0,R,b/2)],np.array([sign*cos(t0),sin(t0),0])*(-1 if R==l else 1))
   box('plaster',sign*.696,.115,-.119,.197,.23,.27)
   box('cream',sign*.696,2.04,-.121,.212,.092,.244)
+ # A solid door case returns all the way to the cylindrical wall.
+ for x in [-.686,.686]:
+  box('limestone',x,1.02,.246,.118,2.04,.553)
+ for j in range(36):
+  a=pi*j/36;b=pi*(j+1)/36
+  def rim(t,z):return [.72*cos(t),2.056+.72*sin(t),z]
+  quad('limestone',[rim(a,0),rim(b,0),rim(b,.536),rim(a,.536)],(cos(a),sin(a),0))
  for h in (.22,.97,1.16,1.91):box('umber',0,h,-.082,1.19,.115,.061)
  for x in (-.51,0,.51):box('umber',x,1.061,-.083,.119,1.865,.065)
  for h in [.25,1.183]:
@@ -127,26 +205,86 @@ def door():
      box(k,x+s*(.176-l),h+.312,d,w,.554-2*l,.016)
      box(k,x,h+.312+s*(.277-l),d,.352-2*l,w,.016)
    bezel(x,h+.312,-.12,.121,.012,'pear',1.7)
-   rosette(x,h+.312,-.126,.107)
- rosette(0,2.263,-.071,.183)
+   fit(x,h+.312,-.115,.112,'pear','amber',1.67,4)
+ fit(0,2.263,-.062,.184,'pear','walnut',1,6)
  bezel(0,2.263,-.075,.202,.015,'pear')
  for j in range(9):
   t=(j+.5)*pi/9
-  rosette(.46*cos(t),2.07+.46*sin(t),-.069,.061,'amber')
+  x=.46*cos(t);y=2.07+.46*sin(t)
+  bezel(x,y,-.064,.055,.009,'amber')
+  rosette(x,y,-.065,.042,'pear')
  for s in [-1,1]:
   for h in (.211,1.981,2.11):box('limestone',s*.702,h,-.131,.226,.033,.267)
- for h in [.28,1.85]:box('iron',-.354,h,-.129,.51,.053,.016)
- box('iron',.44,1.057,-.141,.107,.228,.022)
- for j in range(24):
-  a=j*tau/24;b=(j+1)*tau/24
-  f=lambda t,r:(.44+r*cos(t),1.052+r*sin(t),-.166)
-  quad('bronze',[f(a,.044),f(a,.063),f(b,.063),f(b,.044)],(0,0,-1))
+ # The straps sit on the two rails and the pull on the right stile. Their rear
+ # surfaces are let into the timber. All dimensions are local metres, -Z out.
+ from joinery import pin
+ def rod(*args):
+  pin(*args)
+  if pieces is not carving_parts:
+   pieces.extend(carving_parts);carving_parts.clear()
+ def forged(profile,centre,vertical=False):
+  # Variable-width iron with a drawn edge and slightly raised central ridge.
+  def point(u,v,d):return np.array((centre+v,u,d) if vertical else (u,centre+v,d))
+  def section(u,w):
+   return [point(u,f*w,z) for f,z in [(-1,-.111),(-1,-.125),(-.78,-.129),(0,-.132),(.78,-.129),(1,-.125),(1,-.111)]]
+  rows=[section(*k) for k in profile]
+  for a,b in zip(rows,rows[1:]):
+   for j in range(-1,6):
+    verts=[a[j],a[j+1],b[j+1],b[j]]
+    n=norm(np.cross(verts[1]-verts[0],verts[3]-verts[0]))
+    if vertical:n=-n
+    quad('iron',verts,n)
+  for row,s in ((rows[0],-1),(rows[-1],1)):
+   face('iron',row,(0,s,0) if vertical else (s,0,0),[(v[int(vertical)],v[2]) for v in row])
+ def stud(x,y,r):
+  rod('iron',(x,y,-.125),(x,y,-.135),r*1.34,10,r)
+  rod('bronze',(x,y,-.134),(x,y,-.14),r,10,r*.62)
+ # Paired jamb pintles. The stationary collars flank the moving knuckle.
+ for h in (.222,1.91):
+  forged([(-.576,.038),(-.517,.038),(-.48,.027),(-.335,.018),(-.298,.024),(-.261,.017),(-.18,.013),(-.151,.022),(-.121,.039),(-.106,.038),(-.091,.018),(-.058,.004)],h)
+  for x,r in [(-.526,.009),(-.43,.007),(-.298,.008),(-.215,.006),(-.119,.009)]:stud(x,h,r)
+  rod('iron',(-.575,h-.073,-.157),(-.575,h+.073,-.157),.011,12)
+  rod('iron',(-.575,h-.037,-.157),(-.575,h+.037,-.157),.023,14)
+  box('iron',-.559,h,-.142,.04,.071,.038)
+  for s in (-1,1):
+   y=h+s*.052
+   rod('iron',(-.619,y,-.168),(-.575,y,-.157),.017,10,.013)
+   rod('bronze',(-.575,y-.012,-.157),(-.575,y+.012,-.157),.019,14)
+   rod('iron',(-.575,h+s*.067,-.157),(-.575,h+s*.081,-.157),.016,12,.006)
+ # Trefoil-ended backplate and a small shield over the keyway.
+ x=.51
+ forged([(.871,.003),(.894,.017),(.915,.035),(.939,.035),(.96,.023),(.984,.04),(1.012,.027),(1.065,.025),(1.09,.042),(1.129,.045),(1.155,.031),(1.177,.016),(1.19,.024),(1.217,.003)],x,True)
+ for y in (.897,1.025,1.154,1.189):stud(x,y,.006)
+ rod('bronze',(x,.93,-.128),(x,.93,-.135),.019,16,.017)
+ rod('ebony',(x,.933,-.132),(x,.933,-.136),.006,12)
+ box('ebony',x,.922,-.135,.006,.014,.002)
+ # A pair of iron ears carry the pull on a horizontal axle. The lower
+ # bow comes forward, leaving a real finger gap behind the tapered grip.
+ yp=1.111;zp=-.173
+ for s in (-1,1):
+  a=x+s*.024
+  rod('iron',(a,yp,-.125),(a,yp,zp),.014,12,.009)
+  rod('bronze',(a-.007,yp,zp),(a+.007,yp,zp),.015,14)
+ rod('iron',(x-.037,yp,zp),(x+.037,yp,zp),.009,14)
+ tilt=.256
+ def ring(t,w):
+  radial=np.array([sin(t),cos(t)*cos(tilt),cos(t)*sin(tilt)])
+  normal=cos(w)*radial+sin(w)*np.array([0,sin(tilt),-cos(tilt)])
+  axis=[x,yp-.064*cos(tilt),zp-.064*sin(tilt)]
+  return axis+.064*radial+(.009-.002*cos(t))*normal,normal
+ for j in range(40):
+  for k in range(10):
+   v,n=zip(*(ring(tau*u/40,tau*w/10) for u,w in ((j,k),(j+1,k),(j+1,k+1),(j,k+1))))
+   quad('bronze',v,n)
+ # The raised strike pad sits just behind the bottom of the pull.
+ rod('iron',(x,.987,-.127),(x,.987,-.142),.02,16,.014)
+ rod('bronze',(x,.987,-.141),(x,.987,-.149),.014,16,.016)
  write('Service')
 def fire():
- for i in range(3):
-  a=pi*i/3
-  v=[(x*cos(a),y,x*sin(a)) for x,y in [(-.415,0),(.415,0),(.415,.772),(-.415,.772)]]
-  quad('fire',v,(sin(a),0,-cos(a)),[(0,0),(1,0),(1,1),(0,1)])
+ # One camera-facing sheet per volume. Three crossed translucent
+ # planes previously exposed a razor-thin edge as the viewer moved.
+ v=[(x,y,0.) for x,y in [(-.415,0),(.415,0),(.415,.772),(-.415,.772)]]
+ quad('fire',v,(0,0,-1),[(0,0),(1,0),(1,1),(0,1)])
  write('Embers')
  for j in range(12):
   a=j*tau/12;b=(j+1)*tau/12
@@ -159,6 +297,7 @@ def banner():
   box('walnut',s*.834,-.089,.014,.035,1.342,.04)
   box('bronze',s*.834,.55,.005,.045,.042,.052)
   box('bronze',s*.834,.047,.005,.045,.043,.052)
+  box('bronze',s*.834,-.445,-.013,.054,.165,.068)
  write('BannerRod')
 def inlay(j,door):
  # Recess the lattice behind a fillet of pearwood and cut maple corners.
