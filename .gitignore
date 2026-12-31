@@ -41,3 +41,9 @@ desktop.ini
 /寝殿制作_v0.2/工具/性能/交换链/build/
 *.zip
 !/Playtest/R01-Palace-Win64-399f4e3.zip
+!/Playtest/R01-Palace-Win64-0.2.0-tjw.2.zip
+
+# 本机试玩、实拍和制作日志。对外试玩用 Playtest 中经过核验的单个压缩包。
+/寝殿试玩_R01_*
+/寝殿制作_v0.2/取证/R01_三轮实机查错
+/寝殿建模_R01_宗座宫版/工艺源/日志/

@@ -46,6 +46,7 @@ public sealed class HolyAir
         root.transform.SetParent(t.transform,false);
         for(int i=0;i<batches.Length;i++)
         {
+            if(i==0 && PalaceAssembly.Active)continue;
             Batch b=batches[i]=builder.Build(i,level,dust!=null);
             if(b==null)continue;
             b.veil=Make(b.air,air);
@@ -92,7 +93,8 @@ public sealed class HolyAir
             if (b == null) continue;
             int mask = 1 << (i == 15 ? 13 : i);
             b.target = (mask & (1 << room)) != 0 ? 1f : (mask & near) != 0 ? .58f : 0f;
-            if (jump) b.gain = b.target;
+            if(room==0 && PalaceAssembly.Active)b.target=0;
+            if (jump || (room==0 && PalaceAssembly.Active)) b.gain = b.target;
         }
         current = room;
     }
@@ -111,7 +113,7 @@ public sealed class HolyAir
             float value=TestingMuted ? 0:b.gain;
             if(value==b.applied)continue;
             b.applied=value;
-            props.SetFloat(Gain,i==0 && PalaceAssembly.Active ? value*2.96f : value);
+            props.SetFloat(Gain,value);
             var shift=i==8&&mirrored ? Vector3.left*(2*b.air.bounds.center.x) : Vector3.zero;
             b.veil.transform.position=shift;
             b.veil.transform.localScale=i==5&&mirrored ? new Vector3(-1,1,1):Vector3.one;
@@ -121,7 +123,7 @@ public sealed class HolyAir
             {
                 b.pollen.transform.position=shift;
                 b.pollen.transform.localScale=b.veil.transform.localScale;
-                if (i == 0) props.SetFloat(Gain, value * (PalaceAssembly.Active ? 1.24f : .52f));
+                if (i == 0) props.SetFloat(Gain, value*.52f);
                 b.pollen.SetPropertyBlock(props);
                 b.pollen.enabled=quality>0&&value>0;
             }
@@ -189,9 +191,14 @@ public sealed class HolyAir
                 if (k > 0 && k < 7) { Tri(first, b, a); Tri(first + 8, a + 8, b + 8); }
             }
             var sampler = sky ? new System.Random(10479) : random;
-            float Rand() => (float)sampler.NextDouble();
-            for (int k = 0; k < count; k++)
+
+            // Use a private sequence for the extra suspended dust. Do not
+            // perturb the lights, windows or motes of any other room.
+            var extra=new System.Random(52703);
+            int total=sky && PalaceAssembly.Active ? count+175 : count;
+            for (int k = 0; k < total; k++)
             {
+                float Rand() => (float)(k<count ? sampler : extra).NextDouble();
                 float a = Rand() * 2 * Mathf.PI, r = Mathf.Sqrt(Rand()) * .72f;
                 float t = sky ? .045f + .90f * Rand() : .08f + .77f * Rand();
                 // 内收半径并留出上下余量，让 HolyMote 的漂移始终在天窗下方。
@@ -200,6 +207,11 @@ public sealed class HolyAir
                 if (p.y < floor + .3f || (kind == 2 && p.y > -2 && p.y < 13.3f)) continue;
                 var seed = new Vector4(Rand() * 6.28f, Rand(), Rand(), warmth);
                 if (sky) seed.y = .035f + .28f * seed.y * seed.y;
+                if (sky && k>=count){
+                    var localXZ=new Vector2(p.x+.65f*t,p.z+8.5f-.48f*t);
+                    seed.y*=Mathf.Exp(-localXZ.sqrMagnitude*.77f);
+                    seed.y+=.045f;
+                }
                 int n = motes.Count;
                 for (int j = 0; j < 4; j++)
                 {

@@ -734,10 +734,10 @@ void YApplyFresco(float2 uv, float3 w, inout float3 albedo, inout float gloss, i
 
     // Lift the low values of the pigment in linear space, preserving the
     // highlights and composition. No emission or post-light colour overlay.
-    paint = lerp(paint, sqrt(saturate(paint)), .31);
+    if(!R01Interior(w)) paint = lerp(paint, sqrt(saturate(paint)), .31);
     // The final bay has a much darker ground. Recover mid-tone separation
     // on the tempera layer only. The stone, gilt band and ultramarine stay put.
-    if (_PigmentLift>0)
+    if (!R01Interior(w) && _PigmentLift>0)
     {
         float y = dot(paint,float3(.2126,.7152,.0722));
         float umber = smoothstep(.004,.105,y)*(1-smoothstep(.25,.72,y));

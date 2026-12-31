@@ -24,7 +24,7 @@ public sealed class RoomLights
             name = $"R{room:00}_灯_{label}";
             this.source = source;
             front = new Vector3(x, z, -s);
-            this.range = Mathf.Min(range, 5f);
+            this.range = range;
             this.power = power;
             this.from = from;
             this.shadow = shadow;
@@ -33,17 +33,11 @@ public sealed class RoomLights
     }
 
     // The same definitions drive the player, probe visibility and scattering.
-    // Front co-ordinates (x, south, elevation). The two wicks sit 17 cm below the lights.
-    static Site BedKey()=>new(1,"床帐主烛",Source.Candle,1.686f,3.57f,14.61f,4.6f,2.65f,shadow:2);
-    static Site BedFill()=>new(1,"床帐辅烛",Source.Candle,-1.686f,3.57f,14.61f,3.65f,1.40f);
-    static Site Niche()=>new(1,"起点灯龛",Source.Lamp,5.91f,10.89f,14.52f,4f,1.85f);
-    static Site Fire()=>new(1,"授课壁炉",Source.Hearth,6.27f,7.98f,13.88f,3.3f,1.13f,shadow:3);
-#if UNITY_EDITOR
-    public static (Vector3 point,float range,float power)[] PalaceBakeLights()
-    {
-        return System.Array.ConvertAll(new[]{BedKey(),Niche(),BedFill(),Fire()},s=>(s.front,s.range,s.power));
-    }
-#endif
+    // Front co-ordinates (x, south, elevation). Lift the source above the rolled wax so the rim cannot shadow the whole candle.
+    static Site BedKey()=>new(1,"床帐主烛",Source.Candle,1.686f,3.57f,14.494f,4.42f,2.26f,shadow:2);
+    static Site BedFill()=>new(1,"床帐辅烛",Source.Candle,-1.686f,3.57f,14.512f,3.65f,1.40f);
+    static Site Niche()=>new(1,"起点灯龛",Source.Lamp,5.86f,10.872f,14.29f,3.80f,.83f);
+    static Site Fire()=>new(1,"授课壁炉",Source.Hearth,6.262f,7.963f,13.802f,3.83f,1.46f,shadow:3);
     readonly Site[] sites =
     {
         PalaceAssembly.Active ? BedKey() : new(1, "床帐主烛", Source.Candle, 3.05f, 5.9f, 15.42f, 4.6f, 2.65f, shadow: 2),
@@ -216,6 +210,14 @@ public sealed class RoomLights
     public void Sync(int room, bool night, bool back, int dirt, int quality, bool torch)
     {
         if (!root || (uint)room >= 15u) return;
+        // R01 uses the same fixture schedule as its official bake. Never keep
+        // the pool's old four-point hand-off running underneath this rig.
+        if(room==0 && PalaceAssembly.Active)
+        {
+            for(int i=live.Count-1;i>=0;i--)Release(i);
+            shared=false;current=previous=0;
+            return;
+        }
         room++; // 接口从 0 起，光位表从 1 起
         prelight = Prelight(room);
         bool limit = room == 1 || (room == 2 && (prelight == 0f ||
@@ -367,6 +369,18 @@ public sealed class RoomLights
                 float amplitude = s.source == Source.Hearth ? .043f : s.source == Source.Ring ? .012f : .023f;
                 flicker += amplitude * (.64f * Mathf.Sin(8.7f * time + s.phase)
                                       + .36f * Mathf.Sin(17.9f * time - s.phase * 1.6f));
+            }
+            if(s.source==Source.Hearth && s.room==1)
+                {
+                float draft=Mathf.Sin(2.37f*time+.36f*Mathf.Sin(time*1.79f));
+                flicker=1+.061f*Mathf.Sin(5.71f*time+draft)+.039f*Mathf.Sin(11.83f*time+.85f)+.025f*draft;
+                // The point light represents the centre of the tongues. Move the
+                // real casting source with the draught by less than a log radius.
+                if(PalaceAssembly.Active){
+                    Vector3 origin=s.front;
+                    if(lastBack)origin.x=-origin.x;
+                    s.light.transform.position=origin+new Vector3(0,.019f*(flicker-1)*8,.024f*draft);
+                }
             }
             ApplyPower(s, flicker);
         }

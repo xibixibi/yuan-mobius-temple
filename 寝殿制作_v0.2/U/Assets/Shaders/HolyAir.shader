@@ -131,6 +131,22 @@ Shader "Yuan/HolyAir"
             }
 
             // 天窗的扩散截面。径向密度和一阶导数都在代理网格之前归零。
+            // Projected sun through the single oculus. In the normalised
+            // cone the parallel bright rays converge towards the lower end.
+            float LitGlass(float3 q)
+            {
+                float2 s=(q.xy + float2(.305,-.226)*q.z)/max(.36,1-.49*q.z);
+                float rr=dot(s,s);
+                float hole=1-smoothstep(.48,1.13,rr);
+                float along=s.x+.17*s.y;
+                float shaft=exp2(-58*pow(abs(along+.37),2))
+                          +.68*exp2(-87*pow(abs(along-.344),2));
+                float slit=.5+.5*cos(17*along+.41);
+                float flicker=.92+.08*sin(_AirTime*.19+q.z*7.25+s.y*3.51);
+                return (hole*(.186+.128*slit+.73*shaft)+.096*saturate(1-rr*.39))
+                    *flicker*smoothstep(0,.072,q.z)*(1-smoothstep(.961,1,q.z));
+            }
+
             float SkyDensity(float3 q)
             {
                 float w = saturate(1 - dot(q.xy, q.xy));
@@ -190,9 +206,18 @@ Shader "Yuan/HolyAir"
                     // 只积到首个不透明表面。淡入铜栅上方，仰视不附加聚光高亮。
                     float3 h = span * .38729833;
                     float fog = (5 * (SkyDensity(mid - h) + SkyDensity(mid + h)) + 8 * SkyDensity(mid)) / 18;
+                    if(i.eye.w<1.4)
+                    {
+                        float sun=0;
+                        [unroll] for(int j=0;j<9;j++)
+                            sun+=LitGlass(mid+span*((j+.5)/9-.5));
+                        fog=.58*fog+(sun/9)*lerp(2.84,.56,_AirState.x);
+                    }
                     float tau = fog * skyLength * (hi - lo) * length(i.ray.xyz) * i.colorPower.a;
                     float light = tau / (1 + 3 * tau) * smoothstep(.28, 1.45, depth);
-                    return half4(i.colorPower.rgb * light, 0);
+                    float3 rayTint=i.colorPower.rgb;
+                    if(i.eye.w<1.4)rayTint*=lerp(float3(1.09,1.32,1.91),1,_AirState.x+.0);
+                    return half4(rayTint*light, 0);
                 }
                 float density;
                 // 高斯求积，不用屏幕噪声或逐帧抖动。

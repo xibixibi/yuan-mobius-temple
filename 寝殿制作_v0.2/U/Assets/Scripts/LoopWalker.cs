@@ -78,7 +78,7 @@ public partial class LoopWalker : MonoBehaviour
     void Go(int i) { var r = T.L.rooms[i]; fly = false; T.showAll = false; var p = T.Mir(V(r.x, r.s, r.z)); float yw = T.back ? -r.yaw : r.yaw; Place(p, yw); pitch = 0; cam.localEulerAngles = Vector3.zero; safe = p; safeYaw = yw; room = i; T.SetRoom(i); }
     void Say(string s, float t = 3.5f) { msg = s; msgT = t; }
     void Size() { float h = crouch ? 1.02f : 1.62f; if (Mathf.Abs(cc.height - h) > .001f) { if (h > cc.height && Physics.CheckCapsule(transform.position + Vector3.up * .9f, transform.position + Vector3.up * 1.36f, .24f, ~4, QueryTriggerInteraction.Ignore)) { crouch = true; return; } cc.height = h; cc.center = Vector3.up * (h / 2); } }
-    void Step(Vector3 mv, float dt) { PalaceCupboard.BeforeMove(transform.position, mv, dt); if (cc.isGrounded && vy < 0) vy = -3; vy -= 9.81f * dt; cc.Move((mv + Vector3.up * vy) * dt); }
+    void Step(Vector3 mv, float dt) { PalacePortal.BeforeMove(transform.position,mv,dt); PalaceCupboard.BeforeMove(transform.position, mv, dt); if (cc.isGrounded && vy < 0) vy = -3; vy -= 9.81f * dt; cc.Move((mv + Vector3.up * vy) * dt); }
     bool Free(Vector3 p) => !Physics.CheckCapsule(p + Vector3.up * .55f, p + Vector3.up * 1.3f, .27f, ~4, QueryTriggerInteraction.Ignore);
     void FlipHere(bool rule)
     {
@@ -138,6 +138,7 @@ public partial class LoopWalker : MonoBehaviour
         bool locked = Cursor.lockState == CursorLockMode.Locked; fade = Mathf.MoveTowards(fade, 0, Time.deltaTime * 1.2f); msgT -= Time.deltaTime;
         if(Time.frameCount>8){averageTime+=Time.unscaledDeltaTime;averageCount++;}
         if(averageTime>.42f){fpsDisplay=averageCount/averageTime;averageCount=0;averageTime=0;}
+        if(HandleRubric(Input.GetKeyDown(KeyCode.Space),Input.GetKeyDown(KeyCode.Escape),locked))return;
         if(Input.GetKeyDown(KeyCode.Tab)) OpenPanel(!expanded);
         if(expanded)
         {
@@ -245,6 +246,7 @@ public partial class LoopWalker : MonoBehaviour
     }
     void OnGUI()
     {
+        if(reading || withinRead)return;
         if(makingFilm){RollType();return;}
         if (desk==null|| (automated&&!showDebug))return;
         desk.Draw(expanded,room,names,S.Night,T.back,S.Dirt,S.Quality,S.FSR,torch.enabled,fly,hud,tripod,fpsDisplay,sendToDesk);

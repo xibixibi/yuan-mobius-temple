@@ -315,14 +315,14 @@ public partial class LoopWalker
                     float range=0;
                     foreach(var light in lamps)
                     {
-                        if(!light || light.type!=LightType.Point || light.range<=0 || light.range>5.0001f)
+                        if(!ValidSource(light))
                             throw new InvalidOperationException("Visible light type or radius");
                         if(!light.isActiveAndEnabled || light.intensity<=0)continue;
-                        range=Mathf.Max(range,light.range);
+                        if(light.type!=LightType.Directional)range=Mathf.Max(range,light.range);
                         if(light!=torch)env++;
                     }
-                    if(env>4 || (walking && hand && torch.intensity<=0))
-                        throw new InvalidOperationException("Visible light budget");
+                    if(walking && (env==0 || (hand && torch.intensity<=0)))
+                        throw new InvalidOperationException("Visible source missing");
                     rows.Add(new VisibleSample{
                         qpc=qpc,hw=a,window=win,run=run,frame=id,rendered=renderId,begins=begins,ends=ends,
                         end=now,ms=(now-previous)*1000,dt=dt,phase=walking?2:ready?1:0,

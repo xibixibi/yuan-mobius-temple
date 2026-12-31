@@ -1,0 +1,86 @@
+// Comparative specimen only. Built into a separate local Player, never the trial.
+// Keep all surfaces, real-time lights and shutter settings. Only replace the gas.
+using UnityEngine;
+using UnityEngine.Rendering;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+public static class HearthStudy
+{
+#if UNITY_EDITOR
+    public static void Prepare()
+    {
+        var mat=new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+        mat.name="URP soft hearth";mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",0);
+        mat.SetOverrideTag("RenderType","Transparent");mat.renderQueue=3012;
+        mat.SetFloat("_SrcBlend",(int)BlendMode.SrcAlpha);
+        mat.SetFloat("_DstBlend",(int)BlendMode.OneMinusSrcAlpha);
+        mat.SetFloat("_SrcBlendAlpha",1);mat.SetFloat("_DstBlendAlpha",(int)BlendMode.OneMinusSrcAlpha);
+        mat.SetFloat("_ZWrite",0);mat.SetFloat("_Cull",0);mat.SetFloat("_SoftParticlesEnabled",1);
+        mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");mat.EnableKeyword("_SOFTPARTICLES_ON");
+        mat.SetFloat("_SoftParticlesFarFadeDistance",.036f);
+        mat.SetVector("_SoftParticleFadeParams",new Vector4(0,1/.036f,0,0));
+        mat.SetColor("_BaseColor",new Color(4.55f,2.50f,.78f,.84f));
+        const int n=128;
+        var tex=new Texture2D(n,n,TextureFormat.RGBA32,true,true);
+        for(int y=0;y<n;y++)for(int x=0;x<n;x++){
+            float t=(y+.5f)/n,u=(x+.5f)/n-.5f;
+            float bend=.32f*t*(Mathf.PerlinNoise(.57f,t*4.4f)-.5f);
+            float r=Mathf.Abs(u-bend)/(.043f+.32f*(1-t));
+            float f=Mathf.Clamp01(1-r*r-1.88f*(t-.34f)*(t-.34f)+.49f*(Mathf.PerlinNoise(u*7+5,t*8)-.5f));
+            tex.SetPixel(x,y,new Color(1,.34f+.66f*f,.26f+.74f*f,f*f*Mathf.Clamp01(t*6)));
+        }
+        tex.Apply();tex.wrapMode=TextureWrapMode.Clamp;
+        var dest="Assets/Resources/SoftHearth.mat";
+        AssetDatabase.CreateAsset(mat,dest);AssetDatabase.AddObjectToAsset(tex,mat);mat.SetTexture("_BaseMap",tex);
+        EditorUtility.SetDirty(mat);AssetDatabase.SaveAssets();
+
+    }
+#endif
+    static ParticleSystem ps;
+    static float last;
+    public static void Init(Transform holder)
+    {
+        holder.GetComponent<MeshRenderer>().enabled=false;
+        var g=new GameObject("URP hearth study");
+        g.transform.SetParent(holder,false);
+        g.transform.position=new Vector3(6.618f,13.522f,-7.965f);
+        g.transform.rotation=Quaternion.identity;
+        ps=g.AddComponent<ParticleSystem>();
+        ps.Stop(true,ParticleSystemStopBehavior.StopEmittingAndClear);
+        ps.randomSeed=10417;
+        var m=ps.main;m.playOnAwake=false;m.maxParticles=96;
+        m.startLifetime=new ParticleSystem.MinMaxCurve(.37f,.77f);
+        m.startSpeed=0;m.startSize3D=true;
+        m.startSizeX=new ParticleSystem.MinMaxCurve(.124f,.283f);
+        m.startSizeY=new ParticleSystem.MinMaxCurve(.22f,.54f);
+        m.startSizeZ=.17f;
+        m.startRotation=new ParticleSystem.MinMaxCurve(-.34f,.34f);
+        var v=ps.velocityOverLifetime;v.enabled=true;
+        v.x=new ParticleSystem.MinMaxCurve(-.082f,.079f);v.y=new ParticleSystem.MinMaxCurve(.53f,1.04f);
+        v.z=new ParticleSystem.MinMaxCurve(-.19f,.19f);
+        var noise=ps.noise;noise.enabled=true;noise.strength=.146f;noise.frequency=2.18f;
+        var sh=ps.shape;sh.enabled=true;sh.shapeType=ParticleSystemShapeType.Box;
+        sh.scale=new Vector3(.175f,.032f,.53f);
+        var size=ps.sizeOverLifetime;size.enabled=true;
+        size.size=new ParticleSystem.MinMaxCurve(1,new AnimationCurve(new Keyframe(0,.37f),new Keyframe(.34f,1.25f),new Keyframe(1,.06f)));
+        var co=ps.colorOverLifetime;co.enabled=true;
+        var gr=new Gradient();
+        gr.SetKeys(new[]{new GradientColorKey(new Color(1,.41f,.11f),0),new GradientColorKey(new Color(1,.89f,.6f),.32f),new GradientColorKey(new Color(1,.12f,.021f),1)},
+           new[]{new GradientAlphaKey(.18f,0),new GradientAlphaKey(.96f,.24f),new GradientAlphaKey(0,1)});
+        co.color=gr;
+        var emission=ps.emission;emission.enabled=true;emission.rateOverTime=103f;
+        var r=ps.GetComponent<ParticleSystemRenderer>();r.sharedMaterial=Resources.Load<Material>("SoftHearth");
+        r.renderMode=ParticleSystemRenderMode.Billboard;r.sortMode=ParticleSystemSortMode.Distance;
+        r.shadowCastingMode=ShadowCastingMode.Off;
+        ps.Simulate(1.25f,true,true,false);last=4;
+    }
+    public static void Advance(float t)
+    {
+        if(!ps)return;
+        if(t<last)ps.Simulate(1.25f,true,true,false);
+        if(t>last)ps.Simulate(t-last,true,false,false);
+        last=t;
+    }
+}

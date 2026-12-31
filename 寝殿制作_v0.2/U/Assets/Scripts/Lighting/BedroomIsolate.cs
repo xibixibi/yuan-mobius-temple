@@ -27,7 +27,23 @@ public partial class LoopWalker
         touring=automated=true;
         hud=expanded=showDebug=showMarks=torch.enabled=false;
         Application.runInBackground=true;
-        StartCoroutine(EnvSession(BedroomIsolation(dir,set)));
+        if(PalaceAssembly.Active){
+            // The old four-bit masks address channels in legacy radiance volumes.
+            // Modern R01 uses the same reversible diagnostics as -palaceProof.
+            var rows=new List<string>();
+            foreach(var hour in new[]{"day","night"})
+            {
+                if(set!="dirt")for(int mode=1;mode<=13;mode++){
+                    string marker=mode==9?"hand":"";
+                    rows.Add($"diag{mode:D2}_entry_{marker}{hour} 0 15.31 14.53 0 5 15.3414 71 13 0");
+                    rows.Add($"diag{mode:D2}_beddoor_{marker}{hour} 0 4.4 14.858 0 15.31 15.14 71 13.93 0");
+                }
+                if(set!="light")foreach(var face in new[]{"front","back"})for(int dirt=0;dirt<=4;dirt++)
+                    rows.Add($"{face}_dirt{dirt}_{hour} 0 15.31 14.53 0 5 15.3414 71 13 {dirt}");
+            }
+            File.WriteAllLines(Path.Combine(dir,"positions.tsv"),rows);
+            StartCoroutine(EnvSession(PalaceFrames(dir)));
+        } else StartCoroutine(EnvSession(BedroomIsolation(dir,set)));
         return true;
     }
 
@@ -195,8 +211,8 @@ public partial class LoopWalker
                            (!early && (!live || !S.Prefiltered || S.MirrorEdge!=256)))
                             throw new InvalidOperationException("Isolate state mismatch "+series+" "+pose.key);
                         var active=all.Where(l=>l.isActiveAndEnabled && l.intensity>0).ToArray();
-                        if(active.Length!=(hand?5:4) || active.Any(l=>l.type!=LightType.Point || l.range>5.001f))
-                            throw new InvalidOperationException("Unexpected point budget");
+                        if(!active.All(ValidSource) || active.Contains(torch)!=hand)
+                            throw new InvalidOperationException("Invalid legacy light state");
                         var points=ids.Select(id=>active.Single(l=>l.name=="R01_灯_"+id)).ToArray();
                         void Shot(string pass,int bits=15,int cut=0)
                         {

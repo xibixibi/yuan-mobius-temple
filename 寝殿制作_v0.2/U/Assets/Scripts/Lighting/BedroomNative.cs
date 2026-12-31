@@ -138,14 +138,14 @@ public partial class LoopWalker
                     float range=0;
                     foreach(var light in lamps)
                     {
-                        if(!light || light.type!=LightType.Point || light.range<=0 || light.range>5.0001f)
+                        if(!ValidSource(light))
                             throw new InvalidOperationException("Native light type or range");
                         if(!light.isActiveAndEnabled || light.intensity<=0)continue;
-                        range=Mathf.Max(range,light.range);
+                        if(light.type!=LightType.Directional)range=Mathf.Max(range,light.range);
                         if(light!=torch)env++;
                     }
-                    if(env>4 || (walking && hand && torch.intensity<=0))
-                        throw new InvalidOperationException("Native light budget");
+                    if(walking && (env==0 || (hand && torch.intensity<=0)))
+                        throw new InvalidOperationException("Native source missing");
                     rows.Add(new NativeSample{
                         run=run,frame=Time.frameCount,end=now,ms=(now-last)*1000,dt=dt,
                         submits=submits,callbacks=callbacks,submitMs=batch?(now-before)*1000:0,

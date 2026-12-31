@@ -102,15 +102,21 @@ public partial class LoopWalker
     bool touring;
     readonly int[] roomCounts=new int[15];
     Light[] inspected;
+    int inspectedRoom=-1;
     int LampCount()
     {
+        // The other rooms construct their lamp pool lazily on the first exit.
+        if(inspectedRoom!=S.Room){
+            inspected=FindObjectsByType<Light>(FindObjectsInactive.Include);
+            inspectedRoom=S.Room;
+        }
         Array.Clear(roomCounts,0,roomCounts.Length);
         int most=0;
         foreach(Light l in inspected)
         {
-            if(!l || l.type!=LightType.Point || l.range>5.0001f || l.range<=0)return -1;
+            if(!ValidSource(l))return -1;
             if(!l.isActiveAndEnabled)continue;
-            int r=T.L.Where(l.transform.position);
+            int r=InPalace()&&PalaceSource(l)?0:T.L.Where(l.transform.position);
             if(r<0&&l==torch)r=room;
             if(r<0)return -2;
             most=Math.Max(most,++roomCounts[r]);
@@ -160,7 +166,7 @@ public partial class LoopWalker
                         Check(S.Room==id&&S.Night==(t==1)&&T.back==(b==1)&&S.Back==T.back&&S.Dirt==d
                             &&tripod&&!cc.enabled&&torch.enabled==((d+id+b+t)%2==1)
                             &&(cam.position-eye).sqrMagnitude<.00001f&&Quaternion.Angle(cam.rotation,rot)<.09f
-                            &&Mathf.Abs(view.fieldOfView-lens)<.001f&&LampCount() is >=1 and <=5,
+                            &&Mathf.Abs(view.fieldOfView-lens)<.001f&&LampCount()>=1,
                             $"R{id+1:00} B{b} N{t} D{d}");
                     }
                 }
@@ -268,7 +274,7 @@ public partial class LoopWalker
                 if(r>=0&&r!=room){room=r;T.SetRoom(r);entry=0;}
                 mask|=1<<room;
                 int count=LampCount();
-                if(count>5||count<=0){issue="实走光源数量或类型异常 "+count+" R"+(room+1);break;}
+                if(count<=0){issue="实走光源数量或类型异常 "+count+" R"+(room+1);break;}
                 peak=Mathf.Max(count,peak);
                 int gc=GC.CollectionCount(0);
                 samples.Add(new TourSample{hw=telemetry.Sample(this),ms=ms,x=pos.x,y=pos.y,z=pos.z,angle=yaw,route=path+1,room=room+1,

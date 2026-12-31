@@ -1,0 +1,38 @@
+--- a/Assets/Editor/PalaceBuild.cs
++++ b/Assets/Editor/PalaceBuild.cs
+@@ -24,6 +24,7 @@
+             string path="Assets/Resources/PalaceKeep"+n+".mat";
+             if(!AssetDatabase.LoadAssetAtPath<Material>(path))AssetDatabase.CreateAsset(new Material(shader),path);
+         }
++        HearthStudy.Prepare();
+         AssetDatabase.SaveAssets();
+         string exe=Path.GetFullPath("Build/PalaceNative/Game/圆与莫比乌斯环_环境重制.exe");
+         Directory.CreateDirectory(Path.GetDirectoryName(exe));
+--- a/Assets/Scripts/PalaceAssembly.cs
++++ b/Assets/Scripts/PalaceAssembly.cs
+@@ -260,6 +260,7 @@
+             r.lightProbeUsage=LightProbeUsage.Off;
+             r.reflectionProbeUsage=ReflectionProbeUsage.BlendProbes;
+             r.motionVectorGenerationMode=MotionVectorGenerationMode.ForceNoMotion;
++            if(item.key=="Embers")HearthStudy.Init(g.transform);
+         }
+         var west=shell.Find("PC_PortalL");
+         var east=shell.Find("PC_PortalR");
+--- a/Assets/Scripts/PalaceProof.cs
++++ b/Assets/Scripts/PalaceProof.cs
+@@ -235,6 +235,7 @@
+             while(f++<(filmFrame>0?0:3)||!S.Ready){if(Time.realtimeSinceStartupAsDouble>until)throw new TimeoutException("R01 light");yield return null;}
+             yield return null;
+             Physics.SyncTransforms();
++            HearthStudy.Advance((float)S.CaptureTime);
+             if(p.steps.Length>0)foreach(var cupboard in T.temple.GetComponentsInChildren<PalaceCupboard>()){
+                 foreach(string leaf in new[]{"PC_Hinge0","PC_Hinge1"}){
+                     var l=cupboard.transform.Find(leaf);var io=l.InverseTransformPoint(eyePt);
+@@ -285,6 +286,7 @@
+                             var watch=V(6.26f,7.965f+1.7f*yaw,14.7f+.88f*Mathf.Sin(2*a));
+                             cam.SetPositionAndRotation(track,Quaternion.LookRotation(watch-track));
+                         }
++                        HearthStudy.Advance((float)S.CaptureTime);
+                         RenderPipeline.SubmitRenderRequest(view,req);
+                         yield return null;
+                         double now=Time.realtimeSinceStartupAsDouble;

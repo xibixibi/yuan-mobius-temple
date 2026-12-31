@@ -1,3 +1,5 @@
+// Retired. Kept as source for the archived build only.
+#if YUAN_ARCHIVED_LIGHTING
 using System;
 using System.IO;
 using System.Threading.Tasks;
@@ -154,3 +156,5 @@ internal static partial class BedroomLightBake
         Debug.Log($"R01_BOUNCE samples={populated} near={receivers} lit={lit} seconds={timer.Elapsed.TotalSeconds:F1}");
     }
 }
+
+#endif

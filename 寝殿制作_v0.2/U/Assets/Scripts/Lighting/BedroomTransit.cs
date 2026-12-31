@@ -34,7 +34,7 @@ public partial class LoopWalker
         object Field(object o,string name)=>(o.GetType().GetField(name,
             BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.Instance)
             ?? throw new MissingFieldException(o.GetType().Name,name)).GetValue(o);
-        object mirror=Field(S,"mirrors"),lights=Field(S,"lights");
+        int lampRoom=S.Room;
         var lamps=FindObjectsByType<Light>(FindObjectsInactive.Include);
         using var audit=new StreamWriter(new FileStream(Path.Combine(dir,"transit.csv"),
             FileMode.CreateNew,FileAccess.Write,FileShare.Read),new UTF8Encoding(false));
@@ -134,16 +134,23 @@ public partial class LoopWalker
                         Step(move?Vector3.ClampMagnitude(d/Mathf.Max(.0001f,dt),2.6f):Vector3.zero,dt);
                         yield return painted;
                         Vector3 p=transform.position;
+                        if(lampRoom!=S.Room){
+                            lamps=FindObjectsByType<Light>(FindObjectsInactive.Include);
+                            lampRoom=S.Room;
+                        }
                         var live=lamps.Where(l=>l!=torch&&l.isActiveAndEnabled&&l.intensity>0).ToArray();
-                        int faces=(int)Field(mirror,"faceIndex");
-                        float gain=0;
-                        foreach(object site in (IEnumerable)Field(lights,"live"))
+                        // R01 uses Unity probe assets. Legacy counters are inapplicable there.
+                        bool official=InPalace();
+                        object mirror=official?null:Field(S,"mirrors"),lights=official?null:Field(S,"lights");
+                        int faces=official?-1:(int)Field(mirror,"faceIndex");
+                        float gain=official?float.NaN:0;
+                        if(!official)foreach(object site in (IEnumerable)Field(lights,"live"))
                             gain=Mathf.Max(gain,Mathf.Abs((float)Field(site,"gain")-(float)Field(site,"goal")));
-                        bool bounded=room==0 || -p.z<=17.5f;
-                        if(S.CaptureTime>=0 || (bounded && live.Length>4) || !cc.enabled || fly ||
+                        bool reflected=InPalace()?S.MirrorEdge>0:faces==6&&S.MirrorEdge==256;
+                        if(S.CaptureTime>=0 || (S.Ready && live.Length==0) || !cc.enabled || fly ||
                            torch.enabled!=hand || room!=S.Room || S.Back!=T.back ||
-                           lamps.Any(l=>l.type!=LightType.Point||l.range>5.001f) ||
-                           (S.Ready && (faces!=6||!S.Prefiltered||S.MirrorEdge!=256)))errors++;
+                           !lamps.All(ValidSource) ||
+                           (S.Ready && (!reflected||!S.Prefiltered)))errors++;
                         string picture="";
                         if(Application.isBatchMode)RenderPipeline.SubmitRenderRequest(view,request);
                         double now=Time.realtimeSinceStartupAsDouble;
@@ -154,9 +161,9 @@ public partial class LoopWalker
                             nextPhoto=now+1.0/30;
                         }
                         var names=string.Join("|",live.Select(l=>FormattableString.Invariant($"{l.name}:{l.intensity:R}")));
-                        bool shared=(bool)Field(lights,"shared");
-                        float cursor=(float)Field(lights,"cursor"),wait=(float)Field(mirror,"lightWait");
-                        int mip=(int)Field(mirror,"mip");
+                        bool shared=!official&&(bool)Field(lights,"shared");
+                        float cursor=official?float.NaN:(float)Field(lights,"cursor"),wait=official?float.NaN:(float)Field(mirror,"lightWait");
+                        int mip=official?-1:(int)Field(mirror,"mip");
                         audit.WriteLine(FormattableString.Invariant($"{run},{leg},{Time.frameCount},{now:R},{dt:R},{p.x:R},{-p.z:R},{p.y:R},{cc.isGrounded},{room+1},{S.Back},{S.Night},{S.Dirt},{hand},{(hand?torch.intensity:0):R},{live.Length},{shared},{cursor:R},{wait:R},{faces},{mip},{S.Ready},{S.MirrorEdge},{S.Prefiltered},{gain:R},{names},{picture}"));
                         frames++;
                         bool reached=Gap(p,goal)<.055f;

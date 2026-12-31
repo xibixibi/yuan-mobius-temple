@@ -15,6 +15,11 @@ Shader "Yuan/Glass"
             #pragma vertex vg
             #pragma fragment fg
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "ChapelIrradiance.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
@@ -30,7 +35,7 @@ Shader "Yuan/Glass"
                 float key : TEXCOORD3;
             };
 
-            Vary vg(float3 v:POSITION, float3 normalOS:NORMAL)
+            Vary vg(float3 v:POSITION, float3 normalOS:NORMAL, float2 cut:TEXCOORD0)
             {
                 Vary o;
                 float3 p = TransformObjectToWorld(v);
@@ -39,6 +44,14 @@ Shader "Yuan/Glass"
                 // The FBX has coincident front/back faces. Choose the same inward
                 // normal on both, including the oblique bays of R01 and R07.
                 float3 n = TransformObjectToWorldNormal(normalOS);
+                if (_Mode == 7) {
+                    // Only the new R01 canopy uses individually cut glass.
+                    // Both surfaces and all returns have outward normals.
+                    o.n = n;
+                    o.uv = cut;
+                    o.key = 0;
+                    return o;
+                }
                 float endWall = (_Mode == 3 || p.z < -115) ? 1 : -1;
                 float side = abs(n.x) > .05 ? -p.x*n.x : endWall*n.z;
                 n *= side < 0 ? -1 : 1;
@@ -195,10 +208,84 @@ Shader "Yuan/Glass"
                 return SAMPLE_TEXTURE3D_LOD(_YVault,sampler_YVault,uvw,0);
             }
 
+            // VLTGlass. Actual H-section cames and bezel cast the shadows.
+            // UV.x indexes a colour pot, UV.y varies with each blown sheet.
+            // Keep the cut pattern fixed while reflecting the moving room.
+            half4 Lantern(Vary i, float3 v, float3 n)
+            {
+                float2 q = i.p.xz + float2(0,8.5);
+                float r = length(q);
+                float pixel = max(.0001, length(fwidth(q))*.707107);
+                float pot = round(i.uv.x);
+                float seed = i.uv.y;
+                float2 glassUV = q + seed * float2(.713,1.1);
+                float4 sheet = YGrain(glassUV*float2(.208,.126));
+                float4 stria = YGrain(glassUV*float2(.74,.233)+.048*sheet.rg);
+                float4 colour = YGrain(glassUV*.038+.131);
+                float3 drift = float3(sheet.g-.5,0,sheet.r-.5)*.16
+                             + float3(stria.g-.5,0,stria.r-.5)*.061;
+                float3 N = normalize(n+drift);
+                float cosine = saturate(abs(dot(v,N)));
+                float F = .042+.958*pow(1-cosine,5);
+                float depth = .35 + .25*seed + .52*sheet.g;
+                float3 opal = lerp(float3(1.24,1.059,.777),float3(.441,.729,1.04),
+                                   smoothstep(.024,.575,r+.032*(sheet.r-.5)));
+                // Silver stain on the central crown glass. An eight-cusped
+                // grisaille aureole, with a pearl reserve behind the knot.
+                float angle = atan2(q.y,q.x+.000001);
+                float petal = .5+.5*cos(angle*8);
+                float halo = .403 + .095*petal + .003*(sheet.g-.5);
+                float width = max(.002,pixel);
+                float distanceToPaint = min(abs(r-halo),abs(r-.519));
+                float paint = saturate(.5+(.0038-distanceToPaint)/width)*saturate(.0076/width);
+                float wash = smoothstep(-.016,.021,r-halo);
+                opal *= lerp(1.0, float3(.628,.747,.907), wash);
+                opal = lerp(opal,float3(.743,.382,.092),paint*.83);
+                float3 tint = pot<.5 ? opal :
+                              pot<1.5 ? float3(1.22,.87,.411) :
+                              pot<2.5 ? float3(.176,.571,.882) :
+                              pot<3.5 ? float3(.036,.112,.403) :
+                              pot<4.5 ? float3(1.31,.485,.061) :
+                              pot<5.5 ? float3(.623,.063,.076) : float3(.093,.157,.534);
+                // Paint fired into the eight amber flames, inside their
+                // shared lead outline. Use the pane footprint so narrow
+                // lines soften in standing and moving views.
+                if (pot==4 && r<.943) {
+                    float a = angle-.78539816*round(angle*1.27323954);
+                    float2 star = abs(r*float2(cos(a),sin(a))-float2(.799,0));
+                    float2 u = star*float2(1,1.37);
+                    float major = max(u.x,u.y)+3.9*min(u.x,u.y)-.077;
+                    float minor = .707107*(u.x+u.y+4.2*abs(u.x-u.y))-.047;
+                    float dist = min(major,minor)*.272;
+                    float stain = 1-smoothstep(-width,width,dist);
+                    float rim = saturate(.5+(.0022-abs(dist))/width)*saturate(.0044/width);
+                    tint = lerp(tint,float3(1.53,1.12,.447),stain);
+                    tint = lerp(tint,float3(.433,.131,.039),rim);
+                }
+                // A thicker rim, a softer illuminated centre, and colour
+                // pooling along ripples in a single sheet of pot metal.
+                float scatter = .80 + .20*seed + .29*(sheet.r-.42)
+                              + .114*(stria.b-.5) + .42*(colour.b-.47);
+                float loss = depth*(.15+.45*(1-cosine))+.33*smoothstep(.962,1.07,r);
+                tint *= scatter*exp2(-loss*(1.28-.72*saturate(tint)));
+                // The exterior is beyond the room shell. Transmit the same
+                // incident sky as the scene lights through the fired pigments.
+                // This pass has no shadow caster: the lead and stone cast the
+                // real opening's shadows. No painted projection on the floor.
+                float dust = saturate(.25*_YGrime)*(.17+.23*smoothstep(.47,.82,sheet.g));
+                float3 transmitted = R01SourceVisible(3) ? tint*_R01SkyWindow.rgb*(1-dust) : 0;
+                float3 reflected = 0;
+                if (_R01Diagnostic < .5 || _R01Diagnostic >= 10)
+                    reflected = GlossyEnvironmentReflection(reflect(-v,N),i.p,.21+.16*dust,1,
+                                                             GetNormalizedScreenSpaceUV(i.cs));
+                return half4(lerp(transmitted, reflected, F),1);
+            }
+
             half4 fg(Vary i):SV_Target
             {
                 float3 n = normalize(i.n);
                 float3 v = GetWorldSpaceNormalizeViewDir(i.p);
+                UNITY_BRANCH if (_Mode == 7) return Lantern(i,v,n);
                 float4 ripple = YGrain(i.uv*float2(.237,.154));
                 float4 field = YGrain(i.uv*float2(.034,.024)+.317);
                 Pane g;
@@ -214,6 +301,15 @@ Shader "Yuan/Glass"
                 float edge = (1-smoothstep(width,width+.028,g.seam))*close;
                 float bevel = saturate(1-abs(g.seam-width*.67)/(width*.33))*close;
 
+                UNITY_BRANCH if (R01Interior(i.p))
+                {
+                    float3 transmitted = R01SourceVisible(3) ? g.light * _R01SkyWindow.rgb : 0;
+                    float reflected = .04+.96*pow(1-saturate(abs(dot(v,n))),5);
+                    float3 probe = 0;
+                    if (_R01Diagnostic < .5 || _R01Diagnostic >= 10)
+                        probe = GlossyEnvironmentReflection(reflect(-v,n),i.p,.24,1,GetNormalizedScreenSpaceUV(i.cs));
+                    return half4(lerp(transmitted*(1-lead),probe,reflected),1);
+                }
                 // G squared is diffuse window light; B carries the aperture mask. Stay
                 // inside the wall, away from the unused outer volume texels.
                 float3 inner = i.p+.82*n;
@@ -224,12 +320,6 @@ Shader "Yuan/Glass"
                 float dust = saturate(.25*_YGrime)*(.105+.26*edge+.24*smoothstep(.42,.8,field.g));
                 float fresnel = Ysq(1-saturate(abs(dot(v,n))));
                 float3 glass = g.light*opening*sheet*(1-dust)*(1-.32*edge-.26*fresnel);
-                // A few pale quarries on the moon-facing side of the bedchamber.
-                // Reuse pane variation and transmission, never add window emission.
-                if (i.p.z > -16.45 && i.p.y>14 && _Mode!=1) {
-                    float pale=smoothstep(.45,.72,field.g+.24*(ripple.r-.5));
-                    glass*=1+_YNight*pale*(.12+.36*i.key)*float3(.46,.81,1.0);
-                }
                 // A cold reverse-side cast keeps the same glass and lead pattern.
                 glass = lerp(glass,glass.bgr*float3(.64,.89,1.12),.45*_YuanBack);
 

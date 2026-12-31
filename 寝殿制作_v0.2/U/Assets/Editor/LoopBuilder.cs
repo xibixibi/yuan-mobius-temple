@@ -141,11 +141,12 @@ public static class LoopBuilder
         if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-checkBedroomWicks")>=0)
             AssetDatabase.ImportAsset("Assets/Environment/Models/Env09.fbx",
                 ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        PalaceLightBake.CheckReflections(PalaceLightBake.Validate());
         Scene();
         const string scene="Assets/Scenes/神殿环境.unity";
         string target=Path.GetFullPath("Build/Win64/圆与莫比乌斯环_环境重制.exe");
         Directory.CreateDirectory(Path.GetDirectoryName(target));
-        var rep=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
+        var rep=PalaceBuild.BuildPlayer(new BuildPlayerOptions{
             scenes=new[]{scene},locationPathName=target,target=BuildTarget.StandaloneWindows64,
             options=BuildOptions.CompressWithLz4
         });

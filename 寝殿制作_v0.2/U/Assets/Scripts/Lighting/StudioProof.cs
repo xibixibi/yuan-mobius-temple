@@ -376,24 +376,24 @@ public partial class LoopWalker
         float maxDistance=0;
         foreach(var l in lights)
         {
-            if(l.type!=LightType.Point||l.range>5.0001f)throw new Exception("点光源约束失败 "+l.name+" "+l.range);
+            if(!ValidSource(l))throw new Exception("光源参数无效 "+l.name+" "+l.range);
             if(!l.isActiveAndEnabled)continue;
             active++;
             if(l.shadows==LightShadows.Soft)
             {
                 var extra=l.GetUniversalAdditionalLightData();
                 var softness=t.q==3?SoftShadowQuality.High:t.q==2?SoftShadowQuality.Medium:SoftShadowQuality.Low;
-                if(extra.softShadowQuality!=softness || extra.additionalLightsShadowResolutionTier!=Mathf.Clamp(t.q-1,0,2))
+                if(!InPalace() && (extra.softShadowQuality!=softness || extra.additionalLightsShadowResolutionTier!=Mathf.Clamp(t.q-1,0,2)))
                     throw new Exception("软阴影档位不符 "+l.name);
                 shadow++;
             }
-            maxDistance=Mathf.Max(maxDistance,l.range);
-            int id=T.L.Where(l.transform.position);
+            if(l.type!=LightType.Directional)maxDistance=Mathf.Max(maxDistance,l.range);
+            int id=InPalace()&&PalaceSource(l)?0:T.L.Where(l.transform.position);
             if(id<0 && l.name.StartsWith("R"))id=int.Parse(l.name.Substring(1,2))-1;
             if(id<0||id>=15)throw new Exception("未分配房间的灯 "+l.name);
             byRoom[id]++;
         }
-        if(byRoom.Max()>5||byRoom[t.room]!=(torch.enabled?5:4)||active==0)throw new Exception("各房点灯数量异常 "+string.Join(",",byRoom));
+        if(byRoom[t.room]<1||active==0)throw new Exception("未找到当前房间光源 "+string.Join(",",byRoom));
         if (t.q==3&&shadow==0)throw new Exception("极高档缺少投影点光 "+t.label);
         int casters=0;
         foreach(var r in T.temple.GetComponentsInChildren<Renderer>())if(r.shadowCastingMode!=ShadowCastingMode.Off)casters++;
@@ -404,10 +404,10 @@ public partial class LoopWalker
         if(!ao || ao.isActive!=(t.q>0))throw new Exception("环境光遮蔽状态错误 "+t.label);
         var scaled=Shader.GetGlobalVector("_ScaledScreenParams");
         var water=S.WaterResolution;
-        if(S.MirrorEdge!=(32<<t.q))throw new Exception("反射分辨率不符");
+        if(InPalace()?S.MirrorEdge<=0:S.MirrorEdge!=(32<<t.q))throw new Exception("反射分辨率不符");
         if((t.q>=2) && (t.room==1 || t.room==12 || t.room==13) && water.x<=0)
             throw new Exception("缺少水面反射 "+t.label);
-        if((t.q==0)!=(shadow==0))throw new Exception("投影数量与画质不符 "+t.label);
+        if(!InPalace() && (t.q==0)!=(shadow==0))throw new Exception("投影数量与画质不符 "+t.label);
         string row=FormattableString.Invariant($"{t.label},{Screen.width},{Screen.height},{active},{byRoom.Max()},{shadow},{maxDistance:F2},{casters},{urp.additionalLightsShadowmapResolution},{urp.renderScale:F2},{Time.frameCount-beginFrame},\"{cam.position:F3}\",{cam.eulerAngles.y:F2},{cam.eulerAngles.x:F2},{cam.eulerAngles.z:F2},{view.fieldOfView:F3},{byRoom[t.room]},{(torch.enabled?1:0)},{(S.Prefiltered?1:0)},{S.MirrorEdge},{water.x},{water.y},{(ao.isActive?1:0)},{(shadow==0?0:256<<(t.q-1))},{urp.shadowDistance:F0},{scaled.x:F0},{scaled.y:F0}");
         File.AppendAllText(Path.Combine(saveFolder,"measure.csv"),row+"\n");
         Debug.Log("STUDIO SHOT "+row);

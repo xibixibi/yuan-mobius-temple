@@ -51,6 +51,8 @@ Shader "Yuan/EnvironmentTissue"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -60,6 +62,7 @@ Shader "Yuan/EnvironmentTissue"
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "RoomPBR.hlsl"
             float4 _YHand;
             struct Vary
             {
@@ -152,6 +155,18 @@ Shader "Yuan/EnvironmentTissue"
                 float det = dot(dx, rx);
                 float3 grad = (ddx(micro) * rx + ddy(micro) * ry) * sign(det) / max(abs(det),1e-10);
                 float3 normal = normalize(N - grad * rsqrt(1 + 24 * dot(grad, grad)));
+
+                // These membranes animate at their attachments. TEXCOORD1
+                // stores compliance, so they use Unity Light Probes exclusively.
+                UNITY_BRANCH if(R01Interior(P))
+                {
+                    SurfaceData tissueSurface = (SurfaceData)0;
+                    tissueSurface.albedo = color;
+                    tissueSurface.alpha = 1;
+                    tissueSurface.occlusion = contact;
+                    tissueSurface.smoothness = clamp(gloss,.12,.89);
+                    return RoomPBR(P,i.cs,normal,N,V,float2(0,0),tissueSurface);
+                }
 
                 // Geometry and local grain stay put. Only the irradiance lookup is
                 // unmirrored, exactly as in the approved Stone forward pass.

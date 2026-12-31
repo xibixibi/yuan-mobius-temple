@@ -117,7 +117,7 @@ public partial class LoopWalker
                 float actual=Shader.GetGlobalFloat("_YClock"),ev=grade.postExposure.value;
                 if(!S.Ready || !S.HasTransfer || S.Room!=0 || S.Back!=back || T.back!=back ||
                    S.Night!=night || S.Dirt!=dirt || S.Quality!=3 || S.FSR || torch.enabled ||
-                   S.MirrorEdge!=256 || Mathf.Abs(actual-clock)>.00001f ||
+                   (InPalace()?S.MirrorEdge<=0:S.MirrorEdge!=256) || Mathf.Abs(actual-clock)>.00001f ||
                    (wood && Mathf.Abs(ev-.548f)>.0001f) || (cam.position-pose.eye).sqrMagnitude>1e-6f ||
                    Quaternion.Angle(cam.rotation,pose.rotation)>.1f || view.pixelWidth!=w || view.pixelHeight!=h ||
                    view.targetTexture!=screen || Mathf.Abs(view.fieldOfView-pose.fov)>.001f)

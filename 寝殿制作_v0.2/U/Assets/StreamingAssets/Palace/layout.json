@@ -1,6 +1,363 @@
 {
  "items": [
   {
+   "key": "Springers",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "Springers_0",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "NicheTrim",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "NicheTrim_1",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    2.822673,
+    13.0,
+    -1.685465
+   ],
+   "q": [
+    0.0,
+    0.1950903,
+    0.0,
+    0.9807853
+   ],
+   "label": "AtticBase_2",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    6.814535,
+    13.0,
+    -5.677327
+   ],
+   "q": [
+    0.0,
+    0.5555702,
+    0.0,
+    0.8314696
+   ],
+   "label": "AtticBase_3",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    6.814535,
+    13.0,
+    -11.322673
+   ],
+   "q": [
+    0.0,
+    0.8314696,
+    0.0,
+    0.5555702
+   ],
+   "label": "AtticBase_4",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    2.822673,
+    13.0,
+    -15.314535
+   ],
+   "q": [
+    0.0,
+    0.9807853,
+    0.0,
+    0.1950903
+   ],
+   "label": "AtticBase_5",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    -2.822673,
+    13.0,
+    -15.314535
+   ],
+   "q": [
+    0.0,
+    0.9807853,
+    0.0,
+    -0.1950903
+   ],
+   "label": "AtticBase_6",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    -6.814535,
+    13.0,
+    -11.322673
+   ],
+   "q": [
+    0.0,
+    0.8314696,
+    0.0,
+    -0.5555702
+   ],
+   "label": "AtticBase_7",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    -6.814535,
+    13.0,
+    -5.677327
+   ],
+   "q": [
+    0.0,
+    0.5555702,
+    0.0,
+    -0.8314696
+   ],
+   "label": "AtticBase_8",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "AtticBase",
+   "p": [
+    -2.822673,
+    13.0,
+    -1.685465
+   ],
+   "q": [
+    0.0,
+    0.1950903,
+    0.0,
+    -0.9807853
+   ],
+   "label": "AtticBase_9",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "SouthPortal",
+   "p": [
+    0.0,
+    13.0,
+    -16.04
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "SouthPortal_10",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "PortaL",
+   "p": [
+    -0.98,
+    13.034,
+    -16.04
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "PortalL",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "PortaR",
+   "p": [
+    0.98,
+    13.034,
+    -16.04
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "PortalR",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join0",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "Join0_13",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join1",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "label": "Join1_14",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join1",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "Join1_15",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join1",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    -0.3826834,
+    0.0,
+    0.9238795
+   ],
+   "label": "Join1_16",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join2",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "Join2_17",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join3",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    -0.9238795,
+    0.0,
+    0.3826834
+   ],
+   "label": "Join3_18",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join5",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "label": "Join5_19",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "Join4",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.9238795,
+    0.0,
+    0.3826834
+   ],
+   "label": "Join4_20",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
    "key": "Apron",
    "p": [
     0.0,
@@ -13,7 +370,7 @@
     0.0,
     1.0
    ],
-   "label": "Apron_0",
+   "label": "Apron_21",
    "fixedShell": true,
    "unlit": true
   },
@@ -30,7 +387,7 @@
     0.0,
     1.0
    ],
-   "label": "Steps_1",
+   "label": "Steps_22",
    "fixedShell": true,
    "unlit": false
   },
@@ -47,7 +404,7 @@
     0.0,
     1.0
    ],
-   "label": "Stories_2",
+   "label": "Stories_23",
    "fixedShell": false,
    "unlit": true
   },
@@ -64,7 +421,7 @@
     0.0,
     0.3863085
    ],
-   "label": "Service_3",
+   "label": "Service_24",
    "fixedShell": true,
    "unlit": false
   },
@@ -81,9 +438,128 @@
     0.0,
     0.3863085
    ],
-   "label": "Service_4",
+   "label": "Service_25",
    "fixedShell": true,
    "unlit": false
+  },
+  {
+   "key": "Votive",
+   "p": [
+    6.106,
+    13.359,
+    -10.967
+   ],
+   "q": [
+    0.0,
+    0.8290376,
+    0.0,
+    0.5591929
+   ],
+   "label": "Votive_26",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "VotiveGlass",
+   "p": [
+    6.106,
+    13.359,
+    -10.967
+   ],
+   "q": [
+    0.0,
+    0.8290376,
+    0.0,
+    0.5591929
+   ],
+   "label": "VotiveGlass_27",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "LivingWick",
+   "p": [
+    6.106,
+    14.169,
+    -10.967
+   ],
+   "q": [
+    0.0,
+    0.8290376,
+    0.0,
+    0.5591929
+   ],
+   "label": "LivingWick_28",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "Rubric",
+   "p": [
+    1.95,
+    13.0,
+    -14.1
+   ],
+   "q": [
+    0.0,
+    0.9747941,
+    0.0,
+    0.2231064
+   ],
+   "label": "Rubric",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "Wick",
+   "p": [
+    2.174357,
+    14.964,
+    -14.079358
+   ],
+   "q": [
+    0.0,
+    0.9747941,
+    0.0,
+    0.2231064
+   ],
+   "label": "RuleCandle0",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "Wick",
+   "p": [
+    1.984362,
+    15.015,
+    -14.171135
+   ],
+   "q": [
+    0.0,
+    0.9747941,
+    0.0,
+    0.2231064
+   ],
+   "label": "RuleCandle1",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "Wick",
+   "p": [
+    1.794368,
+    14.971,
+    -14.262913
+   ],
+   "q": [
+    0.0,
+    0.9747941,
+    0.0,
+    0.2231064
+   ],
+   "label": "RuleCandle2",
+   "fixedShell": false,
+   "unlit": true
   },
   {
    "key": "LampFoot",
@@ -98,7 +574,7 @@
     0.0,
     0.5591929
    ],
-   "label": "LampFoot_5",
+   "label": "LampFoot_33",
    "fixedShell": false,
    "unlit": false
   },
@@ -115,7 +591,7 @@
     0.0,
     0.1391731
    ],
-   "label": "SconceCleat_6",
+   "label": "SconceCleat_34",
    "fixedShell": false,
    "unlit": false
   },
@@ -132,7 +608,7 @@
     0.0,
     0.1391731
    ],
-   "label": "SconceCleat_7",
+   "label": "SconceCleat_35",
    "fixedShell": false,
    "unlit": false
   },
@@ -149,7 +625,7 @@
     0.0,
     0.2672384
    ],
-   "label": "Ledger_8",
+   "label": "Ledger_36",
    "fixedShell": false,
    "unlit": false
   },
@@ -166,7 +642,7 @@
     0.0,
     0.9238795
    ],
-   "label": "TextileCleats_9",
+   "label": "TextileCleats_37",
    "fixedShell": false,
    "unlit": false
   },
@@ -183,7 +659,7 @@
     0.0,
     0.2706004
    ],
-   "label": "PanelCleats_10",
+   "label": "PanelCleats_38",
    "fixedShell": false,
    "unlit": false
   },
@@ -200,11 +676,11 @@
     0.0,
     1.0
    ],
-   "label": "F01_11",
+   "label": "F01_39",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
-    3.0220000743865967,
+    3.063852310180664,
     0.863,
     2.0,
     2.0
@@ -223,16 +699,16 @@
     0.0,
     1.0
    ],
-   "label": "F02_12",
+   "label": "F02_40",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "D01",
+   "key": "BedArt",
    "p": [
     0.0,
-    16.891,
-    -2.754
+    13.338,
+    -4.15
    ],
    "q": [
     0.0,
@@ -240,26 +716,77 @@
     0.0,
     1.0
    ],
-   "label": "D01_13",
+   "label": "BedArt_41",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "BannerRod",
+   "key": "ArtBayLavabo",
    "p": [
-    0.0,
-    16.891,
-    -2.754
+    -5.152988,
+    13.0,
+    -3.47141
    ],
    "q": [
     0.0,
+    -0.3883199,
     0.0,
-    0.0,
-    1.0
+    0.9215246
    ],
-   "label": "BannerRod_14",
+   "label": "ArtBayLavabo_42",
    "fixedShell": false,
    "unlit": false
+  },
+  {
+   "key": "ArtBaySpecchio",
+   "p": [
+    -7.2,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "ArtBaySpecchio_43",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "Wick",
+   "p": [
+    -6.642883,
+    14.803,
+    -9.300994
+   ],
+   "q": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "GlassWick-1",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "Wick",
+   "p": [
+    -6.642213,
+    14.803,
+    -7.69347
+   ],
+   "q": [
+    0.0,
+    -0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "GlassWick1",
+   "fixedShell": false,
+   "unlit": true
   },
   {
    "key": "D06",
@@ -274,7 +801,7 @@
     0.0,
     0.9945219
    ],
-   "label": "D06_15",
+   "label": "D06_46",
    "fixedShell": false,
    "unlit": false
   },
@@ -291,7 +818,7 @@
     0.0,
     1.0
    ],
-   "label": "D05_16",
+   "label": "D05_47",
    "fixedShell": false,
    "unlit": false
   },
@@ -308,7 +835,7 @@
     0.0,
     0.7071068
    ],
-   "label": "D07_17",
+   "label": "D07_48",
    "fixedShell": false,
    "unlit": false
   },
@@ -325,7 +852,7 @@
     0.0,
     1.0
    ],
-   "label": "F03_18",
+   "label": "F03_49",
    "fixedShell": false,
    "unlit": true,
    "imprint": [
@@ -348,12 +875,12 @@
     0.0,
     1.0
    ],
-   "label": "L01_19",
+   "label": "L01_50",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "L02",
+   "key": "ShortTaper0",
    "p": [
     -1.686,
     14.237,
@@ -361,11 +888,11 @@
    ],
    "q": [
     0.0,
+    -0.4771588,
     0.0,
-    0.0,
-    1.0
+    0.8788171
    ],
-   "label": "L02_20",
+   "label": "ShortTaper0_51",
    "fixedShell": false,
    "unlit": false
   },
@@ -373,7 +900,7 @@
    "key": "Wick",
    "p": [
     -1.686,
-    14.415,
+    14.396,
     -3.57
    ],
    "q": [
@@ -382,7 +909,7 @@
     0.0,
     1.0
    ],
-   "label": "Wick_21",
+   "label": "Wick_52",
    "fixedShell": false,
    "unlit": true
   },
@@ -399,7 +926,7 @@
     0.0,
     1.0
    ],
-   "label": "D05_22",
+   "label": "D05_53",
    "fixedShell": false,
    "unlit": false
   },
@@ -416,7 +943,7 @@
     0.0,
     0.7071068
    ],
-   "label": "D07_23",
+   "label": "D07_54",
    "fixedShell": false,
    "unlit": false
   },
@@ -433,7 +960,7 @@
     0.0,
     1.0
    ],
-   "label": "F03_24",
+   "label": "F03_55",
    "fixedShell": false,
    "unlit": true,
    "imprint": [
@@ -456,12 +983,12 @@
     0.0,
     1.0
    ],
-   "label": "L01_25",
+   "label": "L01_56",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "L02",
+   "key": "ShortTaper1",
    "p": [
     1.686,
     14.237,
@@ -469,11 +996,11 @@
    ],
    "q": [
     0.0,
+    0.9304176,
     0.0,
-    0.0,
-    1.0
+    0.3665012
    ],
-   "label": "L02_26",
+   "label": "ShortTaper1_57",
    "fixedShell": false,
    "unlit": false
   },
@@ -481,7 +1008,7 @@
    "key": "Wick",
    "p": [
     1.686,
-    14.415,
+    14.378,
     -3.57
    ],
    "q": [
@@ -490,7 +1017,7 @@
     0.0,
     1.0
    ],
-   "label": "Wick_27",
+   "label": "Wick_58",
    "fixedShell": false,
    "unlit": true
   },
@@ -507,7 +1034,7 @@
     0.0,
     0.5548444
    ],
-   "label": "Cabinet_28",
+   "label": "Cabinet_59",
    "fixedShell": false,
    "unlit": false
   },
@@ -558,7 +1085,7 @@
     0.0,
     0.5548444
    ],
-   "label": "D04_31",
+   "label": "D04_62",
    "fixedShell": false,
    "unlit": false
   },
@@ -575,7 +1102,7 @@
     0.0,
     0.7071068
    ],
-   "label": "F06_32",
+   "label": "F06_63",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -598,7 +1125,7 @@
     0.0,
     0.7071068
    ],
-   "label": "F12_33",
+   "label": "F12_64",
    "fixedShell": false,
    "unlit": false
   },
@@ -615,7 +1142,7 @@
     0.0,
     0.777146
    ],
-   "label": "B05_34",
+   "label": "B05_65",
    "fixedShell": false,
    "unlit": false
   },
@@ -632,7 +1159,7 @@
     0.0,
     0.777146
    ],
-   "label": "S09_35",
+   "label": "S09_66",
    "fixedShell": false,
    "unlit": false
   },
@@ -649,7 +1176,7 @@
     0.0,
     0.777146
    ],
-   "label": "S08_36",
+   "label": "S08_67",
    "fixedShell": false,
    "unlit": false
   },
@@ -666,7 +1193,7 @@
     0.0,
     0.777146
    ],
-   "label": "S10_37",
+   "label": "S10_68",
    "fixedShell": false,
    "unlit": false
   },
@@ -683,7 +1210,7 @@
     0.0,
     0.777146
    ],
-   "label": "P12_38",
+   "label": "P12_69",
    "fixedShell": false,
    "unlit": false
   },
@@ -700,7 +1227,7 @@
     0.0,
     0.9215246
    ],
-   "label": "F05_39",
+   "label": "F05_70",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -723,7 +1250,7 @@
     0.0,
     0.9215246
    ],
-   "label": "S01_40",
+   "label": "S01_71",
    "fixedShell": false,
    "unlit": false
   },
@@ -740,7 +1267,7 @@
     0.0,
     0.9215246
    ],
-   "label": "S02_41",
+   "label": "S02_72",
    "fixedShell": false,
    "unlit": false
   },
@@ -757,7 +1284,7 @@
     0.0,
     0.9215246
    ],
-   "label": "S03_42",
+   "label": "S03_73",
    "fixedShell": false,
    "unlit": false
   },
@@ -774,7 +1301,7 @@
     0.0,
     0.9215246
    ],
-   "label": "B04_43",
+   "label": "B04_74",
    "fixedShell": false,
    "unlit": false
   },
@@ -791,7 +1318,7 @@
     0.0,
     0.9215246
    ],
-   "label": "S05_44",
+   "label": "S05_75",
    "fixedShell": false,
    "unlit": false
   },
@@ -808,7 +1335,7 @@
     0.0,
     0.9215246
    ],
-   "label": "L03_45",
+   "label": "L03_76",
    "fixedShell": false,
    "unlit": false
   },
@@ -825,7 +1352,7 @@
     0.0,
     0.9483237
    ],
-   "label": "D11_46",
+   "label": "D11_77",
    "fixedShell": false,
    "unlit": false
   },
@@ -842,11 +1369,11 @@
     0.0,
     0.9238795
    ],
-   "label": "F13_47",
+   "label": "F13_78",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
-    3.4529099464416504,
+    3.458218812942505,
     0.482,
     1.0,
     2.0
@@ -865,7 +1392,7 @@
     0.0167623,
     0.9460239
    ],
-   "label": "Cushion_48",
+   "label": "Cushion_79",
    "fixedShell": false,
    "unlit": false
   },
@@ -882,7 +1409,7 @@
     0.0200281,
     0.9226134
    ],
-   "label": "D08_49",
+   "label": "D08_80",
    "fixedShell": false,
    "unlit": false
   },
@@ -899,7 +1426,7 @@
     0.0232049,
     0.8951033
    ],
-   "label": "Cushion_50",
+   "label": "Cushion_81",
    "fixedShell": false,
    "unlit": false
   },
@@ -916,7 +1443,7 @@
     0.0,
     0.9238795
    ],
-   "label": "D02_51",
+   "label": "D02_82",
    "fixedShell": false,
    "unlit": false
   },
@@ -933,11 +1460,11 @@
     0.0,
     0.9807853
    ],
-   "label": "F10_52",
+   "label": "F10_83",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
-    1.0460000038146973,
+    0.9714019298553467,
     0.562,
     2.0,
     0.0
@@ -956,7 +1483,7 @@
     0.0,
     0.9238795
    ],
-   "label": "S12_53",
+   "label": "S12_84",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -979,7 +1506,7 @@
     0.0,
     0.9238795
    ],
-   "label": "B06_54",
+   "label": "B06_85",
    "fixedShell": false,
    "unlit": false
   },
@@ -996,7 +1523,7 @@
     0.0,
     0.9238795
    ],
-   "label": "B07_55",
+   "label": "B07_86",
    "fixedShell": false,
    "unlit": false
   },
@@ -1013,7 +1540,7 @@
     0.0,
     0.9238795
    ],
-   "label": "B08_56",
+   "label": "B08_87",
    "fixedShell": false,
    "unlit": false
   },
@@ -1030,7 +1557,7 @@
     0.0,
     0.8141155
    ],
-   "label": "F14_57",
+   "label": "F14_88",
    "fixedShell": false,
    "unlit": false
   },
@@ -1047,7 +1574,7 @@
     0.0,
     0.8141155
    ],
-   "label": "F15_58",
+   "label": "F15_89",
    "fixedShell": false,
    "unlit": false
   },
@@ -1064,7 +1591,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L12_59",
+   "label": "L12_90",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -1087,7 +1614,7 @@
     0.0,
     0.7071068
    ],
-   "label": "Flue_60",
+   "label": "Flue_91",
    "fixedShell": false,
    "unlit": false
   },
@@ -1104,7 +1631,24 @@
     0.0,
     0.7071068
    ],
-   "label": "BayCarving_61",
+   "label": "BayCarving_92",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "HearthRelief",
+   "p": [
+    6.37,
+    13.024,
+    -7.965
+   ],
+   "q": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "HearthRelief_93",
    "fixedShell": false,
    "unlit": false
   },
@@ -1121,7 +1665,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L10_62",
+   "label": "L10_94",
    "fixedShell": false,
    "unlit": false
   },
@@ -1138,7 +1682,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L11_63",
+   "label": "L11_95",
    "fixedShell": false,
    "unlit": false
   },
@@ -1155,7 +1699,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L15_64",
+   "label": "L15_96",
    "fixedShell": false,
    "unlit": false
   },
@@ -1164,7 +1708,7 @@
    "p": [
     6.58,
     13.398,
-    -7.965
+    -7.937
    ],
    "q": [
     0.0,
@@ -1172,7 +1716,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L14_65",
+   "label": "L14_97",
    "fixedShell": false,
    "unlit": false
   },
@@ -1181,7 +1725,7 @@
    "p": [
     6.731,
     13.398,
-    -7.965
+    -8.008
    ],
    "q": [
     0.0,
@@ -1189,7 +1733,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L14_66",
+   "label": "L14_98",
    "fixedShell": false,
    "unlit": false
   },
@@ -1206,7 +1750,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L14_67",
+   "label": "L14_99",
    "fixedShell": false,
    "unlit": false
   },
@@ -1223,7 +1767,7 @@
     0.0,
     0.7071068
    ],
-   "label": "L13_68",
+   "label": "L13_100",
    "fixedShell": false,
    "unlit": false
   },
@@ -1240,7 +1784,7 @@
     -0.0123407,
     0.7069991
    ],
-   "label": "L08_69",
+   "label": "L08_101",
    "fixedShell": false,
    "unlit": false
   },
@@ -1257,15 +1801,15 @@
     -0.0123407,
     0.7069991
    ],
-   "label": "L09_70",
+   "label": "L09_102",
    "fixedShell": false,
    "unlit": false
   },
   {
    "key": "Embers",
    "p": [
-    6.48,
-    13.498,
+    6.655,
+    13.268,
     -7.965
    ],
    "q": [
@@ -1274,24 +1818,7 @@
     0.0,
     0.7071068
    ],
-   "label": "Embers_71",
-   "fixedShell": false,
-   "unlit": true
-  },
-  {
-   "key": "Embers",
-   "p": [
-    6.567,
-    13.436,
-    -7.745
-   ],
-   "q": [
-    0.0,
-    0.809017,
-    0.0,
-    0.5877853
-   ],
-   "label": "Embers_72",
+   "label": "Embers_103",
    "fixedShell": false,
    "unlit": true
   },
@@ -1308,7 +1835,7 @@
     0.0,
     0.822144
    ],
-   "label": "F08_73",
+   "label": "F08_104",
    "fixedShell": false,
    "unlit": false
   },
@@ -1325,7 +1852,7 @@
     0.0,
     0.8598523
    ],
-   "label": "P06_74",
+   "label": "P06_105",
    "fixedShell": false,
    "unlit": false
   },
@@ -1342,7 +1869,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio05_75",
+   "label": "Folio05_106",
    "fixedShell": false,
    "unlit": false
   },
@@ -1359,7 +1886,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio07_76",
+   "label": "Folio07_107",
    "fixedShell": false,
    "unlit": false
   },
@@ -1376,7 +1903,7 @@
     0.0,
     0.8006929
    ],
-   "label": "P01_77",
+   "label": "P01_108",
    "fixedShell": false,
    "unlit": false
   },
@@ -1393,7 +1920,7 @@
     0.0,
     0.8186231
    ],
-   "label": "P01_78",
+   "label": "P01_109",
    "fixedShell": false,
    "unlit": false
   },
@@ -1410,7 +1937,7 @@
     0.0,
     0.8452368
    ],
-   "label": "P01_79",
+   "label": "P01_110",
    "fixedShell": false,
    "unlit": false
   },
@@ -1427,7 +1954,7 @@
     0.0,
     0.8415108
    ],
-   "label": "P07_80",
+   "label": "P07_111",
    "fixedShell": false,
    "unlit": false
   },
@@ -1444,7 +1971,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio01_81",
+   "label": "Folio01_112",
    "fixedShell": false,
    "unlit": false
   },
@@ -1461,7 +1988,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio02_82",
+   "label": "Folio02_113",
    "fixedShell": false,
    "unlit": false
   },
@@ -1478,7 +2005,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio06_83",
+   "label": "Folio06_114",
    "fixedShell": false,
    "unlit": false
   },
@@ -1495,7 +2022,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio08_84",
+   "label": "Folio08_115",
    "fixedShell": false,
    "unlit": false
   },
@@ -1512,7 +2039,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio05_85",
+   "label": "Folio05_116",
    "fixedShell": false,
    "unlit": false
   },
@@ -1529,7 +2056,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio10_86",
+   "label": "Folio10_117",
    "fixedShell": false,
    "unlit": false
   },
@@ -1546,7 +2073,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio11_87",
+   "label": "Folio11_118",
    "fixedShell": false,
    "unlit": false
   },
@@ -1563,7 +2090,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio03_88",
+   "label": "Folio03_119",
    "fixedShell": false,
    "unlit": false
   },
@@ -1580,7 +2107,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio04_89",
+   "label": "Folio04_120",
    "fixedShell": false,
    "unlit": false
   },
@@ -1597,7 +2124,7 @@
     0.0,
     0.7581343
    ],
-   "label": "L03_90",
+   "label": "L03_121",
    "fixedShell": false,
    "unlit": false
   },
@@ -1614,7 +2141,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio06_91",
+   "label": "Folio06_122",
    "fixedShell": false,
    "unlit": false
   },
@@ -1631,7 +2158,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio09_92",
+   "label": "Folio09_123",
    "fixedShell": false,
    "unlit": false
   },
@@ -1648,7 +2175,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio07_93",
+   "label": "Folio07_124",
    "fixedShell": false,
    "unlit": false
   },
@@ -1665,7 +2192,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio10_94",
+   "label": "Folio10_125",
    "fixedShell": false,
    "unlit": false
   },
@@ -1682,7 +2209,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio08_95",
+   "label": "Folio08_126",
    "fixedShell": false,
    "unlit": false
   },
@@ -1699,7 +2226,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio01_96",
+   "label": "Folio01_127",
    "fixedShell": false,
    "unlit": false
   },
@@ -1716,7 +2243,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio02_97",
+   "label": "Folio02_128",
    "fixedShell": false,
    "unlit": false
   },
@@ -1733,7 +2260,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio07_98",
+   "label": "Folio07_129",
    "fixedShell": false,
    "unlit": false
   },
@@ -1750,7 +2277,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio11_99",
+   "label": "Folio11_130",
    "fixedShell": false,
    "unlit": false
   },
@@ -1767,7 +2294,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio09_100",
+   "label": "Folio09_131",
    "fixedShell": false,
    "unlit": false
   },
@@ -1784,7 +2311,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio04_101",
+   "label": "Folio04_132",
    "fixedShell": false,
    "unlit": false
   },
@@ -1801,7 +2328,7 @@
     0.0,
     0.822144
    ],
-   "label": "Folio03_102",
+   "label": "Folio03_133",
    "fixedShell": false,
    "unlit": false
   },
@@ -1818,7 +2345,7 @@
     0.0,
     0.6327053
    ],
-   "label": "F08_103",
+   "label": "F08_134",
    "fixedShell": false,
    "unlit": false
   },
@@ -1835,7 +2362,7 @@
     0.0,
     0.6327053
    ],
-   "label": "P01_104",
+   "label": "P01_135",
    "fixedShell": false,
    "unlit": false
   },
@@ -1852,7 +2379,7 @@
     0.0,
     0.601491
    ],
-   "label": "P01_105",
+   "label": "P01_136",
    "fixedShell": false,
    "unlit": false
   },
@@ -1869,7 +2396,7 @@
     0.0,
     0.6593458
    ],
-   "label": "P07_106",
+   "label": "P07_137",
    "fixedShell": false,
    "unlit": false
   },
@@ -1886,7 +2413,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio04_107",
+   "label": "Folio04_138",
    "fixedShell": false,
    "unlit": false
   },
@@ -1903,7 +2430,7 @@
     0.0,
     0.6327053
    ],
-   "label": "P13_108",
+   "label": "P13_139",
    "fixedShell": false,
    "unlit": false
   },
@@ -1920,7 +2447,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio08_109",
+   "label": "Folio08_140",
    "fixedShell": false,
    "unlit": false
   },
@@ -1937,7 +2464,7 @@
     0.0,
     0.6038526
    ],
-   "label": "P01_110",
+   "label": "P01_141",
    "fixedShell": false,
    "unlit": false
   },
@@ -1954,7 +2481,7 @@
     0.0,
     0.627925
    ],
-   "label": "P01_111",
+   "label": "P01_142",
    "fixedShell": false,
    "unlit": false
   },
@@ -1971,7 +2498,7 @@
     0.0,
     0.6645435
    ],
-   "label": "P01_112",
+   "label": "P01_143",
    "fixedShell": false,
    "unlit": false
   },
@@ -1988,7 +2515,7 @@
     0.0,
     0.9949685
    ],
-   "label": "P07_113",
+   "label": "P07_144",
    "fixedShell": false,
    "unlit": false
   },
@@ -2005,7 +2532,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio03_114",
+   "label": "Folio03_145",
    "fixedShell": false,
    "unlit": false
   },
@@ -2022,7 +2549,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio12_115",
+   "label": "Folio12_146",
    "fixedShell": false,
    "unlit": false
   },
@@ -2039,7 +2566,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio06_116",
+   "label": "Folio06_147",
    "fixedShell": false,
    "unlit": false
   },
@@ -2056,7 +2583,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio10_117",
+   "label": "Folio10_148",
    "fixedShell": false,
    "unlit": false
   },
@@ -2073,7 +2600,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio07_118",
+   "label": "Folio07_149",
    "fixedShell": false,
    "unlit": false
   },
@@ -2090,7 +2617,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio01_119",
+   "label": "Folio01_150",
    "fixedShell": false,
    "unlit": false
   },
@@ -2107,7 +2634,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio02_120",
+   "label": "Folio02_151",
    "fixedShell": false,
    "unlit": false
   },
@@ -2124,7 +2651,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio05_121",
+   "label": "Folio05_152",
    "fixedShell": false,
    "unlit": false
   },
@@ -2141,7 +2668,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio09_122",
+   "label": "Folio09_153",
    "fixedShell": false,
    "unlit": false
   },
@@ -2158,7 +2685,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio11_123",
+   "label": "Folio11_154",
    "fixedShell": false,
    "unlit": false
   },
@@ -2175,7 +2702,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio04_124",
+   "label": "Folio04_155",
    "fixedShell": false,
    "unlit": false
   },
@@ -2192,7 +2719,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio12_125",
+   "label": "Folio12_156",
    "fixedShell": false,
    "unlit": false
   },
@@ -2209,7 +2736,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio08_126",
+   "label": "Folio08_157",
    "fixedShell": false,
    "unlit": false
   },
@@ -2226,7 +2753,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio10_127",
+   "label": "Folio10_158",
    "fixedShell": false,
    "unlit": false
   },
@@ -2243,7 +2770,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio05_128",
+   "label": "Folio05_159",
    "fixedShell": false,
    "unlit": false
   },
@@ -2260,7 +2787,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio03_129",
+   "label": "Folio03_160",
    "fixedShell": false,
    "unlit": false
   },
@@ -2277,7 +2804,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio11_130",
+   "label": "Folio11_161",
    "fixedShell": false,
    "unlit": false
   },
@@ -2294,7 +2821,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio09_131",
+   "label": "Folio09_162",
    "fixedShell": false,
    "unlit": false
   },
@@ -2311,7 +2838,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio07_132",
+   "label": "Folio07_163",
    "fixedShell": false,
    "unlit": false
   },
@@ -2328,7 +2855,7 @@
     0.0,
     0.6327053
    ],
-   "label": "Folio06_133",
+   "label": "Folio06_164",
    "fixedShell": false,
    "unlit": false
   },
@@ -2345,7 +2872,7 @@
     0.0,
     0.7071068
    ],
-   "label": "F09_134",
+   "label": "F09_165",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -2368,7 +2895,7 @@
     0.0,
     0.7489557
    ],
-   "label": "F16_135",
+   "label": "F16_166",
    "fixedShell": false,
    "unlit": false
   },
@@ -2385,7 +2912,7 @@
     0.0,
     0.6427876
    ],
-   "label": "Fold_136",
+   "label": "Fold_167",
    "fixedShell": false,
    "unlit": false
   },
@@ -2402,7 +2929,7 @@
     0.0,
     0.7071068
    ],
-   "label": "P05_137",
+   "label": "P05_168",
    "fixedShell": false,
    "unlit": false
   },
@@ -2419,7 +2946,7 @@
     0.1470158,
     0.6916548
    ],
-   "label": "P02_138",
+   "label": "P02_169",
    "fixedShell": false,
    "unlit": false
   },
@@ -2436,7 +2963,7 @@
     0.0,
     0.7071068
    ],
-   "label": "P04_139",
+   "label": "P04_170",
    "fixedShell": false,
    "unlit": false
   },
@@ -2453,7 +2980,7 @@
     0.0,
     0.7547096
    ],
-   "label": "P08_140",
+   "label": "P08_171",
    "fixedShell": false,
    "unlit": false
   },
@@ -2470,7 +2997,7 @@
     -0.5125875,
     0.5539319
    ],
-   "label": "P03_141",
+   "label": "P03_172",
    "fixedShell": false,
    "unlit": false
   },
@@ -2487,7 +3014,7 @@
     0.0,
     0.6819984
    ],
-   "label": "P15_142",
+   "label": "P15_173",
    "fixedShell": false,
    "unlit": false
   },
@@ -2504,7 +3031,7 @@
     0.0,
     0.7253744
    ],
-   "label": "P16_143",
+   "label": "P16_174",
    "fixedShell": false,
    "unlit": false
   },
@@ -2521,7 +3048,7 @@
     0.0,
     0.5664062
    ],
-   "label": "P10_144",
+   "label": "P10_175",
    "fixedShell": false,
    "unlit": false
   },
@@ -2538,7 +3065,7 @@
     0.0,
     0.7431448
    ],
-   "label": "P14_145",
+   "label": "P14_176",
    "fixedShell": false,
    "unlit": false
   },
@@ -2555,7 +3082,7 @@
     0.0,
     0.6293204
    ],
-   "label": "P01_146",
+   "label": "P01_177",
    "fixedShell": false,
    "unlit": false
   },
@@ -2572,7 +3099,7 @@
     0.0,
     0.6946584
    ],
-   "label": "P09_147",
+   "label": "P09_178",
    "fixedShell": false,
    "unlit": false
   },
@@ -2589,12 +3116,12 @@
     0.0,
     1.0
    ],
-   "label": "L01_148",
+   "label": "L01_179",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "L02",
+   "key": "ShortTaper2",
    "p": [
     4.725,
     13.982,
@@ -2602,11 +3129,11 @@
    ],
    "q": [
     0.0,
+    0.2419219,
     0.0,
-    0.0,
-    1.0
+    0.9702957
    ],
-   "label": "L02_149",
+   "label": "ShortTaper2_180",
    "fixedShell": false,
    "unlit": false
   },
@@ -2614,7 +3141,7 @@
    "key": "Wick",
    "p": [
     4.725,
-    14.16,
+    14.152,
     -10.397
    ],
    "q": [
@@ -2623,7 +3150,7 @@
     0.0,
     1.0
    ],
-   "label": "Wick_150",
+   "label": "Wick_181",
    "fixedShell": false,
    "unlit": true
   },
@@ -2640,7 +3167,7 @@
     0.0,
     0.2706004
    ],
-   "label": "F07_151",
+   "label": "F07_182",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -2663,7 +3190,7 @@
     0.0,
     0.2706004
    ],
-   "label": "S07_152",
+   "label": "S07_183",
    "fixedShell": false,
    "unlit": false,
    "imprint": [
@@ -2686,7 +3213,7 @@
     0.0,
     0.2706004
    ],
-   "label": "S14_153",
+   "label": "S14_184",
    "fixedShell": false,
    "unlit": false
   },
@@ -2703,7 +3230,7 @@
     0.0,
     0.2706004
    ],
-   "label": "S06_154",
+   "label": "S06_185",
    "fixedShell": false,
    "unlit": false
   },
@@ -2720,7 +3247,7 @@
     0.0,
     0.2706004
    ],
-   "label": "S13_155",
+   "label": "S13_186",
    "fixedShell": false,
    "unlit": false
   },
@@ -2737,7 +3264,7 @@
     0.0,
     0.2706004
    ],
-   "label": "S15_156",
+   "label": "S15_187",
    "fixedShell": false,
    "unlit": false
   },
@@ -2754,7 +3281,24 @@
     0.0,
     0.2706004
    ],
-   "label": "D03_157",
+   "label": "D03_188",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "TriptychFrame",
+   "p": [
+    -3.681454,
+    14.591,
+    -14.53119
+   ],
+   "q": [
+    0.0,
+    -0.9626917,
+    0.0,
+    0.2706004
+   ],
+   "label": "TriptychFrame_189",
    "fixedShell": false,
    "unlit": false
   },
@@ -2771,7 +3315,7 @@
     0.0,
     0.2706004
    ],
-   "label": "P11_158",
+   "label": "P11_190",
    "fixedShell": false,
    "unlit": false
   },
@@ -2788,7 +3332,7 @@
     0.0,
     0.2706004
    ],
-   "label": "L06_159",
+   "label": "L06_191",
    "fixedShell": false,
    "unlit": false
   },
@@ -2805,7 +3349,7 @@
     0.0,
     0.2672384
    ],
-   "label": "F11_160",
+   "label": "F11_192",
    "fixedShell": false,
    "unlit": false
   },
@@ -2822,7 +3366,7 @@
     0.0,
     0.1822355
    ],
-   "label": "S04_161",
+   "label": "S04_193",
    "fixedShell": false,
    "unlit": false
   },
@@ -2839,7 +3383,7 @@
     0.0,
     0.2672384
    ],
-   "label": "S05_162",
+   "label": "S05_194",
    "fixedShell": false,
    "unlit": false
   },
@@ -2856,7 +3400,7 @@
     0.0,
     0.2672384
    ],
-   "label": "S05_163",
+   "label": "S05_195",
    "fixedShell": false,
    "unlit": false
   },
@@ -2873,7 +3417,7 @@
     0.0,
     0.2672384
    ],
-   "label": "S11_164",
+   "label": "S11_196",
    "fixedShell": false,
    "unlit": false
   },
@@ -2890,7 +3434,7 @@
     0.0,
     0.2672384
    ],
-   "label": "L07_165",
+   "label": "L07_197",
    "fixedShell": false,
    "unlit": false
   },
@@ -2907,7 +3451,7 @@
     0.0,
     0.2672384
    ],
-   "label": "L05_166",
+   "label": "L05_198",
    "fixedShell": false,
    "unlit": false
   },
@@ -2924,7 +3468,7 @@
     0.0,
     0.2840153
    ],
-   "label": "P07_167",
+   "label": "P07_199",
    "fixedShell": false,
    "unlit": false
   },
@@ -2941,7 +3485,7 @@
     0.0,
     0.2672384
    ],
-   "label": "S15_168",
+   "label": "S15_200",
    "fixedShell": false,
    "unlit": false
   },
@@ -2958,12 +3502,12 @@
     0.0,
     0.1391731
    ],
-   "label": "L04_169",
+   "label": "L04_201",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "Wick",
+   "key": "OilWick",
    "p": [
     -1.984589,
     15.122,
@@ -2975,7 +3519,7 @@
     0.0,
     0.1391731
    ],
-   "label": "Wick_170",
+   "label": "OilWick_202",
    "fixedShell": false,
    "unlit": true
   },
@@ -2992,12 +3536,12 @@
     0.0,
     0.1391731
    ],
-   "label": "L04_171",
+   "label": "L04_203",
    "fixedShell": false,
    "unlit": false
   },
   {
-   "key": "Wick",
+   "key": "OilWick",
    "p": [
     1.984589,
     15.122,
@@ -3009,12 +3553,467 @@
     0.0,
     0.1391731
    ],
-   "label": "Wick_172",
+   "label": "OilWick_204",
    "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "WardrobeReturns",
+   "p": [
+    -5.765448,
+    13.024,
+    -10.899924
+   ],
+   "q": [
+    0.0,
+    -0.8319541,
+    0.0,
+    0.5548444
+   ],
+   "label": "WardrobeReturns_205",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "BookReturns",
+   "p": [
+    6.335251,
+    13.024,
+    -6.118736
+   ],
+   "q": [
+    0.0,
+    0.5692795,
+    0.0,
+    0.822144
+   ],
+   "label": "BookReturns_206",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "BookReturns",
+   "p": [
+    6.63213,
+    13.024,
+    -9.849322
+   ],
+   "q": [
+    0.0,
+    0.7743926,
+    0.0,
+    0.6327053
+   ],
+   "label": "BookReturns_207",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "DeskApron",
+   "p": [
+    4.516,
+    13.024,
+    -9.757
+   ],
+   "q": [
+    0.0,
+    0.7071068,
+    0.0,
+    0.7071068
+   ],
+   "label": "DeskApron_208",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "FaldstoolTrim",
+   "p": [
+    3.678,
+    13.024,
+    -10.097
+   ],
+   "q": [
+    0.0,
+    -0.7660444,
+    0.0,
+    0.6427876
+   ],
+   "label": "FaldstoolTrim_209",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "ChairBack",
+   "p": [
+    3.727,
+    13.024,
+    -9.397
+   ],
+   "q": [
+    0.0,
+    -0.66262,
+    0.0,
+    0.7489557
+   ],
+   "label": "ChairBack_210",
+   "fixedShell": false,
+   "unlit": false
+  },
+  {
+   "key": "MoonFrame",
+   "p": [
+    2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "MoonFrame_211",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "PolarJewel",
+   "p": [
+    2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "PolarJewel_212",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "BoundJewel",
+   "p": [
+    2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "BoundJewel_213",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "MoonFrame",
+   "p": [
+    -2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    -0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "MoonFrame_214",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "PolarJewelWest",
+   "p": [
+    -2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    -0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "PolarJewelWest_215",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "BoundJewelWest",
+   "p": [
+    -2.04945,
+    15.84,
+    -1.75446
+   ],
+   "q": [
+    0.0,
+    -0.1469463,
+    0.0,
+    0.9891445
+   ],
+   "label": "BoundJewelWest_216",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.529177,
+    13.51727,
+    -10.777728
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "Vigil0",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.618718,
+    13.557254,
+    -10.606827
+   ],
+   "q": [
+    0.0,
+    0.2672384,
+    0.0,
+    0.9636305
+   ],
+   "label": "Vigil1",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.515268,
+    13.492215,
+    -10.665334
+   ],
+   "q": [
+    0.0,
+    0.5150381,
+    0.0,
+    0.8571673
+   ],
+   "label": "Vigil2",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.398978,
+    13.461901,
+    -10.731596
+   ],
+   "q": [
+    0.0,
+    0.7253744,
+    0.0,
+    0.6883546
+   ],
+   "label": "Vigil3",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.451039,
+    13.469077,
+    -10.552022
+   ],
+   "q": [
+    0.0,
+    0.8829476,
+    0.0,
+    0.4694716
+   ],
+   "label": "Vigil4",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.27894,
+    13.54273,
+    -11.397087
+   ],
+   "q": [
+    0.0,
+    0.976296,
+    0.0,
+    0.2164396
+   ],
+   "label": "Vigil5",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.224632,
+    13.565764,
+    -11.582224
+   ],
+   "q": [
+    0.0,
+    0.9986295,
+    0.0,
+    -0.052336
+   ],
+   "label": "Vigil6",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.190859,
+    13.472444,
+    -11.468275
+   ],
+   "q": [
+    0.0,
+    0.9483237,
+    0.0,
+    -0.3173047
+   ],
+   "label": "Vigil7",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.153237,
+    13.440174,
+    -11.339828
+   ],
+   "q": [
+    0.0,
+    0.8290376,
+    0.0,
+    -0.5591929
+   ],
+   "label": "Vigil8",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "OilWick",
+   "p": [
+    6.065943,
+    13.474325,
+    -11.505167
+   ],
+   "q": [
+    0.0,
+    0.649448,
+    0.0,
+    -0.760406
+   ],
+   "label": "Vigil9",
+   "fixedShell": false,
+   "unlit": true
+  },
+  {
+   "key": "VLTAstrarium",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "VLTAstrarium_227",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "VLTCrown",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "VLTCrown",
+   "fixedShell": true,
+   "unlit": false
+  },
+  {
+   "key": "VLTGlass",
+   "p": [
+    0.0,
+    13.0,
+    -8.5
+   ],
+   "q": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "label": "VLTGlass",
+   "fixedShell": true,
    "unlit": true
   }
  ],
  "boxes": [
+  {
+   "name": "Reveal",
+   "p": [
+    -1.191,
+    14.242,
+    -16.04
+   ],
+   "yaw": 0,
+   "size": [
+    0.318,
+    2.46,
+    0.891
+   ],
+   "fixedShell": true
+  },
+  {
+   "name": "Reveal",
+   "p": [
+    1.191,
+    14.242,
+    -16.04
+   ],
+   "yaw": 0,
+   "size": [
+    0.318,
+    2.46,
+    0.891
+   ],
+   "fixedShell": true
+  },
   {
    "name": "Service",
    "p": [
@@ -3754,6 +4753,160 @@
  ],
  "finishes": [
   {
+   "name": "ArtBayAlabaster",
+   "tex": "ArtBayAlabaster",
+   "normal": "CutStone",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.46,
+    0,
+    0.23
+   ],
+   "kind": 3,
+   "brightness": 1
+  },
+  {
+   "name": "ArtBayRosso",
+   "tex": "ArtBayRosso",
+   "normal": "CutStone",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.46,
+    0,
+    0.23
+   ],
+   "kind": 3,
+   "brightness": 1
+  },
+  {
+   "name": "ArtBayVerde",
+   "tex": "ArtBayVerde",
+   "normal": "CutStone",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.46,
+    0,
+    0.23
+   ],
+   "kind": 3,
+   "brightness": 1
+  },
+  {
+   "name": "ArtWoodInlay",
+   "tex": "ArtWoodInlay",
+   "normal": "ArtWoodRelief",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.39,
+    0,
+    0.36
+   ],
+   "kind": 0,
+   "brightness": 1.07
+  },
+  {
+   "name": "ArtWoodWalnut",
+   "tex": "ArtWoodWalnut",
+   "normal": "CutWalnut",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0.41
+   ],
+   "kind": 5,
+   "brightness": 1.03
+  },
+  {
+   "name": "BedArt",
+   "tex": "BedArt",
+   "normal": "weftN",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.27,
+    0.76,
+    0.35
+   ],
+   "kind": 2,
+   "brightness": 1.1
+  },
+  {
+   "name": "BenchVeneer",
+   "tex": "BenchVeneer",
+   "normal": "BenchGrain",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.37,
+    0,
+    0.37
+   ],
+   "kind": 0,
+   "brightness": 1.04
+  },
+  {
+   "name": "Burnished",
+   "tex": "",
+   "normal": "hammerN",
+   "color": "ebbf75",
+   "spec": [
+    0.86,
+    0.64,
+    0,
+    0.11
+   ],
+   "kind": 18,
+   "brightness": 1
+  },
+  {
+   "name": "Cloisonne",
+   "tex": "",
+   "normal": "",
+   "color": "17324c",
+   "spec": [
+    0.55,
+    0.58,
+    0,
+    0
+   ],
+   "kind": 20,
+   "brightness": 1
+  },
+  {
+   "name": "CourtIntarsia",
+   "tex": "CourtIntarsia",
+   "normal": "CutWalnut",
+   "color": "E2DFDD",
+   "spec": [
+    0,
+    0.32,
+    0,
+    0.22
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "Dais",
+   "tex": "Dais",
+   "normal": "weftN",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.23,
+    0.51,
+    0.42
+   ],
+   "kind": 2,
+   "brightness": 0.93
+  },
+  {
    "name": "Field",
    "tex": "Field",
    "normal": "weftN",
@@ -3768,32 +4921,228 @@
    "brightness": 0.913
   },
   {
+   "name": "FolioRecto",
+   "tex": "FolioRecto",
+   "normal": "CutStone",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.22,
+    0,
+    0.14
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "GardenTriptych",
+   "tex": "GardenTriptych",
+   "normal": "CutStone",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.19,
+    0,
+    0.14
+   ],
+   "kind": 11,
+   "brightness": 0.96
+  },
+  {
+   "name": "HearthBark",
+   "tex": "HearthBark",
+   "normal": "HearthBarkN",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.14,
+    0,
+    0.68
+   ],
+   "kind": 12,
+   "brightness": 1
+  },
+  {
+   "name": "HearthCarve",
+   "tex": "HearthCarve",
+   "normal": "HearthCarveN",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.24,
+    0,
+    0.72
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "HearthCast",
+   "tex": "iron",
+   "normal": "hammerN",
+   "color": "736558",
+   "spec": [
+    0.51,
+    0.25,
+    0,
+    0.43
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "LivingLight",
+   "tex": "",
+   "normal": "",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "MaiolicaBlu",
+   "tex": "",
+   "normal": "CutStone",
+   "color": "274978",
+   "spec": [
+    0,
+    0.45,
+    0,
+    0.103
+   ],
+   "kind": 3,
+   "brightness": 1
+  },
+  {
+   "name": "MidnightGlaze",
+   "tex": "",
+   "normal": "",
+   "color": "223953",
+   "spec": [
+    0.32,
+    0.72,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "OilLight",
+   "tex": "",
+   "normal": "",
+   "color": "ffc674",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0
+   ],
+   "kind": 16,
+   "brightness": 1
+  },
+  {
    "name": "Paint0",
    "tex": "Paint0",
-   "normal": "",
+   "normal": "CutStone",
    "color": "ffffff",
    "spec": [
     0,
     0.09,
     0,
-    0
+    0.265
    ],
-   "kind": 2,
+   "kind": 11,
    "brightness": 0.957
   },
   {
    "name": "Paint1",
    "tex": "Paint1",
-   "normal": "",
+   "normal": "CutStone",
    "color": "ffffff",
    "spec": [
     0,
     0.09,
     0,
+    0.265
+   ],
+   "kind": 11,
+   "brightness": 0.957
+  },
+  {
+   "name": "PortalCourse",
+   "tex": "",
+   "normal": "",
+   "color": "89786a",
+   "spec": [
+    0,
+    0.34,
+    0,
     0
    ],
-   "kind": 2,
-   "brightness": 0.957
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "PortalInlay",
+   "tex": "PortalInlay",
+   "normal": "PortalRelief",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.39,
+    0,
+    0.34
+   ],
+   "kind": 0,
+   "brightness": 1.08
+  },
+  {
+   "name": "RiteField",
+   "tex": "RiteField",
+   "normal": "RiteCut",
+   "color": "ffffff",
+   "spec": [
+    0.42,
+    0.43,
+    0,
+    0.73
+   ],
+   "kind": 19,
+   "brightness": 1
+  },
+  {
+   "name": "RiteWax",
+   "tex": "",
+   "normal": "",
+   "color": "eed9b6",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "SilkFloss",
+   "tex": "SilkFloss",
+   "normal": "SilkTwist",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.36,
+    0.84,
+    0.68
+   ],
+   "kind": 0,
+   "brightness": 1.0
   },
   {
    "name": "T01",
@@ -3866,6 +5215,48 @@
    "brightness": 1
   },
   {
+   "name": "VLTGlass",
+   "tex": "",
+   "normal": "",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "VotiveBronze",
+   "tex": "",
+   "normal": "hammerN",
+   "color": "b07a47",
+   "spec": [
+    0.81,
+    0.366,
+    0,
+    0.042
+   ],
+   "kind": 17,
+   "brightness": 1
+  },
+  {
+   "name": "Windshield",
+   "tex": "",
+   "normal": "",
+   "color": "ffffff",
+   "spec": [
+    0,
+    0.34,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
    "name": "amber",
    "tex": "amber",
    "normal": "CutWalnut",
@@ -3894,20 +5285,6 @@
    "brightness": 1
   },
   {
-   "name": "bedrug",
-   "tex": "wine",
-   "normal": "weftN",
-   "color": "ffffff",
-   "spec": [
-    0,
-    0.17,
-    0.84,
-    0.49
-   ],
-   "kind": 2,
-   "brightness": 1
-  },
-  {
    "name": "blue",
    "tex": "blue",
    "normal": "weftN",
@@ -3922,17 +5299,31 @@
    "brightness": 1
   },
   {
+   "name": "brass",
+   "tex": "brass",
+   "normal": "hammerN",
+   "color": "ffffff",
+   "spec": [
+    0.81,
+    0.592,
+    0,
+    0.127
+   ],
+   "kind": 14,
+   "brightness": 1
+  },
+  {
    "name": "bronze",
    "tex": "bronze",
    "normal": "hammerN",
    "color": "ffffff",
    "spec": [
-    0.78,
-    0.69,
+    0.81,
+    0.592,
     0,
-    0.18
+    0.127
    ],
-   "kind": 0,
+   "kind": 13,
    "brightness": 1
   },
   {
@@ -4081,12 +5472,12 @@
    "normal": "hammerN",
    "color": "ffffff",
    "spec": [
-    0.78,
-    0.69,
+    0.81,
+    0.68,
     0,
-    0.18
+    0.127
    ],
-   "kind": 0,
+   "kind": 14,
    "brightness": 1
   },
   {
@@ -4179,19 +5570,19 @@
    "normal": "hammerN",
    "color": "ffffff",
    "spec": [
-    0.78,
-    0.47,
+    0.68,
+    0.43,
     0,
-    0.18
+    0.19
    ],
-   "kind": 0,
+   "kind": 15,
    "brightness": 1
   },
   {
    "name": "kiln",
-   "tex": "",
-   "normal": "CutStone",
-   "color": "845541",
+   "tex": "kiln",
+   "normal": "KilnN",
+   "color": "ffffff",
    "spec": [
     0,
     0.14,
@@ -4300,20 +5691,6 @@
    "brightness": 1
   },
   {
-   "name": "oak",
-   "tex": "oak",
-   "normal": "CutWalnut",
-   "color": "ffffff",
-   "spec": [
-    0,
-    0.38,
-    0,
-    0.62
-   ],
-   "kind": 5,
-   "brightness": 1.09
-  },
-  {
    "name": "ochre",
    "tex": "",
    "normal": "",
@@ -4321,6 +5698,20 @@
    "spec": [
     0,
     0.34,
+    0,
+    0
+   ],
+   "kind": 0,
+   "brightness": 1
+  },
+  {
+   "name": "oil",
+   "tex": "",
+   "normal": "",
+   "color": "5c350f",
+   "spec": [
+    0.16,
+    0.88,
     0,
     0
    ],
@@ -4592,6 +5983,48 @@
   "R01_S_CrownDossal",
   "R01_S_DossalBearings",
   "R01_S_FoldedAcanthus",
-  "R01_S_SolarSheaves"
+  "R01_S_SolarSheaves",
+  "寝殿_门套_",
+  "寝殿_门扇_",
+  "寝殿_门铁件_",
+  "寝殿_灯龛线脚_",
+  "寝殿_灯龛石壳_",
+  "寝殿_灯龛徽记_",
+  "寝殿_灯龛蜡烛_",
+  "寝殿_灯龛烛火_",
+  "R01_S_ClusteredPiersAndLeafCapitals",
+  "R01_S_OpenPlinthAndBases",
+  "R01_S_CurvedWainscot01",
+  "R01_S_CurvedWainscot02",
+  "R01_S_CurvedWainscot03",
+  "R01_S_CurvedWainscot04",
+  "R01_S_CurvedWainscot05",
+  "R01_S_CurvedWainscot06",
+  "R01_S_CurvedWainscot07",
+  "R01_S_CurvedWainscot08",
+  "寝殿_灯龛铜灯_",
+  "寝殿_灯龛火焰_",
+  "R01_C_LanternFerrules",
+  "R01_C_Rubric",
+  "R01_S_HoursShoulder",
+  "寝殿_仪轨牌",
+  "寝殿_灯芯",
+  "R01_A_PolarStarEast",
+  "R01_B_BoundStarEast",
+  "R01_S_CantileverEast",
+  "R01_S_MoonCradleEast",
+  "R01_S_SwivelChainEast",
+  "R01_A_PolarStarWest",
+  "R01_B_BoundStarWest",
+  "R01_S_CantileverWest",
+  "R01_S_MoonCradleWest",
+  "R01_S_SwivelChainWest",
+  "R01_S_CompoundRibs",
+  "R01_S_QuatrefoilTiercerons",
+  "R01_S_RebatedFrames",
+  "R01_S_StellarCartography",
+  "R01_S_OculusGlass",
+  "R01_S_OculusDrum",
+  "R01_S_RoseLeadwork"
  ]
 }

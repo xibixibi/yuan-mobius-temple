@@ -295,6 +295,26 @@ def check(plan):
     if min(clear) < 0:
         raise ValueError('Bookcase overlaps fireplace')
 
+    # The socket and hanging finial used to enter the right case from
+    # behind. Require the entire trim, not just the R01 collider, to clear
+    # each bookcase even with an empty shelf. Both mirror as one group.
+    trim=item(plan,'NicheTrim')
+    _,faces=mesh('NicheTrim')
+    case,_=mesh('F08')
+    margins=[]
+    for i in range(2):
+        tris=local(trim,item(plan,'F08',i))[faces]
+        separation=np.maximum(case.min(0)-tris.max(1),tris.min(1)-case.max(0))
+        margins.append(float(separation.max(1).min()))
+    if min(margins)<.008:
+        raise ValueError(f'F08 / NicheTrim encroachment {margins}')
+
+    # The curtain and the hooks are checked in bed coordinates, so an
+    # accidental re-export of the original tall D07 fails immediately.
+    hems=[local(item(plan,'D07',i),item(plan,'F01'))[:,1].max() for i in range(2)]
+    assert max(hems)<2.835 and min(hems)>2.71,hems
+    print(f'F08 trim clearance >= {1000*min(margins):.1f} mm; side fabric below rail {(2.835-max(hems))*1000:.1f} mm')
+
     robe = local(item(plan, 'D04'), item(plan, 'Cabinet'))
     hook = robe[robe[:, 1] > 2.22]
     if np.ptp(hook[:, 0]) > .015 or abs(hook[:, 2].mean()-.39) > .01:

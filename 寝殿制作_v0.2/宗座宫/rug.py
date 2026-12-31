@@ -159,6 +159,8 @@ def draw(directory=None):
     close()
     append('</defs>')
     circle(1200,'url(#ground)')
+    from pavement import pave,outer,platform
+    outer(append,fmt,path,turn,close,circle,stripe,use)
 
     # Border below the wainscot. Give half the units a dark counter-turn.
     stripe(742,(umber,5),(ochre,2),(cream,2),(claret,5),('#38483d',38),(cream,2),(claret,4),(ochre,1.5))
@@ -174,12 +176,7 @@ def draw(directory=None):
         close()
 
     # Opus sectile. The joint locations follow the circular bed, not the bitmap axes.
-    stripe(field,('#48332c',1.9),('#d8c2a0',3),('#77604c',1.1),('#28433e',4),('#ad9979',1.3),('#dbc9aa',36),('#a58c69',1.1),('#702d2f',4),('#ddc5a2',3),('#48332c',3))
-    for i in range(56):
-        turn(i*360/56,0,-332)
-        path('M-18.6 .6 L0 -17.9 L18.6 .6 L0 18Z',('#702d2f','#2f4942')[i%2],'#836649',.7)
-        path('M-15 .4 L0 -14.7 L15 .4 L0 15Z','none',('#914742','#4a5b51')[i%2],.85)
-        close()
+    pave(append,fmt,path,turn,close,circle,stripe,use)
 
     # One carpet outline. Each longitudinal selvedge meets the roundel
     # at a corner held by a woven turn piece.
@@ -351,7 +348,8 @@ def draw(directory=None):
     circle(9,'#e2cba9','#ad8960',1.1)
     circle(5.5,'#f1e5cc','#bb9e77',.79)
     append('</svg>')
-    svg.write_text('\n'.join(src)+'\n',encoding='utf8')
+    svg.write_bytes(('\n'.join(src)+'\n').encode('utf8'))
+    platform('\n'.join(src),svg.with_name('床台织锦.svg'),png.with_name('Dais.png'))
     node = Path.home()/'.cache/codex-runtimes/codex-primary-runtime/dependencies/node'
     task = "require(process.argv[1]+'/node_modules/sharp')(process.argv[2]).removeAlpha().png().toFile(process.argv[3])"
     subprocess.run([str(node/'bin/node.exe'),'-e',task,str(node),str(svg),str(png)],check=True)

@@ -1,0 +1,417 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973e2194cd127dc4e80f69b4445aa58a, type: 3}
+  m_Name: R01Lightmaps
+  m_EditorClassIdentifier: Assembly-CSharp::PalaceGI
+  states:
+  - maps:
+    - {fileID: 2800000, guid: 5ed9b5240520a96479920329802cfd15, type: 3}
+    - {fileID: 2800000, guid: 62846439f3bd53048bc6c2683f2ac25d, type: 3}
+    - {fileID: 2800000, guid: d0fb764f3da87d2428b24fba4fb5cde9, type: 3}
+    specular:
+    - {fileID: 8900000, guid: c11f212be8c07da4b99c8d5fe2bb86db, type: 3}
+    - {fileID: 8900000, guid: e66e2f2023837bb44ae3df495bd35f26, type: 3}
+    - {fileID: 8900000, guid: c8e03f6607bbce040a0fba145b3366a1, type: 3}
+    clay:
+    - {fileID: 8900000, guid: 5fa204550880b0f40935c158fddfab87, type: 3}
+    - {fileID: 8900000, guid: 5ba7af8c5fa85df4d8978281d5c699bb, type: 3}
+    - {fileID: 8900000, guid: 9820389418dd1bc4484fb1b9bc034635, type: 3}
+    probes: {fileID: 25800000, guid: 3be6aafb0c164274bbef0ad6fd6240ff, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}
+  - maps:
+    - {fileID: 2800000, guid: c96ab8a7120fe6d4e92ba04336b9e7b3, type: 3}
+    - {fileID: 2800000, guid: 4b9ab80db0a40ba42b77e9230bb83250, type: 3}
+    - {fileID: 2800000, guid: 57b85388cf384ad4faa2aebcb1a453a7, type: 3}
+    specular:
+    - {fileID: 8900000, guid: 71736cb2799d2584390d728f71f95663, type: 3}
+    - {fileID: 8900000, guid: f08e24b40ee349b479c9a5e14091494c, type: 3}
+    - {fileID: 8900000, guid: ebe4c9e5ab70ff3418cd2009a41ce2d4, type: 3}
+    clay:
+    - {fileID: 8900000, guid: 6daeb236a251e6447a7ec899091974c3, type: 3}
+    - {fileID: 8900000, guid: 1339606e9b3794b40ad69b83e210f89a, type: 3}
+    - {fileID: 8900000, guid: 651e5647ee04f454db89e29456488db9, type: 3}
+    probes: {fileID: 25800000, guid: 70c1191a9f38a2046b3312e5f9d04694, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}
+  - maps:
+    - {fileID: 2800000, guid: 544238777429de14fbd02022ef6389a6, type: 3}
+    - {fileID: 2800000, guid: 3aab6cfba9b752c4b8b9c99387327f7b, type: 3}
+    - {fileID: 2800000, guid: 644b8ad019d48194cbbce634342c43eb, type: 3}
+    specular:
+    - {fileID: 8900000, guid: 2be20dc2e5b702e41bdf9e5da7a77c8a, type: 3}
+    - {fileID: 8900000, guid: 99234e4b607858a4b94779b24086b6dd, type: 3}
+    - {fileID: 8900000, guid: 766f31bb9dfb6044685bb6e52a8b0966, type: 3}
+    clay: []
+    probes: {fileID: 25800000, guid: 6ab273797554ace4c89f18a5ce164863, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}
+  - maps:
+    - {fileID: 2800000, guid: 4e46b91ad499d314cb29ad72d5131a15, type: 3}
+    - {fileID: 2800000, guid: 5758cb7733eb3164dbd23cf1f82a2826, type: 3}
+    - {fileID: 2800000, guid: 0725d4da9795c9b47bc1639996371d94, type: 3}
+    specular:
+    - {fileID: 8900000, guid: 09ace680048b7b443805383734977a44, type: 3}
+    - {fileID: 8900000, guid: 1846523dac05159459e631d6539b4260, type: 3}
+    - {fileID: 8900000, guid: 0b29f105ee99bba4fb2174b551f9f03c, type: 3}
+    clay: []
+    probes: {fileID: 25800000, guid: 682aeff0338b80a45b796ff293150e6f, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}
+  - maps:
+    - {fileID: 2800000, guid: db3fecccd568b8d42866c78a194daf40, type: 3}
+    - {fileID: 2800000, guid: f2758d4b37287104c8c4fec1bc83fb0c, type: 3}
+    - {fileID: 2800000, guid: 4136d465823e47b449ae603690e82fa4, type: 3}
+    specular: []
+    clay: []
+    probes: {fileID: 25800000, guid: 17470097d4ac7d442ae3128041bc8650, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}
+  - maps:
+    - {fileID: 2800000, guid: 09e77a5d3f135444f9e8edfdbab2ec48, type: 3}
+    - {fileID: 2800000, guid: c02fe9cb8abd6154cb270403c1b41bcf, type: 3}
+    - {fileID: 2800000, guid: 4e73830cdbe05b5429efd9a026edbe72, type: 3}
+    specular: []
+    clay: []
+    probes: {fileID: 25800000, guid: 8c0784d695514e447b0867d5101c9afe, type: 2}
+    receivers:
+    - renderer: PC_Apron_21
+      mesh: {fileID: 4300000, guid: 7f9a97b1aed364a4e9c103ed14b8071e, type: 2}
+      index: 0
+      scaleOffset: {x: 0.32420543, y: 0.32464498, z: 0.6066212, w: 0.6622809}
+    - renderer: PC_ArtBayLavabo_42
+      mesh: {fileID: 4300000, guid: 74fe8ca6e6efb6c4ba2d9a590549f34e, type: 2}
+      index: 2
+      scaleOffset: {x: 0.4698413, y: 0.46986616, z: 0.51539487, w: 0.47047266}
+    - renderer: PC_ArtBaySpecchio_43
+      mesh: {fileID: 4300000, guid: 975b6aed376cbea449b681dae33f4b9c, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962615, y: 0.29626098, z: 0.03833281, w: 0.6945828}
+    - renderer: PC_BedArt_41
+      mesh: {fileID: 4300000, guid: 1c5d12e7ff66bdb4da952516893f3255, type: 2}
+      index: 1
+      scaleOffset: {x: 0.2962617, y: 0.29639158, z: 0.59692657, w: 0.17309661}
+    - renderer: PC_F05_70
+      mesh: {fileID: 4300000, guid: ed156903afa352e40986d4acdd31a938, type: 2}
+      index: 0
+      scaleOffset: {x: 0.42094955, y: 0.42107314, z: 0.5561184, w: 0.14791358}
+    - renderer: PC_L12_90
+      mesh: {fileID: 4300000, guid: 149e7e2621da6444f8205919ebe0bc9c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.39337897, y: 0.39340344, z: 0.16552734, w: 0.56689453}
+    - renderer: PC_Steps_22
+      mesh: {fileID: 4300000, guid: 58dea07e81a1f2d4aad29e97be5cd22d, type: 2}
+      index: 0
+      scaleOffset: {x: 0.14250694, y: 0.1418049, z: 0.005530191, w: 0.6295817}
+    - renderer: PC_Stories_23
+      mesh: {fileID: 4300000, guid: 9c6ba44b1704ec548b586bb2ed2c1757, type: 2}
+      index: 1
+      scaleOffset: {x: 0.50475043, y: 0.50474364, z: 0.481703, w: 0.495375}
+    - renderer: R01_S_MuralsNorthEast
+      mesh: {fileID: 4300000, guid: cd11313d2aee4f14187ed87e3f6ea252, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.09625045, w: 0.6304446}
+    - renderer: R01_S_MuralsSouthWest
+      mesh: {fileID: 4300000, guid: 1b46a47e6b00fb44dbe5a3fcf1208fca, type: 2}
+      index: 2
+      scaleOffset: {x: 0.267987, y: 0.26718363, z: 0.6939067, w: 0.0015383512}
+    - renderer: R01_S_OctopartiteVault
+      mesh: {fileID: 4300000, guid: 8913fc417a0df7248ad8b1714724b082, type: 2}
+      index: 2
+      scaleOffset: {x: 0.57269955, y: 0.5732201, z: -0.005238714, w: -0.0052439193}
+    - renderer: R01_S_RoundWall
+      mesh: {fileID: 4300000, guid: a0360be9d1232fc4b8fd5672c830f89c, type: 2}
+      index: 0
+      scaleOffset: {x: 0.6063746, y: 0.6068576, z: -0.005575465, w: -0.0055802944}
+    - renderer: "\u5BDD\u6BBF_\u5730\u9762\u77F3\u677F_01"
+      mesh: {fileID: 4300000, guid: 11497508e6fd950468737d798340b38b, type: 2}
+      index: 1
+      scaleOffset: {x: 0.58896255, y: 0.58961034, z: -0.005401344, w: -0.005407822}
+    - renderer: "\u5BDD\u6BBF_\u5E8A\u9636_01"
+      mesh: {fileID: 4300000, guid: 8c303002a19e41a47afc4ac97ede99a4, type: 2}
+      index: 0
+      scaleOffset: {x: 0.17934476, y: 0.17987174, z: 0.038236365, w: 0.033332475}

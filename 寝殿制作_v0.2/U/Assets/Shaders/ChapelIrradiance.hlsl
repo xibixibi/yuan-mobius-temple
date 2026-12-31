@@ -2,19 +2,10 @@
 #define CHAPEL_IRRADIANCE_INCLUDED
 // Linear irradiance and interpolating mask channels from the fixed geometry.
 TEXTURE3D(_YTraffic); SAMPLER(sampler_YTraffic);
-TEXTURE3D(_YBedroomBounce);
-TEXTURE3D(_YPalaceVault);
-TEXTURE3D(_YPalaceReturn);
 float _YPalace;
 TEXTURE3D(_YVault); SAMPLER(sampler_YVault);
-TEXTURE2D(_YGrainTex); SAMPLER(sampler_YGrainTex);
-float _YQuality, _YuanBack, _YNight, _YGrime;
-#ifndef Y_WICK_CLOCK
-float _YClock;
-#endif
-float4 _YFire, _YVaultTint, _YAperture, _YAirColor, _YGreatAxis;
-float4 YGrain(float2 uv) {return SAMPLE_TEXTURE2D(_YGrainTex,sampler_YGrainTex,uv);}
-float Ysq(float t){return t*t;}
+#include "RoomSurface.hlsl"
+float4 _YVaultTint, _YAperture, _YAirColor, _YGreatAxis;
 float Mute01(float a,float b,float x){return 1-smoothstep(a,b,x);}
 float HashBay(float2 p){
     float3 k=frac(p.xyx*float3(.1031,.1030,.0973));
@@ -43,7 +34,7 @@ float4 YFittings(float3 p)
     float3 uvw=(p+float3(18,12,134))/float3(36,44,136);
     return SAMPLE_TEXTURE3D_LOD(_YTraffic,sampler_YTraffic,uvw,0);
 }
-float3 YOriginalLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
+float3 YLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
 {
     float3 giant=saturate(float3((w.y+4.5)/5,(w.y-6.8)/1.8,(w.y-12)/6));
     float underground=1-giant.x;
@@ -66,97 +57,6 @@ float3 YOriginalLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture
     float3 bloom=skylight*lerp(float3(.64,.70,1.28),float3(.36,.49,1.0),_YNight);
     bloom*=lerp(1.14,.54,_YNight)*lerp(1,.78,_YuanBack);
     float3 spill=_YAperture.rgb*max(.155,n.y*.82+.29)*baked.b*lerp(1.16,2.52,daylight);
-    if(w.y>12 && w.z>-16.5) {
-        // Detailed bedroom cache, seven probes per metre. Surface offsets
-        // keep taps outside the textile and the sealed joinery. A/B follows
-        // the normal as well as the position into the front-side bake.
-        float2 radial=float2(w.x,w.z+8.5);
-        float rr=length(radial);
-        float height=w.y-13;
-        float masonry=smoothstep(6.89,7.39,rr)*smoothstep(1.31,1.88,height);
-        float bias=lerp(.127,.328,masonry);
-        float3 transportUV=(w+n*bias+float3(8,-12.5,16.5))/float3(16,13,16);
-        float4 local=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_YVault,transportUV,0);
-        // Suppress angular aliasing of a round stone shell against the
-        // Cartesian cells without blurring contact shadows in the furniture.
-        if(masonry>.02) {
-            float3 offset=float3(n.z,0,-n.x)*(.182/16.0);
-            float4 flanks=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_YVault,transportUV+offset,0)
-                         +SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_YVault,transportUV-offset,0);
-            local=lerp(local,flanks*.5,masonry*.57);
-            local.a=lerp(local.a,.91,masonry*.69);
-        }
-        float openness=saturate((local.a-.31)*1.59);
-        float access=lerp(.49,1.0,openness);
-        float directSky=local.b;
-        float skyReturn=local.g*local.g;
-        float candleReturn=local.r*local.r;
-        float3 toward=float3(-radial.x,11.79-height,-radial.y);
-        float aperture=saturate(dot(toward*rsqrt(max(.0001,dot(toward,toward))),n));
-        float inward=saturate(-dot(radial,n.xz)/max(rr,.05));
-        float dome=smoothstep(5.32,7.2,height);
-        float3 diffuseSky=lerp(float3(1.0,.824,.671),float3(.39,.55,.88),_YNight);
-        diffuseSky=lerp(diffuseSky,float3(.465,.605,.90),_YuanBack*.53);
-        float lantern=lerp(.83,1.13,_YNight);
-        // Cold, grazing illumination at the ceiling and broad, soft return
-        // from pale stone. The furniture can interrupt both components.
-        float outsideRing=smoothstep(5.1,7.42,rr);
-        base*=access*lerp(.77,1.08,aperture)*(1-.155*outsideRing);
-        bloom=diffuseSky*(.17*baked.g+skyReturn*(.53+.36*daylight))*(.29+.71*aperture)*access;
-        spill=_YAperture.rgb*baked.b*(.05+.95*aperture)*lerp(1.23,1.11,daylight)*(.27+.73*directSky);
-        float3 fireTint=lerp(_YFire.rgb,diffuseSky,.13);
-        glow=fireTint*(ember*.83+candleReturn*1.06)*access*lantern;
-        float ground=exp2(-.21*Ysq(height-.50));
-        float halo=exp2(-1.57*Ysq(rr-1.63));
-        float bowl=exp2(-.12*Ysq(height-7.6)-.068*Ysq(rr-5.38));
-        float curve=saturate(.74*inward-.57*n.y);
-        float wall=exp2(-.047*Ysq(rr-5.9)-.19*Ysq(height-1.55));
-        float diffuse=saturate(1.1*directSky+2.3*skyReturn+.83*baked.g);
-        rim+=diffuseSky*(ground*halo*.16*(.45+.55*aperture)+
-             bowl*(.285+.21*daylight)*(.22+.78*curve)+dome*.052+
-             wall*(.136+.09*daylight*(1-.75*masonry))*(.29+.71*inward))*diffuse*access;
-        // Secondary colour bleed from the bedding and inner faces. Weight
-        // the reflected energy by traced visibility, including the canopy.
-        float berth=exp2(-.156*Ysq(height-2.58)-.147*Ysq(w.z+4.52)-.122*Ysq(w.x));
-        float hem=exp2(-.41*Ysq(w.z+5.5)-.85*Ysq(height-.70)-.29*Ysq(w.x));
-        float retable=exp2(-.069*Ysq(w.x)-.13*Ysq(height-3.84)-.21*Ysq(w.z+1.95));
-        // Keep the B04 return strength. Separate its tints before saturation:
-        // the foot of the bed sees the oculus, the pillow is under the tester.
-        float wickWeight=3.65*local.r+1.85*baked.r;
-        float skyWeight=.56*skyReturn;
-        float returned=saturate(wickWeight+skyWeight);
-        float skyFacing=skyWeight*(1+5*aperture*aperture);
-        float3 bedTint=lerp(fireTint,diffuseSky,skyFacing*rcp(max(.001,wickWeight+skyFacing)));
-        rim+=bedTint*((.416*berth+.15*hem)*(.61+.39*abs(n.z))+.23*retable*inward)*returned*access;
-        // Pick out the upper facets that can see the oculus. Use the traced
-        // sky energy for the accent, leaving the wall and canopy underside alone.
-        float crown=exp2(-.246*Ysq(height-4.1)-.124*Ysq(w.x)-.12*Ysq(w.z+4.25));
-        float facet=smoothstep(.24,.84,aperture)*smoothstep(3.40,3.90,height)*(1-outsideRing);
-        rim+=diffuseSky*crown*(directSky*(.22+.45*aperture)+.60*skyReturn*facet)*access;
-        // Broad second-bounce illumination of upright joinery. The open
-        // room and the solid angle subtended by the eye supply all energy.
-        float lining=(1-smoothstep(2.34,4.22,height))*smoothstep(3.1,5.42,rr);
-        float collected=(.095+.205*inward)*(.47+.53*aperture)*(.49+.51*access);
-        float3 scattered=_YVaultTint.rgb*1.64+diffuseSky*(.14*local.g+.32*skyReturn);
-        rim+=scattered*lining*collected*2.34;
-        // Work in the fixed cupboard frame after the room flip. Confine the
-        // return to the aisle post, clear of the hanging coat and open leaves.
-        if(w.x > -6.5 && w.x < -3.7 && w.z > -12 && w.z < -9 && height < 4.22) {
-            float2 press=w.xz+float2(5.75,10.90);
-            float side=dot(press,float2(.46947,.88295));
-            float depth=dot(press,float2(-.88295,.46947));
-            float2 pressEnd=w.xz+float2(5.36,10.16);
-            float reveal=1-smoothstep(.16,1.21,dot(pressEnd,pressEnd));
-            reveal*=smoothstep(.72,.83,side)*smoothstep(-.56,-.27,depth)*smoothstep(.14,.26,height);
-            // A softer return wraps the round edge where the cross rails end.
-            float lip=.76*saturate(1-abs(n.y))*smoothstep(.27,.35,depth);
-            float2 mouth=w.xz+float2(4.82,10.90);
-            float across=dot(mouth,float2(.766,-.643));
-            float opening=1-smoothstep(.48,.76,dot(mouth,mouth)+6*across*across+1.30*Ysq(height-1.32));
-            float facing=max(max(2.35*inward,lip)*reveal,opening*(.24+.90*aperture));
-            rim+=diffuseSky*(skyReturn*access*lining*facing);
-        }
-    }
     if(w.y<7.4 && w.z<-92.5 && w.y>-.6) {
         float2 clock=float2(w.x,w.z+105.5);
         float r=length(clock);
@@ -329,79 +229,6 @@ float3 YOriginalLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture
     float3 luma=dot(L,float3(.2126,.7152,.0722)).xxx;
     return lerp(L,luma,ash*.038);
 }
-// Paired with YuanBaker.BakePalace. Keep all sampling in the front-side room frame.
-float3 YPalaceLightAt(float3 w,float3 n)
-{
-    float3 radial=w-float3(0,13,-8.5);
-    float r=length(radial.xz);
-    float3 toSky=float3(-radial.x,11.79-radial.y,-radial.z);
-    float3 toward=toSky*rsqrt(max(.0001,dot(toSky,toSky)));
-    float3 scale=rcp(float3(16,13,16));
-    float3 room=radial+float3(8,.5,8);
-    float masonry=smoothstep(6.87,7.35,r)*smoothstep(1.3,1.9,radial.y);
-    // Keep all three wall samples on the room side of the cornice.
-    // A tangent offset smooths voxel stair-steps around the curved plaster.
-    float3 inside=float3(-radial.x,0,-radial.z)/max(.1,r);
-    float3 bias=lerp(n*.112,inside*.46+n*.035,masonry);
-    float3 uv=(room+bias)*scale;
-    float4 cell=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv,0);
-    float4 farField=SAMPLE_TEXTURE3D_LOD(_YPalaceVault,sampler_LinearClamp,(room+.186*n)*scale,0);
-    float4 reflected=SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv,0);
-    [branch] if(masonry>.02){
-        float3 offset=float3(-inside.z,0,inside.x)*(.178/16.0);
-        float4 v=SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv+offset,0)
-                +SAMPLE_TEXTURE3D_LOD(_YBedroomBounce,sampler_LinearClamp,uv-offset,0);
-        float4 b=SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv+offset,0)
-                +SAMPLE_TEXTURE3D_LOD(_YPalaceReturn,sampler_LinearClamp,uv-offset,0);
-        cell=lerp(cell,.5*v,.64*masonry);
-        reflected=lerp(reflected,.5*b,.64*masonry);
-    }
-    float openSky=saturate(cell.b*1.2);
-    float exposed=saturate((cell.a-.3)*1.62);
-    float occlusion=lerp(.27,1,exposed);
-    float3 cool=lerp(float3(.089,.102,.161),float3(.036,.05,.095),_YNight);
-    float3 shade=cool*occlusion*(.64+.36*farField.a)*(.8+.20*n.y);
-    float3 ivory=lerp(float3(1.08,.887,.66),float3(.31,.465,.91),_YNight);
-    ivory=lerp(ivory,float3(.53,.68,1.05),_YuanBack*.80);
-    float aperture=saturate(dot(n,toward));
-    float grazing=aperture*sqrt(aperture);
-    float dayGain=lerp(1.15,.37,_YNight);
-    float falloff=1-smoothstep(1.42,6.9,r);
-    float fromSky=(.82*Ysq(cell.g)+.39*Ysq(farField.g))*(.26+.74*aperture);
-    float wash=(.104+.395*falloff)*grazing*openSky;
-    float3 skyLight=ivory*dayGain*(fromSky+wash)*occlusion;
-    float3 pool=_YAperture.rgb*farField.b*openSky*grazing*lerp(1.01,.52,_YNight);
-    float flame=Ysq(farField.r)*.72+Ysq(cell.r)*.86;
-    float3 fireLight=_YFire.rgb*flame*occlusion*lerp(.80,.94,_YNight)*(1-.31*masonry);
-
-    // Bounced energy, separate from aperture transmission and the four realtime lights.
-    float3 groundRay=-radial+float3(0,.03,0);
-    float face=saturate(dot(n,groundRay)*rsqrt(.001+dot(groundRay,groundRay)));
-    float upper=smoothstep(3.5,7.8,radial.y);
-    float ground=reflected.r*(.13+.87*face)*(.41+.69*upper)*rcp(.81+.013*dot(radial,radial));
-    float3 marble=lerp(float3(.93,.75,.59),float3(.31,.395,.71),_YNight);
-    marble=lerp(marble,float3(.47,.61,.81),.87*_YuanBack);
-    float3 bounce=marble*ground*lerp(1.09,.54,_YNight);
-    // The low front of a drape or wood panel can see the lit stone even
-    // when the tester blocks its direct view of the glass.
-    float low=(1-smoothstep(1.5,3.2,radial.y))*(1-abs(n.y));
-    bounce+=marble*reflected.r*face*low*lerp(.127,.21,_YNight);
-    bounce+=ivory*Ysq(reflected.g)*lerp(1.54,.69,_YNight);
-    bounce+=_YFire.rgb*(Ysq(reflected.b)*1.12+Ysq(reflected.a)*1.3);
-    float3 light=shade+skyLight+pool+fireLight+bounce*(.32+.68*occlusion);
-    return light*(1-.055*_YGrime)*lerp(1,.865,_YuanBack);
-}
-
-float3 YLightAt(float3 w,float3 n,float4 baked,float3 eye,float4 fixture)
-{
-    float3 result=0;
-    [branch] if(_YPalace>.5 && w.y>12.5 && w.z>-16.5 && length(w.xz-float2(0,-8.5))<7.92)
-        result=YPalaceLightAt(w,n);
-    else
-        result=YOriginalLightAt(w,n,baked,eye,fixture);
-    return result;
-}
-
 void YWeather(float3 p,float3 n,float mode,float moisture,inout float3 c,inout float gloss,inout float cavity)
 {
     if (_YGrime<.5 || mode>=18.5 || (mode>8.5&&mode<9.5))return;

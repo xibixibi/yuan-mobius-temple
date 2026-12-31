@@ -49,15 +49,10 @@ public sealed class SacredFixtures
             }
 
             string n = r.name;
-            if (PalaceAssembly.Active && n.StartsWith("寝殿_立烛台")) continue;
-            if (PalaceAssembly.Active && glow && n.StartsWith("PC_Wick_"))
-            {
-                var group = r.transform.parent;
-                if (!groups.TryGetValue(group, out var wickBatch))
-                    groups.Add(group, wickBatch = new Batch(0));
-                wickBatch.Halo(new Bounds(r.transform.localPosition + Up*.027f,new Vector3(.02f,.071f,.02f)));
-                continue;
-            }
+            if (PalaceAssembly.Active && (n.StartsWith("寝殿_立烛台") || n.StartsWith("寝殿_灯龛铜灯") || n.StartsWith("寝殿_灯龛火焰") || n.StartsWith("寝殿_灯芯"))) continue;
+            // URP bloom now sees the actual HDR flame. Do not superimpose
+            // camera-facing halos on the wicks in R01.
+            if(PalaceAssembly.Active && n.StartsWith("PC_"))continue;
             if (!n.Contains("烛") && !n.Contains("灯") && !n.Contains("铜件石匣")) continue;
             int start = n.IndexOf('_') + 1, end = n.LastIndexOf('_');
             if (start <= 0 || end <= start) continue;

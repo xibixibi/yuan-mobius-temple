@@ -44,7 +44,7 @@ Shader "Yuan/Stone"
         CBUFFER_END
         #define Y_WICK_CLOCK 1
         float _YClock;
-        struct MeshIn {float3 p:POSITION;float3 n:NORMAL;float4 uv:TEXCOORD0;};
+        struct MeshIn {float3 p:POSITION;float3 n:NORMAL;float4 uv:TEXCOORD0;float2 uv2:TEXCOORD1;};
         float3 TemplePosition(MeshIn v)
         {
             float3 ws=TransformObjectToWorld(v.p);
@@ -71,6 +71,10 @@ Shader "Yuan/Stone"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            #pragma multi_compile _ LIGHTMAP_ON
+            #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -80,6 +84,7 @@ Shader "Yuan/Stone"
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "RoomPBR.hlsl"
             #include "ChapelIrradiance.hlsl"
             #include "TempleSurface.hlsl"
             TEXTURE2D(_R01BoardLUT); SAMPLER(sampler_R01BoardLUT);
@@ -93,10 +98,12 @@ Shader "Yuan/Stone"
                 float3 n:TEXCOORD1;
                 float3 obj:TEXCOORD2;
                 float2 uv:TEXCOORD3;
+                float2 lm:TEXCOORD4;
             };
             Vary vert(MeshIn v)
             {
-                Vary o;
+                Vary o=(Vary)0;
+                OUTPUT_LIGHTMAP_UV(v.uv2,unity_LightmapST,o.lm);
                 o.ws=TemplePosition(v);
                 o.cs=TransformWorldToHClip(o.ws);
                 o.n=TransformObjectToWorldNormal(v.n);
@@ -110,6 +117,7 @@ Shader "Yuan/Stone"
                 float3 N=normalize(i.n)*IS_FRONT_VFACE(face,1.0,-1.0);
                 float3 V=GetWorldSpaceNormalizeViewDir(p);
                 float3 c=_A.rgb*_BaseColor.rgb;
+                bool official=R01Interior(p);
                 if (_Emit>.5)
                 {
                     bool profiled=i.obj.y>7.5 && i.obj.y<14.4 && i.obj.z>=.042 && i.obj.z<=.541 && i.obj.x>=0 && i.obj.x<=1;
@@ -140,9 +148,13 @@ Shader "Yuan/Stone"
                         light=lerp(light,flame,1-smoothstep(3.92,10.6,distance(p,_WorldSpaceCameraPos)));
                     }
                     if (_Emit>2.5)light=lerp(float3(.046,.49,.51),float3(.56,.05,.025),_YuanBack)*(1.28+.16*sin(_YClock*.62+p.x));
+                    if(official){
+                        if(!R01SourceVisible(7))clip(-1);
+                        return half4(light,1);
+                    }
                     return half4(YAir(light,p),1);
                 }
-                if(_SafeText>.5 && _SafeText<2.5)
+                if(!official && _SafeText>.5 && _SafeText<2.5)
                 {
                     float3 ink=lerp(float3(.96,.70,.42),float3(.58,.79,.99),_YuanBack);
                     float shade=saturate(.44+.36*abs(N.z)+.41*N.y);
@@ -168,12 +180,43 @@ Shader "Yuan/Stone"
                 YApplyEnvironment(w,N,mv,i.obj,mode,c,nn,gloss,metal,cavity);
                 UNITY_BRANCH if(mural)
                     YApplyFresco(i.uv,w,c,gloss,metal);
+                // Lime-wash and the ultramarine plaster share their substrate
+                // across adjacent panels. Project colour clouds in room space,
+                // leaving the painted subjects, borders and gilding intact.
+                if(_YPalace>.5 && w.y>18.96 && w.z>-16.45 && abs(w.x)<7.93){
+                    float2 coat=w.xz+float2(.29,-.14)*w.y;
+                    float4 lime=YGrain(coat*.297);
+                    float4 tooth=YGrain(coat*3.42+lime.rg*.124);
+                    float blue=smoothstep(.009,.049,c.b-c.r)*saturate(1-metal);
+                    float veil=(lime.g-.5)*.21+(tooth.b-.5)*.135;
+                    if(mural){
+                        c=lerp(c,c*float3(1.024,.996,.947),.45+veil);
+                        gloss=clamp(gloss+.075*(tooth.g-.5),.074,.51);
+                    }else{
+                        c*=1+veil*(.35+.65*blue);
+                        c+=blue*float3(.003,.005,.010)*(.6+lime.r);
+                        gloss=lerp(gloss,.192+veil*.29,blue);
+                    }
+                    float3 tangent=tooth.rgb-.5;
+                    nn=normalize(nn+(tangent-dot(nn,tangent)*nn)*.083*(1-metal));
+                }
                 float4 fixture=YFittings(p);
                 if(_WeatherSeal<.5){
                     float3 under=c;
                     YWeather(w,normal,mode,fixture.g,c,gloss,cavity);
                     c=lerp(c,under,lerp(_Conservation,.57,(float)mural));
                 }
+                UNITY_BRANCH if(official)
+                {
+                    SurfaceData roomSurface=(SurfaceData)0;
+                    roomSurface.albedo=clamp(c,.001,1);
+                    roomSurface.metallic=saturate(metal);
+                    roomSurface.smoothness=clamp(gloss,.04,.96);
+                    roomSurface.occlusion=saturate(cavity);
+                    roomSurface.alpha=1;
+                    return RoomPBR(p,i.cs,nn,N,V,i.lm,roomSurface);
+                }
+                // The remaining rooms still own their previous baked data.
                 float3 uvw=(w+normal*.215+float3(18,12,134))/float3(36,44,136);
                 float4 baked=SAMPLE_TEXTURE3D_LOD(_YVault,sampler_YVault,uvw,0);
                 float3 transfer=YLightAt(w,normal,baked,V,fixture);
@@ -396,12 +439,16 @@ Shader "Yuan/Stone"
             #pragma fragment Blank
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
-            float3 _LightPosition;
+            float3 _LightPosition, _LightDirection;
             float4 Cast(MeshIn i):SV_POSITION
             {
                 float3 p=TemplePosition(i);
                 float3 n=TransformObjectToWorldNormal(i.n);
+            #if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
                 float3 L=normalize(_LightPosition-p);
+            #else
+                float3 L=_LightDirection;
+            #endif
                 return ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(p,n,L)));
             }
             half4 Blank():SV_Target{return 0;}

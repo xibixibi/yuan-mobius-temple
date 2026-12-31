@@ -10,6 +10,63 @@ sealed class PointShadowCells : IDisposable
 {
     readonly List<(MeshRenderer parent, MeshRenderer part, Mesh mesh)> chunks = new();
     readonly List<MeshRenderer> owners = new();
+    static Mesh Piece(Vector3[] v,Vector3[] n,List<int> triangles,Vector3Int key)
+    {
+        var points=new List<Vector3>();
+        var normals=new List<Vector3>();
+        var local=new Dictionary<int,int>();
+        int[] indices=triangles.ToArray();
+        for(int j=0;j<indices.Length;j++)
+        {
+            int k=indices[j];
+            if(!local.TryGetValue(k,out int slot))
+            {
+                slot=points.Count;
+                local.Add(k,slot);
+                points.Add(v[k]);normals.Add(n[k]);
+            }
+            indices[j]=slot;
+        }
+        var piece=new Mesh { name="Shadow cell "+key,
+            indexFormat=points.Count>65534 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
+        piece.SetVertices(points);piece.SetNormals(normals);
+        piece.SetTriangles(indices,0,true);
+        piece.UploadMeshData(true);
+        return piece;
+    }
+
+    // All opaque Palace finishes share Stone's untextured, double-sided
+    // ShadowCaster pass. Keep identical vertices/normals/indices, batching
+    // across finish boundaries and giving Unity smaller cull bounds.
+    public static Mesh[] Split(Mesh mesh,Vector3[] v,Vector3[] n)
+    {
+        var t=mesh.triangles;
+        var cells=new Dictionary<Vector3Int,List<int>>();
+        var b=mesh.bounds;
+        float width=b.size.magnitude>10f?3.2f:1.35f;
+        Vector3 stride=t.Length<120000?Vector3.zero:new Vector3(
+            Mathf.Ceil(b.size.x/width)/Mathf.Max(.01f,b.size.x),
+            Mathf.Ceil(b.size.y/width)/Mathf.Max(.01f,b.size.y),
+            Mathf.Ceil(b.size.z/width)/Mathf.Max(.01f,b.size.z));
+        var start=b.min-Vector3.one*.0001f;
+        stride*=.9996f;
+        for(int i=0;i<t.Length;i+=3){
+            Vector3 centroid=(v[t[i]]+v[t[i+1]]+v[t[i+2]])/3f;
+            var key=Vector3Int.FloorToInt(Vector3.Scale(centroid-start,stride));
+            if(!cells.TryGetValue(key,out var group))cells.Add(key,group=new List<int>());
+            group.Add(t[i]);group.Add(t[i+1]);group.Add(t[i+2]);
+        }
+        var pieces=new List<Mesh>();
+        int submitted=0;
+        foreach(var cell in cells){
+            var part=Piece(v,n,cell.Value,cell.Key);
+            submitted+=(int)part.GetIndexCount(0);
+            pieces.Add(part);
+        }
+        if(submitted!=t.Length)throw new InvalidOperationException("Incomplete Palace shadow mesh");
+        return pieces.ToArray();
+    }
+
     public PointShadowCells(TempleLoop world)
     {
         if (Array.IndexOf(Environment.GetCommandLineArgs(), "-wholeShadows") >= 0) return;
@@ -40,27 +97,8 @@ sealed class PointShadowCells : IDisposable
             int after=0;
             foreach (var cell in cells)
             {
-                var points=new List<Vector3>();
-                var normals=new List<Vector3>();
-                var local=new Dictionary<int,int>();
-                int[] indices=cell.Value.ToArray();
-                for(int j=0;j<indices.Length;j++)
-                {
-                    int k=indices[j];
-                    if(!local.TryGetValue(k,out int slot))
-                    {
-                        slot=points.Count;
-                        local.Add(k,slot);
-                        points.Add(v[k]);normals.Add(n[k]);
-                    }
-                    indices[j]=slot;
-                }
-                var piece=new Mesh { name="Shadow cell "+cell.Key,
-                    indexFormat=points.Count>65534 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
-                piece.SetVertices(points);piece.SetNormals(normals);
-                piece.SetTriangles(indices,0,true);
-                piece.UploadMeshData(true);
-                after+=indices.Length;
+                var piece=Piece(v,n,cell.Value,cell.Key);
+                after+=cell.Value.Count;
                 var go = new GameObject("承影区域 "+cell.Key) { layer=r.gameObject.layer };
                 go.transform.SetParent(r.transform,false);
                 go.AddComponent<MeshFilter>().sharedMesh=piece;

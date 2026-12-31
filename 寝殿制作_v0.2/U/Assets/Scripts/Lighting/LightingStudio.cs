@@ -16,32 +16,42 @@ public sealed class LightingStudio : IDisposable
     readonly Camera cam;
     readonly UniversalAdditionalCameraData cameraData;
     readonly Light torch;
-    readonly RoomLights lights;
-    readonly RoomMirrors mirrors;
+    RoomLights lights;
+    readonly PalaceLights palaceLights;
+    readonly Vector3 defaultTorchPosition;
+    readonly Quaternion defaultTorchRotation;
+    bool Official=>room==0 && palaceLights!=null;
+    int diagnosis=13,appliedMode;
+    ReflectionProbe palaceProbe;
+    Texture OfficialReflection => !palaceProbe || !palaceProbe.isActiveAndEnabled ? null :
+        palaceProbe.mode==ReflectionProbeMode.Realtime ? palaceProbe.realtimeTexture :
+        palaceProbe.mode==ReflectionProbeMode.Custom ? palaceProbe.customBakedTexture : palaceProbe.bakedTexture;
+    RoomMirrors mirrors;
     readonly WaterMirror water;
     readonly HolyAir air;
     readonly SacredFixtures fixtures;
     readonly PointShadowCells shadowCells;
     readonly UniversalRenderPipelineAsset pipe;
     readonly VolumeProfile grade;
-    readonly Texture3D radiance,traffic,bedroom;
+    Texture3D radiance,traffic;
     readonly Texture2D grain;
     int room=-1,dirtyFrame;
-    // Same-room state changes also ramp the four lamps. In real time the
-    // probe's 12-frame minimum alone is insufficient at high refresh rates.
+    // Retained for the legacy-room preview only.
     float bedroomGainDeadline;
     bool applied,previousTorch;
     public bool Night{get;private set;}
     public int Dirt{get;private set;}
     public int Quality{get;private set;}=-1;
     public bool FSR{get;private set;}
-    public bool Ready=>applied&&mirrors.Ready&&Time.frameCount>=dirtyFrame+12;
+    bool ReflectionsReady=>Official ? PalaceGI.Ready : mirrors!=null && mirrors.Ready;
+    public bool Ready=>applied && ReflectionsReady && Time.frameCount>=dirtyFrame+12;
     public Vector2Int WaterResolution=>water.Resolution;
-    public int MirrorEdge=>mirrors.Edge;
-    public bool Prefiltered=>mirrors.Prefiltered;
+    public int MirrorEdge=>Official ? (OfficialReflection?OfficialReflection.width:0) : mirrors?.Edge??0;
+    public bool Prefiltered=>Official ? OfficialReflection && OfficialReflection.mipmapCount>1 : mirrors!=null && mirrors.Prefiltered;
     public int Room=>room;
     public bool Back{get;private set;}
-    public bool HasTransfer=>radiance&&grain&&traffic&&bedroom;
+    public bool HasTransfer=>Official ? grain && (LightmapSettings.lightProbes || LightmapSettings.lightmaps.Length>0) :
+        radiance && grain && traffic;
 
     public LightingStudio(TempleLoop t,Camera camera,Light portable)
     {
@@ -50,23 +60,11 @@ public sealed class LightingStudio : IDisposable
         cameraData=camera.GetUniversalAdditionalCameraData();
         pipe=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
         if(pipe==null)throw new InvalidOperationException("需要 URP PC 管线。");
-        radiance=Resources.Load<Texture3D>("VaultRadiance");
         grain=Resources.Load<Texture2D>("LimeWash");
-        traffic=Resources.Load<Texture3D>("FootTraffic");
-        bedroom=Resources.Load<Texture3D>(PalaceAssembly.Active?"PalaceBounce":"BedroomBounce");
-        if(PalaceAssembly.Active)
-        {
-            var palaceVault=Resources.Load<Texture3D>("PalaceVault");
-            if(!palaceVault)throw new InvalidOperationException("R01 缺少宗座宫辐照体，请运行 YuanBaker.BakePalace");
-            Shader.SetGlobalTexture("_YPalaceVault",palaceVault);
-            var returned=Resources.Load<Texture3D>("PalaceReturn");
-            if(!returned)throw new InvalidOperationException("R01 缺少二次反射，请运行 YuanBaker.BakePalace");
-            Shader.SetGlobalTexture("_YPalaceReturn",returned);
-        }
-        if(!HasTransfer)throw new InvalidOperationException("缺少离线辐照体或表面纹理。请重建灯光资源。");
-        Shader.SetGlobalTexture("_YVault",radiance);
-        Shader.SetGlobalTexture("_YTraffic",traffic);
-        Shader.SetGlobalTexture("_YBedroomBounce",bedroom);
+        if(!grain)throw new InvalidOperationException("缺少 LimeWash 表面微纹理。");
+        defaultTorchPosition=torch.transform.localPosition;
+        defaultTorchRotation=torch.transform.localRotation;
+        if(PalaceAssembly.Active)palaceLights=new PalaceLights(t.transform);
         Shader.SetGlobalTexture("_YGrainTex",grain);
         Shader.SetGlobalVector("_YGreatAxis",HolyAir.Clerestory);
         QualitySettings.realtimeReflectionProbes=true;
@@ -74,8 +72,6 @@ public sealed class LightingStudio : IDisposable
         Application.targetFrameRate=-1;
         var volume=UnityEngine.Object.FindAnyObjectByType<Volume>();
         if(volume)grade=volume.profile;
-        lights=new RoomLights(t);
-        mirrors=new RoomMirrors(t);
         water=new WaterMirror(camera);
         air=new HolyAir(t);
         fixtures=new SacredFixtures(t);
@@ -85,6 +81,7 @@ public sealed class LightingStudio : IDisposable
         cam.clearFlags=CameraClearFlags.Skybox;
         RenderSettings.fog=false;
         RenderSettings.ambientMode=AmbientMode.Flat;
+        cam.allowHDR=true;
         cameraData.requiresDepthTexture=true;
         cameraData.renderPostProcessing=true;
         // Keep native resolution and SMAA High. Supersample polygon edges only on explicit request.
@@ -103,14 +100,36 @@ public sealed class LightingStudio : IDisposable
         }
         Debug.Log($"ENV SAMPLE output samples={edgeCount} allowMSAA={cam.allowMSAA} filmSmoothing=HighSMAA");
     }
+    // Other rooms still use their original artwork. Defer their lookups and
+    // legacy probe capture until leaving R01, never require them on startup.
+    void PrepareOtherRooms()
+    {
+        if(lights!=null)return;
+        radiance=Resources.Load<Texture3D>("VaultRadiance");
+        traffic=Resources.Load<Texture3D>("FootTraffic");
+        if(!HasTransfer)throw new InvalidOperationException("缺少其他房间的旧版光照数据。");
+        Shader.SetGlobalTexture("_YVault",radiance);
+        Shader.SetGlobalTexture("_YTraffic",traffic);
+        lights=new RoomLights(world);
+        mirrors=new RoomMirrors(world);
+    }
+
+    public void Diagnose(int mode)
+    {
+        if(mode<1 || mode>13)throw new ArgumentOutOfRangeException(nameof(mode));
+        if(diagnosis==mode)return;
+        diagnosis=mode;
+        if(applied && Official)Set(room,Night,Dirt,Quality,FSR);
+    }
     public void ForRoom(int id) { if(applied)Set(id,Night,Dirt,Quality,FSR); }
     public void Set(int id,bool night,int dirt,int quality,bool useFSR)
     {
         if((uint)id>=15u)throw new ArgumentOutOfRangeException(nameof(id));
         dirt=Mathf.Clamp(dirt,0,4);quality=Mathf.Clamp(quality,0,3);
-        if(applied&&room==id&&Night==night&&Back==world.back&&Dirt==dirt&&Quality==quality&&FSR==useFSR&&previousTorch==torch.enabled)return;
+        if(applied&&room==id&&Night==night&&Back==world.back&&Dirt==dirt&&Quality==quality&&FSR==useFSR&&previousTorch==torch.enabled&&appliedMode==diagnosis)return;
+        appliedMode=diagnosis;
         bool changeQuality=Quality!=quality||FSR!=useFSR;
-        if(id!=0 || !applied || room!=0 || CaptureTime>=0)bedroomGainDeadline=0;
+        if(PalaceAssembly.Active || id!=0 || !applied || room!=0 || CaptureTime>=0)bedroomGainDeadline=0;
         else if(Night!=night || Back!=world.back || Dirt!=dirt)
             bedroomGainDeadline=Time.unscaledTime+1f/3.5f;
         room=id;Night=night;Dirt=dirt;Quality=quality;FSR=useFSR;
@@ -152,32 +171,75 @@ public sealed class LightingStudio : IDisposable
         Shader.SetGlobalVector("_YFire",fire);
         Shader.SetGlobalVector("_YAperture",sun);
         Shader.SetGlobalVector("_YAirColor",airColor);
-        RenderSettings.ambientLight=outside.gamma;
+        bool palace=Official;
+        pipe.colorGradingMode=palace?ColorGradingMode.HighDynamicRange:ColorGradingMode.LowDynamicRange;
+        if(!palace)PrepareOtherRooms();
+        RenderSettings.ambientMode=AmbientMode.Flat;
+        RenderSettings.ambientLight=palace ? Color.black : outside.gamma;
         RenderSettings.fogColor=airColor;
         cam.backgroundColor=night?new(.020f,.041f,.106f):new(.59f,.60f,.74f);
-        torch.type=LightType.Point;
-        torch.range=4.5f;
-        torch.color=Back?new(.81f,.91f,1f):new(1f,.88f,.66f);
+        cameraData.renderPostProcessing=!palace || diagnosis!=11;
+        torch.type=palace?LightType.Spot:LightType.Point;
+        torch.range=palace?5.4f:4.5f;
+        torch.color=palace?(Back?new(.838f,.92f,1f):new Color(1f,.91f,.766f)):
+                          (Back?new(.81f,.91f,1f):new Color(1f,.88f,.66f));
+        torch.shadows=palace?LightShadows.Soft:LightShadows.None;
+        if(palace)
+        {
+            torch.spotAngle=94f; torch.innerSpotAngle=37f;
+            torch.shadowNearPlane=.025f;
+            torch.shadowBias=.26f; torch.shadowNormalBias=.24f;
+            var additional=torch.GetUniversalAdditionalLightData();
+            additional.usePipelineSettings=false;
+            additional.additionalLightsShadowResolutionTier=Mathf.Clamp(quality-1,0,2);
+            additional.softShadowQuality=quality>=3?SoftShadowQuality.High:SoftShadowQuality.Medium;
+            if(diagnosis==9)torch.enabled=true;
+            else if(diagnosis<10)torch.enabled=false;
+            previousTorch=torch.enabled;
+        }
+        else
+            torch.transform.SetLocalPositionAndRotation(defaultTorchPosition,defaultTorchRotation);
         if(grade)
         {
+            // Open the toe before ACES, identically for either hour. Keep
+            // zero black and don't change the shoulder around wicks.
+            if(!grade.TryGet<ShadowsMidtonesHighlights>(out var tone) && palace)
+                tone=grade.Add<ShadowsMidtonesHighlights>();
+            if(tone){
+                tone.active=palace;
+                tone.shadows.Override(new Vector4(1f,1f,1f,.185f));
+                tone.shadowsStart.Override(0f);
+                tone.shadowsEnd.Override(.085f);
+            }
+            if(grade.TryGet<Tonemapping>(out var tm))tm.mode.value=TonemappingMode.ACES;
+            if(grade.TryGet<Vignette>(out var vg))vg.intensity.value=palace?.088f:.205f;
             if(grade.TryGet<Bloom>(out var bl))
             {
-                bl.intensity.value=night?.58f:.63f;
+                bl.intensity.value=palace ? .164f : (night?.58f:.63f);
                 bl.highQualityFiltering.value=quality>=2;
-                bl.scatter.value=.672f;
-                bl.threshold.value=1.03f;
+                bl.scatter.value=palace?.493f:.672f;
+                bl.threshold.value=palace?1.16f:1.03f;
             }
             if(grade.TryGet<ColorAdjustments>(out var ca))
             {
-                ca.postExposure.value=(night?.60f:.39f)-.013f*dirt;
-                ca.saturation.value=(Back?-5:1)-1.0f*dirt;
-                ca.contrast.value=night?6:4;
+                ca.postExposure.value=palace?1.22f:(night?.60f:.39f)-.013f*dirt;
+                ca.saturation.value=palace?-2:(Back?-5:1)-1.0f*dirt;
+                ca.contrast.value=palace ? -6 : (night?6:4);
             }
         }
-        lights.Sync(id,night,Back,dirt,quality,previousTorch);
+        lights?.Sync(id,night,Back,dirt,quality,previousTorch);
         air.Sync(id,night,Back,dirt,quality);
         fixtures.Sync(id,night,Back,dirt,quality);
-        mirrors.Sync(id,night,Back,dirt,quality);
+        mirrors?.Sync(id,night,Back,dirt,quality);
+        palaceLights?.Sync(palace,night,Back,quality,diagnosis);
+        PalaceGI.Apply(world,palace,Night,Back,diagnosis);
+        if(palace && (!palaceProbe || !palaceProbe.isActiveAndEnabled))
+        {
+            palaceProbe=null;
+            foreach(var probe in UnityEngine.Object.FindObjectsByType<ReflectionProbe>())
+                if(probe.isActiveAndEnabled && probe.bounds.Contains(new Vector3(0,14.8f,-8.5f)))
+                {palaceProbe=probe;break;}
+        }
         applied=true;
     }
 
@@ -190,13 +252,35 @@ public sealed class LightingStudio : IDisposable
             if(r.GetComponent<MeshFilter>().sharedMesh.name=="烛焰近晕") r.forceRenderingOff=kind==3;
         Debug.Log($"STUDIO layer={kind} hdr={cam.allowHDR} volume={grade!=null} post={cameraData.renderPostProcessing}");
     }
+    // The hand light remains attached to the camera. Pull the source towards
+    // the eye when a wall would get between them. Ray tests protect fixture
+    // placement only. Occlusion on the receiving surfaces comes from URP.
+    void CarryTorch()
+    {
+        const int mask=~((1<<2)|(1<<5));
+        var eye=cam.transform;
+        float d=Physics.SphereCast(eye.position,.045f,eye.forward,out var front,1.2f,mask,QueryTriggerInteraction.Ignore)
+            ? front.distance+.045f : 1.245f;
+        Vector3 offset=new(.087f,-.079f,.046f);
+        Vector3 hand=eye.TransformDirection(offset);
+        float reach=Physics.SphereCast(eye.position,.033f,hand.normalized,out var side,hand.magnitude,mask,QueryTriggerInteraction.Ignore)
+            ? Mathf.Clamp01((side.distance-.005f)/hand.magnitude):1;
+        offset*=reach*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.08f,.46f,d));
+        torch.transform.SetLocalPositionAndRotation(offset,Quaternion.LookRotation(Vector3.forward*1.55f-offset));
+        float gap=Mathf.Max(.06f,d-offset.z);
+        float target=Mathf.Min(1.86f,1.72f*gap*gap);
+        torch.intensity=CaptureTime>=0 || torch.intensity>target ? target :
+            Mathf.Lerp(torch.intensity,target,1-Mathf.Exp(-13*Time.unscaledDeltaTime));
+    }
+
     public void Tick()
     {
         float time=CaptureTime<0?Time.unscaledTime:CaptureTime;
         Shader.SetGlobalFloat(Clock,time);
+        if(Official && torch.enabled)CarryTorch();
         var pos=torch.transform.position;
         Shader.SetGlobalVector(Hand,new Vector4(pos.x,pos.y,pos.z,torch.enabled?1:0));
-        if(torch.enabled)
+        if(!Official && torch.enabled)
         {
             // Adapt to a wall at arm's length, without ever increasing range.
             int mask=~((1<<2)|(1<<5));
@@ -216,14 +300,16 @@ public sealed class LightingStudio : IDisposable
             torch.intensity=CaptureTime>=0?target:Mathf.Lerp(torch.intensity,target,1-Mathf.Exp(-22*Time.unscaledDeltaTime));
         }
         air.PreviewFixed=CaptureTime>=0;
-        world.TrimOccluded(cam.transform.position,mirrors.Ready);
+        world.TrimOccluded(cam.transform.position,ReflectionsReady);
         shadowCells.Sync();
-        lights.Tick(time,CaptureTime>=0);air.Tick(time);fixtures.Tick(time);
-        if(CaptureTime>=0 || room!=0 || time>=bedroomGainDeadline)mirrors.Tick();
+        if(Official)palaceLights.Tick(time);
+        else lights.Tick(time,CaptureTime>=0);
+        air.Tick(time);fixtures.Tick(time);
+        if(!Official && (CaptureTime>=0 || room!=0 || time>=bedroomGainDeadline))mirrors.Tick();
         water.Tick(room,Quality);
     }
     public void Dispose()
     {
-        shadowCells.Dispose();water.Dispose();mirrors.Dispose();fixtures.Dispose();air.Dispose();lights.Dispose();
+        palaceLights?.Dispose();shadowCells.Dispose();water.Dispose();mirrors?.Dispose();fixtures.Dispose();air.Dispose();lights?.Dispose();
     }
 }

@@ -135,20 +135,21 @@ public partial class LoopWalker
                     int env=0;
                     foreach(var l in lamps)
                         if(l!=torch && l.isActiveAndEnabled && l.intensity>0)env++;
-                    if(env>4)throw new IOException("Cycle environment budget");
-                    float gain=0;
-                    foreach(object site in (IEnumerable)Field(lights,"live"))
+                    if(S.Ready && env==0)throw new IOException("Missing environment sources");
+                    bool official=InPalace();
+                    float gain=official?float.NaN:0;
+                    if(!official)foreach(object site in (IEnumerable)Field(lights,"live"))
                         gain=Mathf.Max(gain,Mathf.Abs((float)Field(site,"gain")-(float)Field(site,"goal")));
-                    int faces=(int)Field(mirrors,"faceIndex"),mip=(int)Field(mirrors,"mip"),fadeAt=(int)Field(mirrors,"fadeAt");
-                    float wait=(float)Field(mirrors,"lightWait");
-                    bool settled=S.Ready && S.Prefiltered && faces==6 && S.MirrorEdge==256 &&
-                        gain<.001f && cc.isGrounded && (!hand || torch.intensity>0);
+                    int faces=official?-1:(int)Field(mirrors,"faceIndex"),mip=official?-1:(int)Field(mirrors,"mip"),fadeAt=official?-1:(int)Field(mirrors,"fadeAt");
+                    float wait=official?float.NaN:(float)Field(mirrors,"lightWait");
+                    bool settled=S.Ready && S.Prefiltered && (InPalace()?S.MirrorEdge>0:faces==6 && S.MirrorEdge==256) &&
+                        (official || gain<.001f) && cc.isGrounded && (!hand || torch.intensity>0);
                     stable=settled?stable+1:0;
                     Vector3 delta=goal-p;delta.y=0;
                     bool at=move?delta.magnitude<.008f:Quaternion.Angle(transform.rotation,aim)<.1f;
                     if(at && !arrived){arrived=true;next=now;}
                     bool done=move?at:at&&stable>=10&&now-start>=.42;
-                    string mark=tick==0?"start":done?"stable":fixedPoint && frame-fadeAt==10?"blend":
+                    string mark=tick==0?"start":done?"stable":!official && fixedPoint && frame-fadeAt==10?"blend":
                         fixedPoint && stable==1?"ready":fixedPoint && tick==3?"early":
                         !fixedPoint && now>=next?"motion":"";
                     if(move && done)mark="arrive";

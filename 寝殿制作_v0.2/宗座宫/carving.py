@@ -42,23 +42,74 @@ def leaf(fn,x,y,dx,dy,width,mat,vein,bow=0,lobes=3):
    if n[2]>0:n=-n
    quad(vein if j==1 else mat,pts,n)
 def tile(x,y,z,r,wood,shadow,aspect=1.,count=4):
- def pt(x1,y1,h):return [x+r*x1,y+r*aspect*y1,z-r*h]
- # Cusped perimeter with a narrower inner inlaid fillet and peened studs.
- for m,R,w in [(shadow,.875,.038),(wood,.806,.017)]:
-  curve=[]
-  for t in np.arange(96)*tau/96:
-   q=R*(1+.119*cos(t*count))
-   curve.append(pt(q*cos(t),q*sin(t),.009))
-  cord(m,curve,w,True)
- for j in range(count):
-  a=j*tau/count+pi*.5
-  def f(u,v,h):return pt(u*cos(a)-v*sin(a),v*cos(a)+u*sin(a),h)
-  leaf(f,.093,0,.638,.03,.147,wood,shadow,.04)
-  for sign in (-1,1):
-   leaf(f,.092,.019*sign,.271,.292*sign,.069,shadow,wood,-sign*.046,2)
-  pin(wood,f(.845,0,-.006),f(.845,0,.059),r*.039,8,r*.019)
- pin(shadow,pt(0,0,-.02),pt(0,0,.058),r*.162,18,r*.123)
- pin(wood,pt(0,0,.056),pt(0,0,.105),r*.089,12,r*.045)
+ # One cut surface, including the ground between the lobes. All dimensions
+ # below scale with the roundel, including the depth of the hand-cut lines.
+ n=math.lcm(count*8,8)*max(1,144//math.lcm(count*8,8))
+ a=tau*np.arange(n)/n
+ u,v=np.cos(a),np.sin(a)
+ t=(a-pi/2)*count
+ lobes=(1+np.cos(t))*.5
+ petal=(1+np.cos(2*t))*.5
+ tip=np.power(petal,1.6)*(.51+.49*lobes)
+ flower=.188+.38*tip
+ cusp=.565+.22*np.sqrt(.025+.975*lobes)
+ rows=[]
+ def cut(radius,depth,mat):
+  rows.append((np.column_stack([x+r*radius*u,y+r*aspect*radius*v,z-r*(depth+0*a)]),mat))
+ cut(.032,.047,wood)
+ cut(.052,.038,wood)
+ cut(.065,.021,shadow)
+ cut(.076,.015,'umber')
+ cut(.092,.018,'maple')
+ cut(.100,.020,'umber')
+ # Six split petals. Maple on the ridge, pear and amber on its two banks.
+ for d,h,mat in [(.24,.026,wood),(.61,.024,wood),(.92,.014,wood),(1,.004,shadow)]:
+  cut(.1+d*(flower-.1),h+.016*tip*(1-d),mat)
+ cut(flower+.011,.002,'umber')
+ cut(flower+.024,.007,wood)
+ cut(flower+.031,.006,'umber')
+ cut(cusp-.078,.005,'walnut')
+ cut(cusp-.063,.002,'umber')
+ cut(cusp-.054,.004,wood)
+ cut(cusp-.040,.004,'maple')
+ cut(cusp-.031,.002,wood)
+ cut(cusp-.024,.001,'umber')
+ cut(cusp-.012,.008,'walnut')
+ cut(cusp+.001,.013,shadow)
+ cut(cusp+.014,.012,shadow)
+ cut(cusp+.026,.006,'walnut')
+ cut(cusp+.033,0,'umber')
+ cut(.859,0,'walnut')
+ cut(.872,0,'umber')
+ cut(.882,0,'maple')
+ cut(.892,0,'umber')
+ cut(.914,.008,shadow)
+ cut(.934,.011,wood)
+ cut(.953,.008,wood)
+ cut(.980,0,'walnut')
+ cut(1.,0,'umber')
+ # Split normal at the lip of each sharp cut, smooth along the perimeter.
+ V=np.array([q for q,m in rows])
+ radii=np.diff(V,axis=0)
+ tangent=np.roll(V,-1,axis=1)-np.roll(V,1,axis=1)
+ assert np.all((radii[:,:,0]*u+radii[:,:,1]*v)>0)
+ near,far=norm(np.cross(tangent[:-1],radii)),norm(np.cross(tangent[1:],radii))
+ smooth=norm(near[1:]+far[:-1])
+ for i in (0,1,2,6,7,8,19,20,21,27,28,29):
+  near[i+1]=far[i]=smooth[i]
+ def emit(mat,p,nn,indices):
+  pieces.append((mat,p,nn,np.column_stack([16+.65*p[:,1],1.17*p[:,0]+.35]),indices))
+ k=np.arange(n);j=(k+1)%n
+ emit(wood,np.vstack([V[0],[x,y,z-.049*r]]),np.vstack([near[0],[0,0,-1]]),np.column_stack([j,k,k*0+n]))
+ for i in range(1,len(rows)):
+  p=np.vstack([V[i-1],V[i]])
+  nn=np.vstack([near[i-1],far[i-1]])
+  tri=np.stack([np.column_stack([k,j,k+n]),np.column_stack([k+n,j,j+n])],axis=1)
+  if i in (6,7,8):
+   left=np.sin(2*t+tau*count/n)>0
+   for mat,mask in ((wood,left),(shadow,~left)):
+    emit(mat,p,nn,tri[mask].reshape(-1,3))
+  else:emit(rows[i][1],p,nn,tri.reshape(-1,3))
 def relief():
  # Inclined surface of L12. Thin paired mouldings end below the top cornice.
  def hood(x,y,h):return [x,y,-.139+(y-2.304)*.329/2.196-h]

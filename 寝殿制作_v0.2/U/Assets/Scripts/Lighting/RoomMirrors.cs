@@ -92,6 +92,17 @@ public sealed class RoomMirrors
     {
         var next = (room, night, back, Mathf.Clamp(dirt, 0, 4), Mathf.Clamp(quality, 0, 3));
         if (!probe || target == next) return;
+        if(room==0 && PalaceAssembly.Active)
+        {
+            // No procedural fallback gradients, camera or hand-filtered cube
+            // in R01. PalaceGI owns Unity's probe components in this room.
+            Retire();
+            target=next;doorRequest=false;Ready=true;
+            RenderSettings.customReflectionTexture=null;
+            return;
+        }
+        RenderSettings.defaultReflectionMode=DefaultReflectionMode.Custom;
+        RenderSettings.customReflectionTexture=distant;
         bool sameGain=target.night==night && target.back==back && target.dirt==dirt;
         bool sameLight=sameGain && target.quality==quality;
         if(room!=target.room)

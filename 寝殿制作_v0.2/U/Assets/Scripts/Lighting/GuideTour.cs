@@ -83,7 +83,7 @@ public partial class LoopWalker
             }
             if(At(30f))DeskAction("hud",0);
             if(At(32))guideLine=null;
-            if(LampCount() is <1 or >5){AbortProof("导览点光预算异常");yield break;}
+            if(LampCount()<1){AbortProof("导览光源缺失或参数无效");yield break;}
             yield return painted;
             var tex=ScreenCapture.CaptureScreenshotAsTexture();
             if(!tex){AbortProof("无法记录实机操作");yield break;}

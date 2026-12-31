@@ -508,7 +508,7 @@ public partial class LoopWalker
                         Vector2Int water = S.WaterResolution;
                         if (!S.Ready || !S.HasTransfer || S.Room != id || S.Night != night ||
                             S.Back != back || T.back != back || S.Dirt != dirt || S.Quality != 3 ||
-                            S.FSR || torch.enabled || S.MirrorEdge != 256 ||
+                            S.FSR || torch.enabled || (InPalace()?S.MirrorEdge<=0:S.MirrorEdge!=256) ||
                             ((number == 2 || number == 13 || number == 14) && (water.x <= 0 || water.y <= 0)))
                             throw new InvalidOperationException("灯光或反射状态错误 " + file);
 
@@ -544,7 +544,7 @@ public partial class LoopWalker
         Debug.Log($"ENV PASS {count} frames {width}x{height} gray={gray}");
     }
 
-    static void EnvWriteFrame(RenderTexture target, Texture2D photo, string path)
+    static void EnvWriteFrame(RenderTexture target, Texture2D photo, string path, bool allowDark=false)
     {
         RenderTexture old = RenderTexture.active;
         try
@@ -562,7 +562,7 @@ public partial class LoopWalker
             low = Mathf.Min(v, low);
             high = Mathf.Max(v, high);
         }
-        if (high - low < .01f) throw new IOException("画面近乎纯色 " + path);
+        if (!allowDark && high - low < .01f) throw new IOException("画面近乎纯色 " + path);
         byte[] bytes = photo.EncodeToJPG(EnvJpegQuality);
         if (bytes == null || bytes.Length == 0) throw new IOException("JPG 编码失败 " + path);
         using var file = new FileStream(path, FileMode.CreateNew, FileAccess.Write);

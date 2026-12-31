@@ -21,6 +21,16 @@ def linen(x,y,z):
  # Keep the nine-knotted cord's bearing area unchanged.
  amp=np.clip((y-.758)*13,0,1)*np.clip((.81-y+.14)*11,0,1)
  amp*=1-np.clip((x-.07)*7,0,1)*np.clip((.49-z)*11,0,1)*np.clip((z+.28)*12,0,1)*np.clip((.88-x)*8,0,1)
+ # An eccentric depression in the upper tick. The long tension creases
+ # fan out toward the hanging edge. Fade at the foot rug and cord sockets.
+ seat=-.027*g((x+.271)/.352)*g((z+.061)/.382)
+ def crease(q,w):
+  return g(q/w)-.61*g((q-1.54*w)/(1.28*w))
+ pull=.017*crease(x+.55-.47*z+.103*z*z,.042)*g((z+.087)/.337)
+ pull+=.009*crease(x+.47-.62*z,.03)*g((z+.142)/.26)
+ pull+=.013*crease(z+.09+.24*x+.48*x*x,.039)*g((x+.59)/.264)
+ pull+=.011*crease(z+.523-.13*x-.36*x*x,.045)*g((x-.53)/.29)
+ dye+=(seat+pull)*np.clip((z+.607)*10,0,1)*np.clip((.52-z)*8,0,1)
  return np.stack([x,y+amp*(dye+.017*tuck+.014*fold+.006*lip),z+.021*np.sin(5*x+.9)*g((z-.2)*4)],-1)
 def feather(x,y,z):
  t=x-.461*np.sign(x);u=z-.878
@@ -29,6 +39,8 @@ def feather(x,y,z):
  pinch=np.sin(50*t0+u*7)*np.exp(-((abs(u)-.205)*13)**2)
  gathers=np.sin(53*u-19*t)*np.exp(-((abs(t)-.356)*13)**2)
  wrinkle=.006*pinch+.007*gathers+.004*np.sin(16*x+z*17)-.032*np.exp(-((t0+.045)*4.8)**2-(u*8)**2)
+ wrinkle-=.025*np.exp(-((t+.09)*5.6)**2-((u-.024)*9)**2)*(x<0)
+ wrinkle+=.009*np.sin(36*u+16*t)*np.exp(-((t+.22)*9)**2-(u*6.7)**2)
  return np.stack([x+.015*np.sin(11*z)*h,y+wrinkle*h,z+.018*np.sin(x*5)*h],-1)
 def brocade(x,y,z):
  a=.032*np.sin(12*x+.2)+.015*np.sin(24*x)+.006*np.sin(53*x+.73)
@@ -78,23 +90,8 @@ def codices():
   pieces.clear()
   write_mesh(['P13','FolioRusset','FolioOlive','FolioBlue'][j],allparts)
 def cases():
- body=list(read('F08'))
- from carving import tile
- # The bookcase doors have their own trefoil and leaf-cut field in the original pear roundel.
- del body[5:21]
- tile(0,.451,-.208,.166,'pear','amber',1.0,3)
- for s in (-1,1):
-  x=.388*s
-  for dx,r,m in [(0,.012,'walnut'),(-.019,.004,'pear'),(.019,.004,'amber')]:
-   pin(m,(x+dx,.856,-.208),(x+dx,3.111,-.208),r,10)
-  for h in [.838,3.082]:box('walnut',x,h,-.214,.079,.066,.028)
- for j in range(6):
-  y=.794 if j==0 else 1.205+.384*(j-1)
-  z=-.239 if j==0 else -.216
-  pin('pear',[-.362,y,z],[.362,y,z],.004,8)
-  pin('umber',[-.362,y+.01,z],[.362,y+.01,z],.007,8)
- for j in range(23):box('walnut',(j-11)*.035,3.168,-.237,.021,.042,.032)
- commit('F08',body)
+ from casework import bookcase
+ bookcase()
  body=list(read('F03'))
  for s in [-1,1]:
   x=.19*s
@@ -115,10 +112,9 @@ def cases():
  box('walnut',0,.873,.444,.58,.055,.059)
  pin('pear',(-.27,.891,.414),(.27,.891,.414),.006)
  commit('F06',body)
+ desk_body()
+def desk_body():
  body=list(read('F09'))
- for y in (.637,.705,.733):
-  pin('walnut',(-.728,y,-.342),(.728,y,-.342),.011,10)
- for x in [-.65,-.57,.57,.65]:pin('bronze',(x,.679,-.339),(x,.679,-.352),.011,10,.008)
  for y in [-.133,.133]:box('umber',0,.7699,y,1.449,.00045,.0014)
  commit('F09',body)
 if __name__=='__main__':

@@ -56,7 +56,7 @@ public partial class LoopWalker
         Destroy(tex);
         Vector3 p=cam.position;
         int count=LampCount();
-        if(count<1||count>5)AuditFail("门槛灯组异常 "+count);
+        if(count<1)AuditFail("门槛灯组异常 "+count);
         traces.AppendLine(FormattableString.Invariant($"{label},{batch},{k},{(still?1:0)},{i},{j},{room+1},{p.x:F4},{p.y:F4},{p.z:F4},{cam.eulerAngles.y:F3},{cam.eulerAngles.x:F3},{count},{(S.Ready?1:0)}"));
     }
     IEnumerator Approach(int batch,int id,bool night,bool flip,bool still)

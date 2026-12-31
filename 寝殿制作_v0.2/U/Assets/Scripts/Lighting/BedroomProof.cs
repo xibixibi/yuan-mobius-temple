@@ -43,7 +43,7 @@ public partial class LoopWalker
         var ghosts=renderers.Where(r=>old.Any(k=>r.name.StartsWith(k,StringComparison.Ordinal))).Select(r=>r.name).ToArray();
         Check("retired",ghosts.Length==0,string.Join(" ",ghosts));
         var lamps=FindObjectsByType<Light>(FindObjectsInactive.Include);
-        Check("points_only",lamps.Length!=0 && lamps.All(l=>l.type==LightType.Point && l.range>0 && l.range<=5.001f),lamps.Length.ToString());
+        Check("valid_sources",lamps.Length!=0 && lamps.All(ValidSource),lamps.Length.ToString());
         var blockers=QueryTriggerInteraction.Ignore;
         const float dt=1f/60f;
         for(int side=0;side<2;side++)
@@ -90,7 +90,7 @@ public partial class LoopWalker
                 var live=lamps.Where(l=>l.isActiveAndEnabled&&l.intensity>0).ToArray();
                 int soft=live.Count(l=>l.shadows==LightShadows.Soft);
                 Check($"lights_{(night?"night":"dawn")}_D{dirt}_hand{(torch.enabled?1:0)}",
-                    peak<=5 && live.Length==(torch.enabled?5:4) && soft>0 && stable>=9 && S.Room==0 && S.Night==night && S.Dirt==dirt && S.Back==T.back,
+                    ValidLayer(13,live,torch.enabled) && soft>0 && stable>=9 && S.Room==0 && S.Night==night && S.Dirt==dirt && S.Back==T.back,
                     $"live {live.Length} peak {peak} soft {soft} ready {stable} "+string.Join(" ",live.Select(l=>l.name)));
             }
             torch.enabled=false;

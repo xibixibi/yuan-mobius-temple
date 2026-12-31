@@ -6,10 +6,13 @@ def pin(m,p,q,r,n=10,r1=None):
  x=norm(np.cross(direction,[1,0,0] if abs(direction[0])<.8 else [0,1,0]))
  y=np.cross(direction,x)
  if r1==None:r1=r
+ # Keep the arris of a round ferrule within a quarter mm of the lathe profile.
+ n=max(n,min(48,ceil(pi/acos(max(0.,1-.00025/max(r,r1)))))) if max(r,r1)>.003 else n
  def v(i):return cos(tau*i/n)*x+sin(tau*i/n)*y
  for i in range(n):
   a,b=v(i),v(i+1)
-  quad(m,[p+a*r,p+b*r,q+b*r1,q+a*r1],[a,b,b,a])
+  slope=(r-r1)/np.linalg.norm(q-p)
+  quad(m,[p+a*r,p+b*r,q+b*r1,q+a*r1],norm(np.array([a,b,b,a])+slope*direction))
  for c,k,t in [(p,r,-direction),(q,r1,direction)]:
   face(m,[c+k*v(i) for i in range(n)],t,[(.5+.5*cos(tau*i/n),.5+.5*sin(tau*i/n)) for i in range(n)])
 def fasten(x,h,z,back,m='bronze',s=.044):
@@ -43,20 +46,12 @@ def hanger():
   pin('bronze',(0,h,.216),(0,h,.143),.044,12,.021)
  write('SconceCleat')
 def stack():
- # The sandstone stack rises behind the hood and steps into the masonry below the springing.
- box('stone',0,3.564,.99,1.38,2.516,.464)
- for x in (-.993,.993):box('stone',x,1.145,1.006,.349,2.25,.477)
- for j,(y0,y1,z,w) in enumerate([(4.89,4.96,.204,1.39),(4.96,5.168,.24,1.34),(5.168,5.188,.215,1.374),(5.188,5.342,.251,1.308)]):
-  box('stone',0,(y0+y1)/2,(1.255+z)/2,w,y1-y0,1.255-z)
- for x in (-.616,.616):
-  box('limestone',x,5.118,.232,.061,.335,.062)
- # Pitched cap merging with the vault, closed sides with a projecting drip edge.
- for y,z,t,v,r,s in [(5.341,.213,5.406,.188,.707,.737),(5.406,.188,5.756,1.112,.737,.623)]:
-  def edge(b):return [b*r,y,z],[b*s,t,v],[b*s,t,1.255],[b*r,y,1.255]
-  for b in [-1,1]:quad('stone',edge(b),(b,0,0))
-  quad('limestone',[[-r,y,z],[r,y,z],[s,t,v],[-s,t,v]],norm(np.array([0,v-z,y-t])))
+ # The raking hood itself now extends all the way to the round wall.
+ from chimney import smoke_breast, mantel_returns
+ smoke_breast()
+ mantel_returns()
  # Stepped mantel and undercut roll. Separate recessed voussoirs around the opening.
- for h,w,z,l,m in [(2.077,1.214,-.198,.023,'stone'),(2.177,1.249,-.224,.011,'umber'),(2.196,1.253,-.228,.016,'stone'),(2.215,1.277,-.248,.021,'limestone'),(4.65,.819,.075,.013,'stone')]:
+ for h,w,z,l,m in [(2.077,1.214,-.198,.023,'stone'),(2.177,1.249,-.224,.011,'umber'),(2.196,1.253,-.228,.016,'stone'),(2.215,1.277,-.248,.021,'limestone')]:
   pin(m,[-w,h,z],[w,h,z],l,12)
  write('Flue')
 if __name__=='__main__':
