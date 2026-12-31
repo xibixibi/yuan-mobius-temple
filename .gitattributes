@@ -14,3 +14,4 @@
 *.unity3d filter=lfs diff=lfs merge=lfs -text
 整座神殿.fbx filter=lfs diff=lfs merge=lfs -text
 *.blend filter=lfs diff=lfs merge=lfs -text
+Playtest/R01-Palace-Win64-399f4e3.zip filter=lfs diff=lfs merge=lfs -text
